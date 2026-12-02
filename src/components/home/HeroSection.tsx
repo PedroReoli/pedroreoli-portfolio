@@ -11,7 +11,7 @@ export function HeroSection() {
   const ref = useRef<HTMLElement>(null)
   const hero = interfaceContent.hero
   const copy = hero[language]
-  useReveal(ref)
+  useReveal(ref, { holdMs: 1500 })
 
   return (
     <section ref={ref} id={hero.id} className="hero">

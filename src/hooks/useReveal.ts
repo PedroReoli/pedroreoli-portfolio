@@ -1,7 +1,14 @@
 import { useLayoutEffect, type RefObject } from 'react'
 import { animate } from 'motion/mini'
 
-export function useReveal<T extends HTMLElement>(scope: RefObject<T | null>) {
+export interface UseRevealOptions {
+  /** Initial delay (ms) before observing elements, cancelled immediately on scroll. */
+  holdMs?: number
+}
+
+export function useReveal<T extends HTMLElement>(scope: RefObject<T | null>, options?: UseRevealOptions) {
+  const holdMs = options?.holdMs ?? 0
+
   useLayoutEffect(() => {
     const root = scope.current
     if (!root || typeof IntersectionObserver === 'undefined' || typeof Element.prototype.animate !== 'function') return
@@ -11,6 +18,9 @@ export function useReveal<T extends HTMLElement>(scope: RefObject<T | null>) {
     if (preference.matches) return
 
     const animations = new Map<Element, ReturnType<typeof animate>>()
+    let observing = false
+    let holdTimer: ReturnType<typeof setTimeout> | undefined
+
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) continue
@@ -31,6 +41,21 @@ export function useReveal<T extends HTMLElement>(scope: RefObject<T | null>) {
       }
     })
 
+    function startObserving() {
+      if (observing) return
+      observing = true
+      if (holdTimer !== undefined) {
+        clearTimeout(holdTimer)
+        holdTimer = undefined
+      }
+      window.removeEventListener('scroll', startObserving)
+      for (const node of nodes) {
+        if (node.classList.contains('is-reveal-observed')) {
+          observer.observe(node)
+        }
+      }
+    }
+
     function show(node: Element) {
       node.classList.remove('is-reveal-observed')
       observer.unobserve(node)
@@ -47,6 +72,11 @@ export function useReveal<T extends HTMLElement>(scope: RefObject<T | null>) {
 
     function revealWithoutMotion() {
       if (!preference.matches) return
+      if (holdTimer !== undefined) {
+        clearTimeout(holdTimer)
+        holdTimer = undefined
+      }
+      window.removeEventListener('scroll', startObserving)
       observer.disconnect()
       animations.forEach(animation => animation.cancel())
       animations.clear()
@@ -55,17 +85,28 @@ export function useReveal<T extends HTMLElement>(scope: RefObject<T | null>) {
 
     for (const node of nodes) {
       node.classList.add('is-reveal-observed')
-      observer.observe(node)
     }
+
+    if (holdMs > 0 && window.scrollY === 0) {
+      holdTimer = setTimeout(startObserving, holdMs)
+      window.addEventListener('scroll', startObserving, { passive: true, once: true })
+    } else {
+      startObserving()
+    }
+
     root.addEventListener('focusin', revealFocused)
     preference.addEventListener('change', revealWithoutMotion)
 
     return () => {
+      if (holdTimer !== undefined) {
+        clearTimeout(holdTimer)
+      }
+      window.removeEventListener('scroll', startObserving)
       observer.disconnect()
       root.removeEventListener('focusin', revealFocused)
       preference.removeEventListener('change', revealWithoutMotion)
       animations.forEach(animation => animation.cancel())
       nodes.forEach(node => node.classList.remove('is-reveal-observed'))
     }
-  }, [scope])
+  }, [scope, holdMs])
 }
