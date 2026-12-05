@@ -59,7 +59,7 @@ describe('HeroSection reveal hold', () => {
     window.matchMedia = originalMatchMedia
   })
 
-  it('keeps the portrait clear for 3500ms after it loads', () => {
+  it('keeps the portrait clear for 800ms after it loads', () => {
     vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValueOnce(false)
     const { container } = render(
       <LanguageProvider>
@@ -77,11 +77,11 @@ describe('HeroSection reveal hold', () => {
     const hero = container.querySelector('.hero')
     const portrait = container.querySelector('img')!
     expect(hero).toHaveClass('is-reveal-held')
-    act(() => vi.advanceTimersByTime(3500))
+    act(() => vi.advanceTimersByTime(800))
     expect(observeMock).not.toHaveBeenCalled()
 
     act(() => portrait.dispatchEvent(new Event('load')))
-    act(() => vi.advanceTimersByTime(3499))
+    act(() => vi.advanceTimersByTime(799))
     expect(observeMock).not.toHaveBeenCalled()
 
     act(() => {

@@ -12,7 +12,7 @@ export function HeroSection() {
   const portraitRef = useRef<HTMLImageElement>(null)
   const hero = interfaceContent.hero
   const copy = hero[language]
-  useReveal(ref, { holdMs: 3500, holdUntilImage: portraitRef })
+  useReveal(ref, { holdMs: 800, holdUntilImage: portraitRef })
 
   return (
     <section ref={ref} id={hero.id} className="hero">
