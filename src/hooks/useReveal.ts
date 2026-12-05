@@ -4,10 +4,12 @@ import { animate } from 'motion/mini'
 export interface UseRevealOptions {
   /** Initial delay (ms) before observing elements, cancelled immediately on scroll. */
   holdMs?: number
+  holdUntilImage?: RefObject<HTMLImageElement | null>
 }
 
 export function useReveal<T extends HTMLElement>(scope: RefObject<T | null>, options?: UseRevealOptions) {
   const holdMs = options?.holdMs ?? 0
+  const holdUntilImage = options?.holdUntilImage
 
   useLayoutEffect(() => {
     const root = scope.current
@@ -16,6 +18,7 @@ export function useReveal<T extends HTMLElement>(scope: RefObject<T | null>, opt
     const nodes = Array.from(root.querySelectorAll<HTMLElement>('[data-reveal]'))
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (preference.matches) return
+    const image = holdUntilImage?.current
 
     const animations = new Map<Element, ReturnType<typeof animate>>()
     let observing = false
@@ -44,16 +47,24 @@ export function useReveal<T extends HTMLElement>(scope: RefObject<T | null>, opt
     function startObserving() {
       if (observing) return
       observing = true
-      if (holdTimer !== undefined) {
-        clearTimeout(holdTimer)
-        holdTimer = undefined
-      }
-      window.removeEventListener('scroll', startObserving)
+      clearHold()
       for (const node of nodes) {
         if (node.classList.contains('is-reveal-observed')) {
           observer.observe(node)
         }
       }
+    }
+
+    function startHoldTimer() {
+      holdTimer = setTimeout(startObserving, holdMs)
+    }
+
+    function clearHold() {
+      clearTimeout(holdTimer)
+      root?.classList.remove('is-reveal-held')
+      image?.removeEventListener('load', startHoldTimer)
+      image?.removeEventListener('error', startObserving)
+      window.removeEventListener('scroll', startObserving)
     }
 
     function show(node: Element) {
@@ -72,11 +83,7 @@ export function useReveal<T extends HTMLElement>(scope: RefObject<T | null>, opt
 
     function revealWithoutMotion() {
       if (!preference.matches) return
-      if (holdTimer !== undefined) {
-        clearTimeout(holdTimer)
-        holdTimer = undefined
-      }
-      window.removeEventListener('scroll', startObserving)
+      clearHold()
       observer.disconnect()
       animations.forEach(animation => animation.cancel())
       animations.clear()
@@ -88,7 +95,13 @@ export function useReveal<T extends HTMLElement>(scope: RefObject<T | null>, opt
     }
 
     if (holdMs > 0 && window.scrollY === 0) {
-      holdTimer = setTimeout(startObserving, holdMs)
+      root.classList.add('is-reveal-held')
+      if (image && !image.complete) {
+        image.addEventListener('load', startHoldTimer, { once: true })
+        image.addEventListener('error', startObserving, { once: true })
+      } else {
+        startHoldTimer()
+      }
       window.addEventListener('scroll', startObserving, { passive: true, once: true })
     } else {
       startObserving()
@@ -98,15 +111,12 @@ export function useReveal<T extends HTMLElement>(scope: RefObject<T | null>, opt
     preference.addEventListener('change', revealWithoutMotion)
 
     return () => {
-      if (holdTimer !== undefined) {
-        clearTimeout(holdTimer)
-      }
-      window.removeEventListener('scroll', startObserving)
+      clearHold()
       observer.disconnect()
       root.removeEventListener('focusin', revealFocused)
       preference.removeEventListener('change', revealWithoutMotion)
       animations.forEach(animation => animation.cancel())
       nodes.forEach(node => node.classList.remove('is-reveal-observed'))
     }
-  }, [scope, holdMs])
+  }, [scope, holdMs, holdUntilImage])
 }

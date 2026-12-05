@@ -541,9 +541,11 @@ html:has(.timeline-details[open]) { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero__background { animation: hero-background-enter 420ms ease-out; }
-
-  @keyframes hero-background-enter {
-    from { opacity: 0; }
+  .hero__background { transition: opacity 460ms ease-out, filter 460ms ease-out; }
+  .hero__background-image { transition: opacity 460ms ease-out, filter 460ms ease-out; }
+  .hero.is-reveal-held .hero__background,
+  .hero.is-reveal-held .hero__background-image {
+    opacity: 1;
+    filter: none;
   }
 }

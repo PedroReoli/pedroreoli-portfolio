@@ -9,9 +9,10 @@ export function HeroSection() {
   const { language } = useLanguage()
   const { navigate } = useRouter()
   const ref = useRef<HTMLElement>(null)
+  const portraitRef = useRef<HTMLImageElement>(null)
   const hero = interfaceContent.hero
   const copy = hero[language]
-  useReveal(ref, { holdMs: 1500 })
+  useReveal(ref, { holdMs: 3500, holdUntilImage: portraitRef })
 
   return (
     <section ref={ref} id={hero.id} className="hero">
@@ -23,6 +24,7 @@ export function HeroSection() {
             sizes="(max-width: 1320px) 100vw, 1320px"
           />
           <img
+            ref={portraitRef}
             src="/images/hero-bg.png"
             alt=""
             className="hero__background-image film-media__poster"
