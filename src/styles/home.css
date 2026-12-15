@@ -109,6 +109,14 @@ html:has(.timeline-details[open]) { overflow: hidden; }
 .scene-controls { gap: 15px; font: 12px monospace; white-space: nowrap; }
 .scene-controls button { border-radius: 50%; border: 1px solid currentColor; background: transparent; justify-content: center; width: 44px; height: 44px; }
 .scene-controls button:hover { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+.home > section.about:not(.hero) { display: block; padding-block: 0; }
+.home > .about > .about__shell {
+  min-height: 100svh;
+  padding-block: var(--scene-top) var(--scene-gap);
+  align-content: center;
+}
+.about[data-pinned] > .about__shell { position: sticky; top: 0; }
+.about[data-pinned]::after { content: ''; display: block; height: clamp(220px, 46svh, 440px); }
 .about__center { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4vw; align-items: center; }
 .about__summary { font-size: clamp(1.1rem,min(2vw,3.25svh),1.85rem); line-height: 1.4; letter-spacing: -.025em; text-wrap: pretty; }
 .about .scene-controls { justify-self: end; }

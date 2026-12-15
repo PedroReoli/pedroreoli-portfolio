@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest'
-import { render } from '@testing-library/react'
+import { describe, it, expect, vi } from 'vitest'
+import { render, fireEvent } from '@testing-library/react'
 import { AboutSection } from '../components/home/AboutSection'
 import { LanguageProvider } from '../context/LanguageContext'
 import { interfaceContent } from '../data/content'
@@ -17,5 +17,31 @@ describe('Sobre: conteúdo real sem cartão sobre o rosto', () => {
       expect(stats[i]).toHaveTextContent(stat.value)
       expect(stats[i]).toHaveTextContent(stat.pt)
     })
+  })
+
+  it('acompanha a rolagem em ambos os sentidos e sincroniza as setas', () => {
+    const { container } = render(<LanguageProvider><AboutSection /></LanguageProvider>)
+    const section = container.querySelector('section')!
+    const shell = container.querySelector('.about__shell')!
+    Object.defineProperty(section, 'offsetHeight', { value: 900 })
+    Object.defineProperty(shell, 'offsetHeight', { value: 600 })
+    let top = 0
+    vi.spyOn(section, 'getBoundingClientRect').mockImplementation(() => new DOMRect(0, top, 1024, 900))
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    try {
+      fireEvent.resize(window)
+      top = -200
+      fireEvent.scroll(window)
+      expect(section).toHaveTextContent('02 / 02')
+      top = -40
+      fireEvent.scroll(window)
+      expect(section).toHaveTextContent('01 / 02')
+      expect(scroll).not.toHaveBeenCalled()
+      fireEvent.click(section.querySelectorAll('button')[1])
+      expect(scroll).toHaveBeenCalledWith({ top: window.scrollY + 260, behavior: 'instant' })
+      expect(section).toHaveTextContent('02 / 02')
+    } finally {
+      scroll.mockRestore()
+    }
   })
 })
