@@ -107,7 +107,7 @@ export function ProjectCase({ project, language }: Props) {
       <div className="projects-case__header">
         <div>
           <p className="projects-case__type">{project.type[language]}</p>
-          <h2 id={`${project.id}-title`}>{project.name}</h2>
+          <h2 id={`${project.id}-title`} style={{ viewTransitionName: `project-${project.id}` }}>{project.name}</h2>
         </div>
         <p className="projects-case__intro">{project.introduction[language]}</p>
       </div>

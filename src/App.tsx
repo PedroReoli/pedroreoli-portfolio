@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { LanguageProvider } from '@/context/LanguageContext'
 import { RouterProvider, useRouter } from '@/context/RouterContext'
+import { ContextCursor } from '@/components/layout/ContextCursor'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { HomePage } from '@/pages/HomePage'
@@ -9,7 +10,6 @@ import { MediaPage } from '@/pages/MediaPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { ResumePage } from '@/pages/ResumePage'
 import { DesignSystemPreview } from '@/components/layout/DesignSystemPreview'
-import { LazyMotion, MotionConfig, domAnimation } from 'motion/react'
 
 function AppRoute() {
   const { pathname } = useRouter()
@@ -31,6 +31,7 @@ function AppRoute() {
   }
   return (
     <div className="app-shell">
+      <ContextCursor />
       <Header />
       <main ref={main} id="main-content" tabIndex={-1} className="app-main">{pages[pathname] ?? <NotFoundPage />}</main>
       <div className="app-footer"><Footer /></div>
@@ -40,11 +41,9 @@ function AppRoute() {
 
 export function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <LazyMotion features={domAnimation} strict>
-        <LanguageProvider><RouterProvider><AppRoute /></RouterProvider></LanguageProvider>
-      </LazyMotion>
-    </MotionConfig>
+    <LanguageProvider>
+      <RouterProvider><AppRoute /></RouterProvider>
+    </LanguageProvider>
   )
 }
 

@@ -398,6 +398,7 @@ export interface InterfaceContent {
 }
 
 export interface FeaturedProjectImage {
+  id: string;
   number: string;
   title: string;
   category: LocalizedString;
@@ -421,6 +422,7 @@ export interface FeaturedProjectAgentStep {
 }
 
 export interface FeaturedProjectAgent {
+  id: string;
   number: string;
   title: string;
   category: LocalizedString;

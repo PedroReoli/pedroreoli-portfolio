@@ -41,7 +41,7 @@ describe('Application Rendering & Integration Tests', () => {
 
     // Hero Section
     expect(screen.getByText('Full Stack Developer · AI Engineer')).toBeInTheDocument();
-    expect(screen.getByText('PEDRO')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Pedro Reoli', level: 1 })).toBeInTheDocument();
 
     // About Section
     expect(screen.getByText('Quem eu sou')).toBeInTheDocument();
@@ -82,7 +82,7 @@ describe('Application Rendering & Integration Tests', () => {
     render(<App />);
 
     // Initially in Portuguese
-    expect(screen.getByText('Desenvolvo produtos web e automatizo fluxos de trabalho com IA.', { exact: false })).toBeInTheDocument();
+    expect(screen.getByText('Construo sistemas que empresas usam todos os dias', { exact: false })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('pt-BR');
 
     // Click language switch button (desktop or mobile)
@@ -90,7 +90,7 @@ describe('Application Rendering & Integration Tests', () => {
     fireEvent.click(langButtons[0]);
 
     // Now in English
-    expect(screen.getByText('I build web products and use AI to automate workflows.', { exact: false })).toBeInTheDocument();
+    expect(screen.getByText('I build software companies use every day', { exact: false })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Technical and Academic Work' })).toBeInTheDocument();
     expect(screen.getByText('Who I am')).toBeInTheDocument();
     expect(screen.getByText('years of experience')).toBeInTheDocument();

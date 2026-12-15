@@ -1,0 +1,34 @@
+{
+  "pt": {
+    "gallery": "Telas do portal",
+    "zoom": "Ampliar",
+    "reset": "Restaurar",
+    "simulation": "Simulação",
+    "tasks": ["Consultar pedido", "Conferir fatura"],
+    "fields": ["Buscar pedido", "Buscar fatura"],
+    "actions": ["Ver pedido", "Ver fatura"],
+    "results": ["Pedido enviado", "Fatura paga"],
+    "steps": ["Abrir painel", "Consultar registro", "Exibir resultado"],
+    "run": "Executar",
+    "running": "Em execução",
+    "inspect": "Selecione um elemento",
+    "targets": ["Pesquisar", "Relatórios", "Exportar"],
+    "next": "Ação sugerida"
+  },
+  "en": {
+    "gallery": "Portal screens",
+    "zoom": "Zoom in",
+    "reset": "Reset",
+    "simulation": "Simulation",
+    "tasks": ["Look up order", "Check invoice"],
+    "fields": ["Find order", "Find invoice"],
+    "actions": ["View order", "View invoice"],
+    "results": ["Order shipped", "Invoice paid"],
+    "steps": ["Open panel", "Look up record", "Show result"],
+    "run": "Run",
+    "running": "Running",
+    "inspect": "Select an element",
+    "targets": ["Search", "Reports", "Export"],
+    "next": "Suggested action"
+  }
+}

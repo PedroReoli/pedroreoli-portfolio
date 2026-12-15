@@ -1,3 +1,4 @@
+import { flushSync } from 'react-dom';
 import React, { createContext, useContext, useEffect, useState, useCallback, useMemo } from 'react';
 import { siteContent } from '@/data/content';
 
@@ -46,12 +47,22 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const navigate = useCallback((to: string, options?: { replace?: boolean }) => {
     const resolved = resolveAlias(to);
-    if (options?.replace) {
-      window.history.replaceState(null, '', resolved);
-    } else {
-      window.history.pushState(null, '', resolved);
+    const changePage = new URL(resolved, location.origin).pathname !== location.pathname;
+    const update = () => {
+      if (options?.replace) window.history.replaceState(null, '', resolved);
+      else window.history.pushState(null, '', resolved);
+      setCurrentUrl(resolved);
+    };
+    if (changePage && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(() => {
+        flushSync(update);
+        const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) target.scrollIntoView({ behavior: 'instant' });
+        else window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+      return;
     }
-    setCurrentUrl(resolved);
+    update();
 
     // Scroll to top or target hash
     if (resolved.includes('#')) {

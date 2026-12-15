@@ -115,7 +115,7 @@
     "pt": {
       "eyebrow": "Portfólio",
       "role": "Full Stack Developer · AI Engineer",
-      "statement": "Desenvolvo produtos web e automatizo fluxos de trabalho com IA.",
+      "statement": "Construo sistemas que empresas usam todos os dias e agentes de IA que aprendem a operá-los.",
       "availability": "Remoto · Brasil",
       "scroll": "Desça para explorar",
       "action": "Ver projetos",
@@ -124,7 +124,7 @@
     "en": {
       "eyebrow": "Portfolio",
       "role": "Full Stack Developer · AI Engineer",
-      "statement": "I build web products and use AI to automate workflows.",
+      "statement": "I build software companies use every day and AI agents that learn to operate it.",
       "availability": "Remote · Brazil",
       "scroll": "Scroll to explore",
       "action": "See the work",
@@ -147,7 +147,7 @@
       "portraitRole": "Engenheiro de software",
       "areas": "Full Stack / Arquitetura / IA",
       "title": "Quem eu sou",
-      "summary": "Engenheiro Full Stack com foco em frontend, ERPs e SaaS. Projeto interfaces, APIs e integrações do primeiro fluxo à produção.",
+      "summary": "Sou Pedro, engenheiro de software em Volta Redonda. Na Autocom3, criei componentes que aceleraram a entrega de novas telas. Hoje também pesquiso como agentes de IA interpretam e usam essas interfaces.",
       "statsLabel": "Destaques da carreira"
     },
     "en": {
@@ -157,7 +157,7 @@
       "portraitRole": "Software engineer",
       "areas": "Full Stack / Architecture / AI",
       "title": "Who I am",
-      "summary": "Full Stack engineer focused on frontend, ERP systems and SaaS. I design interfaces, APIs and integrations from the first workflow to production.",
+      "summary": "I’m Pedro, a software engineer based in Volta Redonda. At Autocom3, I built components that helped teams ship screens faster. I also research how AI agents understand and use interfaces.",
       "statsLabel": "Career highlights"
     },
     "stats": [
@@ -223,7 +223,7 @@
       "imageContext": "Apresentação / UniFOA",
       "title": "VOZ",
       "titleAccent": "para todos.",
-      "summary": "Plataforma de Tecnologia Assistiva concebida por Pedro no UniFOA para apoiar crianças com atraso na fala e desenvolvimento atípico. Conecta famílias e fonoaudiólogos através de pranchas interativas de CAA e telemetria clínica.",
+      "summary": "Criei o FalaAtípica no UniFOA para apoiar crianças com atraso na fala. Com pranchas interativas, elas podem se expressar por imagens. Famílias e fonoaudiólogos acompanham o uso da ferramenta.",
       "action": "Conhecer a história"
     },
     "en": {
@@ -233,7 +233,7 @@
       "imageContext": "Presentation / UniFOA",
       "title": "VOICE",
       "titleAccent": "for all.",
-      "summary": "Assistive Technology platform created by Pedro at UniFOA to empower children with speech delays and atypical communication. Bridges families and speech therapists through interactive AAC boards and clinical telemetry.",
+      "summary": "I created FalaAtípica at UniFOA for children with speech delays. Interactive boards help them communicate through images, while families and speech therapists can track how they use the tool.",
       "action": "Read the story"
     }
   },
@@ -525,13 +525,13 @@
     "pt": {
       "eyebrow": "Ferramentas de produção",
       "title": "MINHA",
-      "description": "Interfaces, APIs, cloud e IA — em produção.",
+      "description": "Da primeira interação na tela à infraestrutura que mantém o produto no ar. Selecione uma tecnologia para ver onde a usei.",
       "ariaLabel": "Stack de tecnologia"
     },
     "en": {
       "eyebrow": "Production toolkit",
       "title": "MY",
-      "description": "Interfaces, APIs, cloud and AI — in production.",
+      "description": "From the first interaction to the infrastructure behind it. Select a technology to see how I’ve used it.",
       "ariaLabel": "Technology stack"
     }
   },
@@ -660,8 +660,8 @@
       "githubDetail": "Código e repositórios",
       "linkedinDetail": "Trajetória profissional",
       "eyebrow": "Contato",
-      "description": "Projetos de software, colaboração técnica e oportunidades.",
-      "prompt": "Tem um produto ou desafio técnico?",
+      "description": "Conte um pouco sobre o produto, a equipe e o desafio técnico que você tem em mãos.",
+      "prompt": "Qual problema vamos resolver juntos?",
       "ctaFirst": "VAMOS",
       "ctaSecond": "CONVERSAR.",
       "linksLabel": "Contato e redes sociais",
@@ -674,8 +674,8 @@
       "githubDetail": "Code and repositories",
       "linkedinDetail": "Professional experience",
       "eyebrow": "Contact",
-      "description": "Software projects, technical collaboration and opportunities.",
-      "prompt": "Building a product or facing a technical challenge?",
+      "description": "Tell me about your product, your team and the technical challenge you’re facing.",
+      "prompt": "What problem can we solve together?",
       "ctaFirst": "LET'S",
       "ctaSecond": "TALK.",
       "linksLabel": "Contact and social profiles",

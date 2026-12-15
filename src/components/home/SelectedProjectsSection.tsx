@@ -1,3 +1,5 @@
+import { ProjectDemo } from './ProjectDemo'
+import { useRouter } from '@/context/RouterContext'
 import { useRef } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { homeContent, interfaceContent } from '@/data/content'
@@ -6,11 +8,19 @@ import { useReveal } from '@/hooks/useReveal'
 
 export function SelectedProjectsSection() {
   const { language } = useLanguage()
+  const { navigate } = useRouter()
   const sectionRef = useRef<HTMLElement>(null)
   const section = interfaceContent.selectedProjects
   const copy = section[language]
   const projects = homeContent.featuredProjects
   useReveal(sectionRef)
+
+  function openProject(event: React.MouseEvent<HTMLAnchorElement>) {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    const { pathname, search, hash } = event.currentTarget
+    navigate(pathname + search + hash)
+  }
 
   return (
     <section ref={sectionRef} id={section.id} className="work-section section-dark">
@@ -23,18 +33,20 @@ export function SelectedProjectsSection() {
 
         <div className="work-section__heading">
           <h2 data-reveal>{copy.title}<em>.</em></h2>
-          <a href={section.morePath} data-reveal data-reveal-delay="55">{copy.moreAction}<ArrowUpRight aria-hidden="true" /></a>
+          <a href={section.morePath} onClick={openProject} data-reveal data-reveal-delay="55">{copy.moreAction}<ArrowUpRight aria-hidden="true" /></a>
         </div>
 
         <ul className="home-projects" aria-label={copy.eyebrow}>
-          {projects.map((project, index) => (
+          {projects.map(project => (
             <li
               key={project.number}
               className="home-project"
               data-reveal
-              data-reveal-delay={110 + index * 55}
+              data-reveal-delay="45"
             >
+              <ProjectDemo id={project.id} />
               <a
+                onClick={project.external ? undefined : openProject}
                 href={project.href}
                 target={project.external ? '_blank' : undefined}
                 rel={project.external ? 'noreferrer' : undefined}
@@ -45,7 +57,7 @@ export function SelectedProjectsSection() {
                   <span className="project-card__year">{project.year}</span>
                 </div>
 
-                <h3>{project.title}</h3>
+                <h3 style={{ viewTransitionName: `project-${project.id}` }}>{project.title}</h3>
                 <p className="project-card__desc">{project.description[language]}</p>
 
                 <ul className="project-card__tech" aria-label={interfaceContent.featuredProject[language].technologiesLabel}>

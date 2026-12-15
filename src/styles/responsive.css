@@ -1,22 +1,9 @@
 @media (max-width: 1100px) {
-  .home-projects { grid-template-columns: 1fr; }
-  .home-project > a { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 36px; }
-  .home-project h3 { margin-top: 0; }
-  .home-project .project-card__top { grid-column: 1/-1; }
-  .home-project .project-card__desc { grid-row: span 2; margin-top: 0; }
-  .home-project .project-card__tech { margin-block: 12px; }
-  .home-project .project-card__action { grid-column: 1/-1; margin-top: 16px; }
   .stack-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 40px; }
 }
 @media (max-width: 768px) {
   .shell { width: calc(100% - 40px); }
   .home > section { padding-block: 64px; }
-  .home > .hero { padding-top: 4.75rem; }
-  .hero__shell { width: 100%; gap: 24px; }
-  .hero__headline { font-size: clamp(3.5rem,16vw,6.5rem); }
-  .hero__eyebrow { margin-bottom: 20px; }
-  .hero__description { margin-top: 20px; }
-  .hero__scroll-indicator { margin-top: 16px; }
   .about__center, .stack-section__intro, .purpose-section__grid { grid-template-columns: minmax(0,1fr); gap: 32px; }
   .stats-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .stats-grid > div { display: grid; grid-template-columns: minmax(5.25rem, 28%) minmax(0,1fr); align-items: center; gap: .75rem; padding-block: .55rem; }
@@ -27,10 +14,6 @@
   .about__shell .section-kicker { padding-block: .65rem; }
   .about__metrics-card { padding-top: 0; }
   .work-section__heading { align-items: start; flex-direction: column; gap: 20px; }
-  .home-project > a { display: flex; gap: 0; padding: 24px; }
-  .home-project h3 { margin-top: 28px; }
-  .home-project .project-card__desc { margin-top: 20px; }
-  .home-project .project-card__tech { margin-block: 24px; }
   .stack-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .stack-grid header { flex-direction: column; gap: 6px; }
   .section-kicker { gap: 16px; align-items: baseline; font-size: .8125rem; }
@@ -38,8 +21,6 @@
 }
 @media (max-width: 380px) {
   .shell { width: calc(100% - 32px); }
-  .hero__actions-group { gap: 10px; }
-  .hero__btn-primary, .hero__btn-secondary { padding-inline: 16px; }
   .stack-grid { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
 }

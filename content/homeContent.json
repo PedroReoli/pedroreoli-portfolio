@@ -2,6 +2,7 @@
   "featuredProjects": [
     {
       "number": "01",
+      "id": "autocom3",
       "title": "Autocom3",
       "category": {
         "pt": "Software corporativo",
@@ -9,8 +10,8 @@
       },
       "year": "2024 / 26",
       "description": {
-        "pt": "Portal Next.js com 120+ páginas e Design System de 500+ componentes, usado por 20+ organizações. Telas novas em até 70% menos tempo e carregamento até 40% mais rápido.",
-        "en": "A 120+ page Next.js portal and 500+ component design system used by 20+ organizations. New screens took up to 70% less time to build, with up to 40% faster loading."
+        "pt": "Mais de 20 organizações usam o portal. Com uma biblioteca de mais de 500 componentes, a equipe passou a criar novas telas em até 70% menos tempo.",
+        "en": "More than 20 organizations use the portal. A library of over 500 components helped the team cut development time for new screens by up to 70%."
       },
       "technologies": [
         "React",
@@ -37,6 +38,7 @@
     },
     {
       "number": "02",
+      "id": "achilles",
       "title": "Achilles",
       "category": {
         "pt": "Automação com MCP",
@@ -44,8 +46,8 @@
       },
       "year": "2026",
       "description": {
-        "pt": "Servidor MCP em Python para automação de navegador e aplicativos Windows, com passagem de controle para uma pessoa em etapas de autenticação.",
-        "en": "A Python MCP server for browser and Windows app automation that hands control back to a person at authentication steps."
+        "pt": "O Achilles automatiza tarefas no navegador e em aplicativos Windows. Quando chega a hora de fazer login, ele devolve o controle à pessoa que iniciou o fluxo.",
+        "en": "Achilles automates tasks in browsers and Windows apps. When it’s time to sign in, it hands control back to the person who started the task."
       },
       "technologies": [
         "Python",
@@ -100,6 +102,7 @@
     },
     {
       "number": "03",
+      "id": "argos",
       "title": "Argos-Action-1.5B",
       "category": {
         "pt": "IA aplicada · Pesquisa aberta",
@@ -107,8 +110,8 @@
       },
       "year": "2026",
       "description": {
-        "pt": "Protótipo aberto que usa LoRA sobre Qwen 2.5 para propor uma ação estruturada por vez a partir da árvore de acessibilidade da interface.",
-        "en": "An open prototype that uses LoRA on Qwen 2.5 to propose one structured action at a time from the interface accessibility tree."
+        "pt": "Como um agente decide onde clicar? O Argos lê a árvore de acessibilidade da tela e sugere uma ação por vez. O protótipo usa Qwen 2.5 com ajuste via LoRA.",
+        "en": "How does an agent decide where to click? Argos reads the screen’s accessibility tree and suggests one action at a time. The prototype uses Qwen 2.5 fine-tuned with LoRA."
       },
       "technologies": [
         "Python",
