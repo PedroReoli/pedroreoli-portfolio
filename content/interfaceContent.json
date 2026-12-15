@@ -240,12 +240,12 @@
   "projectsPage": {
     "pt": {
       "eyebrow": "Trabalhos selecionados",
-      "title": "PROJETOS",
+      "title": "Projetos",
       "description": "Desenvolvimento full stack e IA aplicada em sistemas corporativos, sites para clientes e projetos próprios."
     },
     "en": {
       "eyebrow": "Selected work",
-      "title": "WORK",
+      "title": "Work",
       "description": "Full-stack development and applied AI across enterprise systems, client websites, and personal projects."
     }
   },
@@ -265,22 +265,22 @@
       {
         "id": "ia",
         "label": {
-          "pt": "Projetos com IA Aplicada",
-          "en": "Applied AI Projects"
+          "pt": "IA",
+          "en": "AI"
         }
       },
       {
         "id": "clientes",
         "label": {
-          "pt": "Sites para Clientes",
-          "en": "Client Websites"
+          "pt": "Clientes",
+          "en": "Clients"
         }
       },
       {
         "id": "proprios",
         "label": {
-          "pt": "Projetos próprios",
-          "en": "Personal Projects"
+          "pt": "Próprios",
+          "en": "Personal"
         }
       }
     ]

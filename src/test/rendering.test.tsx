@@ -107,11 +107,11 @@ describe('Application Rendering & Integration Tests', () => {
     window.history.pushState(null, '', '/projetos');
     render(<App />);
 
-    expect(screen.getByRole('heading', { level: 1, name: 'PROJETOS' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Projetos' })).toBeInTheDocument();
 
     // Os filtros são botões de pressão (não abas): estado exposto por aria-pressed.
     const corporateFilter = screen.getByRole('button', { name: 'Corporativo' });
-    const aiFilter = screen.getByRole('button', { name: 'Projetos com IA Aplicada' });
+    const aiFilter = screen.getByRole('button', { name: 'IA' });
     expect(corporateFilter).toHaveAttribute('aria-pressed', 'true');
     expect(aiFilter).toHaveAttribute('aria-pressed', 'false');
 

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ExternalLink, X } from 'lucide-react'
 import type { CorporateProjectImage } from '@/types/content'
 import { interfaceContent } from '@/data/content'
 import { useLanguage } from '@/context/LanguageContext'
 
 interface Props {
-  images: CorporateProjectImage[]
+  images: Array<Pick<CorporateProjectImage, 'src' | 'alt'> & { srcSet?: string }>
   index: number | null
   onChange: (index: number | null) => void
 }
@@ -49,7 +49,7 @@ export function ProjectViewerModal({ images, index, onChange }: Props) {
   }, [images.length, index, onChange])
 
   return (
-    <dialog ref={dialogRef} className="project-modal" onClose={() => onChange(null)} onCancel={() => onChange(null)}>
+    <dialog ref={dialogRef} className="project-modal" aria-label={image?.alt[language]} onClose={() => onChange(null)} onCancel={() => onChange(null)}>
       {image && <>
         <button className="project-modal__close" type="button" onClick={() => onChange(null)} aria-label={copy.close}><X /></button>
         <img
@@ -62,8 +62,9 @@ export function ProjectViewerModal({ images, index, onChange }: Props) {
         />
         <div className="project-modal__controls">
           <button type="button" onClick={() => onChange((index! - 1 + images.length) % images.length)} aria-label={copy.previous}><ArrowLeft /></button>
-          <span>{String(index! + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}</span>
+          <span aria-live="polite">{String(index! + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}</span>
           <button type="button" onClick={() => onChange((index! + 1) % images.length)} aria-label={copy.next}><ArrowRight /></button>
+          <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={copy.openAria}><ExternalLink size={18} /></a>
         </div>
       </>}
     </dialog>

@@ -1,0 +1,354 @@
+[
+  {
+    "id": "autocom3",
+    "name": "Autocom3",
+    "categories": [
+      "corporativo"
+    ],
+    "summary": {
+      "pt": "Um portal para gerenciar vendas, licenças e faturamento em um só lugar.",
+      "en": "One portal for sales, licensing and billing."
+    },
+    "contribution": {
+      "pt": "Construí o Portal Unificado em Next.js, liderei o Design System e otimizei o carregamento de dados.",
+      "en": "I built the unified Next.js portal, led the design system, and optimized data loading."
+    },
+    "note": {
+      "pt": "As capturas usam dados fictícios e mascarados para preservar o sigilo das empresas.",
+      "en": "Screenshots use fictional and masked data to protect company information."
+    },
+    "links": [
+      {
+        "href": "https://www.autocom3.com.br/",
+        "label": {
+          "pt": "Conhecer a Autocom3",
+          "en": "Visit Autocom3"
+        }
+      }
+    ],
+    "images": [
+      {
+        "src": "/portfolio-autocom3/prints-16x9/sistema-faturamento-mensal.png",
+        "alt": {
+          "pt": "Faturamento Mensal & Prévia",
+          "en": "Monthly Billing & Audit Preview"
+        }
+      },
+      {
+        "src": "/portfolio-autocom3/prints-16x9/grupos-faturamento-visao-geral.png",
+        "alt": {
+          "pt": "Grupos de Faturamento Societários",
+          "en": "Corporate Billing Groups"
+        }
+      },
+      {
+        "src": "/portfolio-autocom3/prints-16x9/grupos-faturamento-detalhe.png",
+        "alt": {
+          "pt": "Dossiê do Grupo & Filiais Vinculadas",
+          "en": "Entity Dossier & Linked Branches"
+        }
+      },
+      {
+        "src": "/portfolio-autocom3/prints-16x9/central-licencas-sgsh-painel.png",
+        "alt": {
+          "pt": "Central de Licenças SGSH & Estrelas",
+          "en": "SGSH License Hub & Star Ratings"
+        }
+      },
+      {
+        "src": "/portfolio-autocom3/prints-16x9/central-licencas-sgsh-detalhe.png",
+        "alt": {
+          "pt": "Dossiê Técnico da Licença",
+          "en": "Technical License Dossier"
+        }
+      },
+      {
+        "src": "/portfolio-autocom3/prints-16x9/gestao-redes-lojas.png",
+        "alt": {
+          "pt": "Gestão Hierárquica de Redes & Canais",
+          "en": "Multi-Store Chains & Partner Networks"
+        }
+      },
+      {
+        "src": "/portfolio-autocom3/prints-16x9/gerador-propostas-comerciais-painel.png",
+        "alt": {
+          "pt": "Painel de Propostas Comerciais",
+          "en": "Commercial Proposals Dashboard"
+        }
+      },
+      {
+        "src": "/portfolio-autocom3/prints-16x9/gerador-propostas-editor-view.png",
+        "alt": {
+          "pt": "Formulário NoCode & Editor Dinâmico",
+          "en": "NoCode Dynamic Proposal Form"
+        }
+      },
+      {
+        "src": "/portfolio-autocom3/prints-16x9/gestao-contratos-clientes.png",
+        "alt": {
+          "pt": "Gestão de Contratos & Assinatura",
+          "en": "Contract Lifecycle & Digital Signature"
+        }
+      },
+      {
+        "src": "/portfolio-autocom3/prints-16x9/sistema-dashboard-geral.png",
+        "alt": {
+          "pt": "Dashboard Executivo Geral",
+          "en": "Executive Command Center"
+        }
+      },
+      {
+        "src": "/portfolio-autocom3/prints-16x9/crm-operacoes-comerciais.png",
+        "alt": {
+          "pt": "Hub Canônico de Operações & CRM",
+          "en": "Operations Master Hub & CRM"
+        }
+      },
+      {
+        "src": "/portfolio-autocom3/prints-16x9/crm-operacoes-detalhe-registro.png",
+        "alt": {
+          "pt": "Dossiê de Lead & Interações",
+          "en": "Lead Dossier & Sales Pipeline"
+        }
+      },
+      {
+        "src": "/portfolio-autocom3/prints-16x9/central-avisos-comunicados.png",
+        "alt": {
+          "pt": "Central de Avisos e Comunicados",
+          "en": "Notification & Broadcast Center"
+        }
+      }
+    ]
+  },
+  {
+    "id": "propose",
+    "name": "Propose",
+    "categories": [
+      "corporativo"
+    ],
+    "summary": {
+      "pt": "Um editor visual para criar propostas comerciais e receber pagamentos.",
+      "en": "A visual editor for building proposals and collecting payments."
+    },
+    "contribution": {
+      "pt": "Construí o editor visual e a renderização de formulários por JSON Schema.",
+      "en": "I built the visual editor and the JSON Schema form renderer."
+    },
+    "links": [],
+    "images": []
+  },
+  {
+    "id": "argos",
+    "name": "Argos-Action-1.5B",
+    "categories": [
+      "ia"
+    ],
+    "summary": {
+      "pt": "Um modelo de IA que lê a interface e sugere a próxima ação.",
+      "en": "An AI model that reads an interface and suggests the next action."
+    },
+    "contribution": {
+      "pt": "Treinei o adaptador LoRA e comparei suas respostas com o modelo base em 132 casos inéditos.",
+      "en": "I trained the LoRA adapter and compared its responses with the base model on 132 unseen cases."
+    },
+    "evaluation": {
+      "pt": "O primeiro script validava os rótulos do dataset. Na avaliação posterior, em 132 casos inéditos, 92% das respostas do adaptador seguiram o schema, frente a 0% do modelo base. O Argos deixou de escalar para uma pessoa nos 28 casos em que deveria parar.",
+      "en": "The first script checked the dataset labels. In a later evaluation on 132 unseen cases, 92% of the adapter’s responses matched the schema, compared with 0% for the base model. Argos failed to escalate in all 28 cases where it should have stopped."
+    },
+    "note": {
+      "pt": "Os resultados medem formato e escalonamento no conjunto avaliado. Bloqueios no executor e validação ponta a ponta seguem como próximos passos.",
+      "en": "The results measure schema adherence and escalation on the evaluation set. Executor-side safeguards and end-to-end validation are next steps."
+    },
+    "links": [
+      {
+        "href": "https://www.kaggle.com/code/pedroreoli/argos-holdout-v2-eval-of-a-1-5b-ui-action-model",
+        "label": {
+          "pt": "Ver notebook e dados da avaliação",
+          "en": "View the evaluation notebook and data"
+        },
+        "external": true
+      },
+      {
+        "href": "https://medium.com/@pedrosousa2160/meu-script-disse-100-ele-s%C3%B3-tinha-validado-o-gerador-d7433b381927",
+        "label": {
+          "pt": "Artigo sobre a avaliação",
+          "en": "Evaluation article"
+        }
+      },
+      {
+        "href": "https://github.com/PedroReoli/argos-action",
+        "label": {
+          "pt": "Código do protótipo",
+          "en": "Prototype code"
+        }
+      },
+      {
+        "href": "https://huggingface.co/pedroreoli/argos-action-1.5b",
+        "label": {
+          "pt": "Adaptador LoRA",
+          "en": "LoRA adapter"
+        }
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "achilles",
+    "name": "Achilles CDP Agent",
+    "categories": [
+      "proprios",
+      "ia"
+    ],
+    "summary": {
+      "pt": "Um agente para testar tarefas no navegador e em aplicativos Windows.",
+      "en": "An agent for testing workflows in browsers and Windows apps."
+    },
+    "contribution": {
+      "pt": "Desenvolvi um servidor MCP em Python com transferência de controle para uma pessoa em etapas de autenticação.",
+      "en": "I built a Python MCP server that hands control to a person during authentication."
+    },
+    "links": [
+      {
+        "href": "https://github.com/PedroReoli/Achilles-CDP-Agent",
+        "label": {
+          "pt": "Código e documentação",
+          "en": "Code and documentation"
+        }
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "organon",
+    "name": "Organon",
+    "categories": [
+      "proprios",
+      "ia"
+    ],
+    "summary": {
+      "pt": "Um aplicativo para coordenar agentes de IA e revisar suas ações.",
+      "en": "A desktop app for coordinating AI agents and reviewing their actions."
+    },
+    "contribution": {
+      "pt": "Desenvolvi um aplicativo desktop local-first com um painel de revisão e aprovação humana.",
+      "en": "I built a local-first desktop app with a human review and approval panel."
+    },
+    "note": {
+      "pt": "Projeto próprio com repositório privado.",
+      "en": "Personal project with a private repository."
+    },
+    "links": [],
+    "images": []
+  },
+  {
+    "id": "geoambiental",
+    "name": "GeoAmbiental",
+    "categories": [
+      "proprios"
+    ],
+    "summary": {
+      "pt": "Um mapa interativo para explorar dados ambientais de Volta Redonda.",
+      "en": "An interactive map of environmental data in Volta Redonda."
+    },
+    "contribution": {
+      "pt": "Reuni camadas, detalhes e consultas ao IBGE em uma interface com OpenLayers.",
+      "en": "I combined layers, details and IBGE data queries in an OpenLayers interface."
+    },
+    "note": {
+      "pt": "As camadas geográficas são ilustrativas, conforme informado no repositório.",
+      "en": "The geographic layers are illustrative, as stated in the repository."
+    },
+    "links": [
+      {
+        "href": "https://github.com/PedroReoli/showcase-geoambiental-vr",
+        "label": {
+          "pt": "Código e documentação",
+          "en": "Code and documentation"
+        }
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "falaatipica",
+    "name": "FalaAtípica",
+    "categories": [
+      "proprios"
+    ],
+    "summary": {
+      "pt": "Um projeto para famílias e profissionais acompanharem o desenvolvimento da fala infantil.",
+      "en": "A project for families and professionals to track children’s speech development."
+    },
+    "contribution": {
+      "pt": "Concebi, como TCC, módulos para crianças, cuidadores e profissionais.",
+      "en": "For my capstone, I designed modules for children, caregivers and practitioners."
+    },
+    "links": [
+      {
+        "href": "https://conferencias.unifoa.edu.br/tc/article/view/2519",
+        "label": {
+          "pt": "Publicação acadêmica",
+          "en": "Academic publication"
+        }
+      },
+      {
+        "href": "https://www.unifoa.edu.br/noticias/egresso-plataforma-apoiar-criancas-fala/",
+        "label": {
+          "pt": "Reportagem do UniFOA",
+          "en": "UniFOA coverage"
+        }
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "loog",
+    "name": "Loog Proteção Veicular",
+    "categories": [
+      "clientes"
+    ],
+    "summary": {
+      "pt": "Um site para simular a cotação de proteção veicular.",
+      "en": "A website for requesting vehicle protection quotes."
+    },
+    "contribution": {
+      "pt": "Construí um formulário dinâmico, com validação de dados e integração ao CRM.",
+      "en": "I built a dynamic form with input validation and CRM integration."
+    },
+    "links": [
+      {
+        "href": "https://loogprotecaoveicular.com.br/",
+        "label": {
+          "pt": "Acessar website",
+          "en": "Visit website"
+        }
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "nexus",
+    "name": "Nexus Brazil",
+    "categories": [
+      "clientes"
+    ],
+    "summary": {
+      "pt": "Um site que apresenta os serviços da Nexus e facilita o contato com a equipe.",
+      "en": "A website for exploring Nexus services and contacting the team."
+    },
+    "contribution": {
+      "pt": "Estruturei a interface, a navegação e os pontos de contato do site institucional.",
+      "en": "I structured the site interface, navigation and contact points."
+    },
+    "links": [
+      {
+        "href": "https://www.nexusbrazil.com.br/",
+        "label": {
+          "pt": "Acessar website",
+          "en": "Visit website"
+        }
+      }
+    ],
+    "images": []
+  }
+]

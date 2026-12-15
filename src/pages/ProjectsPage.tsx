@@ -1,15 +1,18 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { ChevronDown, List } from 'lucide-react'
+import { useRef, useState, useSyncExternalStore } from 'react'
+import { ArrowUpRight, Maximize2, Minus, Plus, X } from 'lucide-react'
+import projects from '@content/projectShowcase.json'
 import { interfaceContent } from '@/data/content'
 import { useLanguage } from '@/context/LanguageContext'
 import { useRouter } from '@/context/RouterContext'
+import { SceneControls } from '@/components/common/SceneControls'
 import { SEO } from '@/components/common/SEO'
-import { ProjectCase } from '@/components/projects/ProjectCase'
-import { ProjectContents } from '@/components/projects/ProjectContents'
-import { projectCases, projectsCopy, resolveProjectCategory } from '@/components/projects/projectEditorial'
+import { ProjectDemo } from '@/components/home/ProjectDemo'
+import { ProjectViewerModal } from '@/components/projects/ProjectViewerModal'
 import '@/styles/projects-page.css'
 
-function subscribeToHash(onChange: () => void) {
+type Project = typeof projects[number]
+
+function subscribe(onChange: () => void) {
   window.addEventListener('hashchange', onChange)
   window.addEventListener('popstate', onChange)
   return () => {
@@ -18,136 +21,111 @@ function subscribeToHash(onChange: () => void) {
   }
 }
 
-const getHash = () => window.location.hash
-const mobileCategoryLabels: Record<string, { pt: string; en: string }> = {
-  ia: { pt: 'IA aplicada', en: 'Applied AI' },
+const getHash = () => window.location.hash.slice(1)
+
+function Preview({ project }: { project: Project }) {
+  const { language } = useLanguage()
+  const [index, setIndex] = useState<number | null>(null)
+  const { images, id } = project
+  if (images.length) return (
+    <>
+      <button className="work-cover" aria-haspopup="dialog" onClick={() => setIndex(0)}>
+        <img src={images[0].src} alt={images[0].alt[language]} />
+        <span><Maximize2 size={16} />{language === 'pt' ? 'Abrir galeria' : 'Open gallery'} · {images.length}</span>
+      </button>
+      <ProjectViewerModal images={images} index={index} onChange={setIndex} />
+    </>
+  )
+  if (id === 'achilles' || id === 'argos') return <ProjectDemo id={id} />
+
+  return (
+    <div aria-hidden="true" className="work-art" data-project={id}>
+      <svg viewBox="-320 -200 640 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor">
+        {Array.from({ length: 50 }, (_, i) => (
+          <ellipse key={i} cx={i * 3} rx={100 + i * 4} ry={54 + i * 2} transform={`rotate(${i * 3})`} />
+        ))}
+      </svg>
+      <span>{project.name}</span>
+    </div>
+  )
+}
+
+function Details({ project }: { project: Project }) {
+  const { language } = useLanguage()
+  const dialog = useRef<HTMLDialogElement>(null)
+  const pt = language === 'pt'
+  return (
+    <>
+      <button className="work-more" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+        {pt ? 'Ver detalhes' : 'View details'} <ArrowUpRight size={17} />
+      </button>
+      <dialog className="work-details" ref={dialog} aria-labelledby="work-title">
+        <button onClick={() => dialog.current?.close()} aria-label={pt ? 'Fechar' : 'Close'}><X /></button>
+        <h3 id="work-title">{project.name}</h3>
+        <p>{project.contribution[language]}</p>
+        {project.evaluation && <p>{project.evaluation[language]}</p>}
+        {project.note && <p>{project.note[language]}</p>}
+        {project.links.map(link => (
+          <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer"
+            aria-label={link.label[language] + (pt ? ' (abre em nova aba)' : ' (opens in a new tab)')}>
+            {link.label[language]} <ArrowUpRight size={17} />
+          </a>
+        ))}
+      </dialog>
+    </>
+  )
 }
 
 export function ProjectsPage() {
   const { language } = useLanguage()
   const { searchParams, setSearchParam } = useRouter()
-  const hash = useSyncExternalStore(subscribeToHash, getHash)
-  const casesRef = useRef<HTMLDivElement>(null)
-  const contentsTrigger = useRef<HTMLButtonElement>(null)
-  const [mobileContentsOpen, setMobileContentsOpen] = useState(false)
-  const category = resolveProjectCategory(searchParams.get('tipo'), hash)
-  const page = interfaceContent.projectsPage[language]
+  const hash = useSyncExternalStore(subscribe, getHash)
   const categories = interfaceContent.projectCategories
-  const copy = projectsCopy[language]
-  const cases = projectCases.filter((project) => project.categories.includes(category))
-  const [observedTopic, setObservedTopic] = useState({ category, hash, href: '' })
-  const activeTopic = observedTopic.category === category && observedTopic.hash === hash && observedTopic.href
-    ? observedTopic.href
-    : hash || (cases[0] ? `#${cases[0].id}` : '')
-
-  useEffect(() => {
-    const targets = [...(casesRef.current?.querySelectorAll<HTMLElement>('[data-project-topic]') ?? [])]
-    if (!targets.length) return
-
-    let frame = 0
-    let previousHref = ''
-    const update = () => {
-      frame = 0
-      const anchorOffset = Number.parseFloat(getComputedStyle(targets[0]).scrollMarginTop) || 0
-      const readingLine = anchorOffset + 12
-      let active = targets[0]
-      let activeTop = -Infinity
-
-      for (const target of targets) {
-        const top = target.getBoundingClientRect().top
-        if (top > readingLine) continue
-        if (top > activeTop + 1 || (Math.abs(top - activeTop) <= 1 && `#${target.id}` === hash)) {
-          active = target
-          activeTop = top
-        }
-      }
-
-      const href = `#${active.id}`
-      if (href === previousHref) return
-      previousHref = href
-      setObservedTopic({ category, hash, href })
-    }
-    const schedule = () => {
-      if (!frame) frame = window.requestAnimationFrame(update)
-    }
-    const resize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(schedule) : undefined
-    const list = casesRef.current
-    if (list) resize?.observe(list)
-    window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule)
-    schedule()
-
-    return () => {
-      window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', schedule)
-      resize?.disconnect()
-      window.cancelAnimationFrame(frame)
-    }
-  }, [category, hash])
+  const type = searchParams.get('tipo')
+  const linked = projects.find(p => hash === p.id || hash.startsWith(p.id + '-'))
+  const filter = categories.items.find(item => item.id === type)?.id
+  const category = filter ?? linked?.categories[0] ?? (type === 'gerais' ? 'clientes' : 'corporativo')
+  const list = projects.filter(p => p.categories.includes(category))
+  const active = list.find(p => p === linked) ?? list[0]
 
   return (
-    <div className="projects-page">
+    <div className="work-page">
       <SEO pageKey="projects" />
-      <div className="projects-page__shell">
-        <header className="projects-page__header">
-          <p className="projects-page__eyebrow">{page.eyebrow}</p>
-          <div className="projects-page__heading">
-            <h1>{page.title}</h1>
-            <p>{page.description}</p>
-          </div>
-        </header>
-
-        <div className="projects-page__navigation">
-          <div className="projects-page__filters" role="group" aria-label={categories.label[language]}>
-            {categories.items.map((item) => (
-              <button key={item.id} type="button" aria-pressed={category === item.id}
-                onClick={() => setSearchParam('tipo', item.id)}>
-                {item.label[language]}
-              </button>
+      <div className="shell">
+        <header>
+          <h1>{interfaceContent.projectsPage[language].title}<span aria-hidden="true">.</span></h1>
+          <div role="group" aria-label={categories.label[language]}>
+            {categories.items.map(item => (
+              <button key={item.id} aria-pressed={category === item.id}
+                onClick={() => setSearchParam('tipo', item.id)}>{item.label[language]}</button>
             ))}
           </div>
-        </div>
-      </div>
-
-      <div className="projects-mobile-controls" onKeyDown={event => {
-        if (event.key === 'Escape' && mobileContentsOpen) {
-          setMobileContentsOpen(false)
-          contentsTrigger.current?.focus()
-        }
-      }}>
-        <div className="projects-mobile-controls__bar">
-          <div className="projects-mobile-controls__category">
-            <select
-              aria-label={categories.label[language]}
-              value={category}
-              onChange={event => {
-                setMobileContentsOpen(false)
-                setSearchParam('tipo', event.target.value)
-                window.scrollTo({ top: 0, behavior: 'instant' })
-              }}
-            >
-              {categories.items.map(item => <option key={item.id} value={item.id}>{(mobileCategoryLabels[item.id] ?? item.label)[language]}</option>)}
-            </select>
-            <ChevronDown size={16} aria-hidden="true" />
-          </div>
-          {cases.length > 0 && (
-            <button ref={contentsTrigger} type="button" aria-controls="mobile-project-contents" aria-expanded={mobileContentsOpen} onClick={() => setMobileContentsOpen(open => !open)}>
-              <List size={16} aria-hidden="true" />{language === 'pt' ? 'Sumário' : 'Contents'}
-            </button>
-          )}
-        </div>
-        {cases.length > 0 && <ProjectContents projects={cases} language={language} activeTopic={activeTopic} compact open={mobileContentsOpen} onNavigate={() => setMobileContentsOpen(false)} />}
-      </div>
-
-      <div key={category} className="projects-page__layout">
-        {cases.length > 0 && <ProjectContents projects={cases} language={language} activeTopic={activeTopic} />}
-        <div className="projects-page__cases" ref={casesRef}>
-          {cases.length ? cases.map((project) => <ProjectCase key={project.id} project={project} language={language} />) : (
-            <div className="projects-page__empty" role="status">
-              <p>{copy.empty}</p>
-              <button type="button" onClick={() => setSearchParam('tipo', 'corporativo')}>{copy.other}</button>
+        </header>
+        <div className="work-display">
+          <div className="work-preview scene-cut" key={active.id}><Preview project={active} /></div>
+          <div className="work-list">
+            <div className="work-switch">
+              <strong>{active.name}</strong>
+              <SceneControls label={interfaceContent.projectsPage[language].title}
+                index={list.indexOf(active)} count={list.length}
+                select={index => { window.location.hash = list[index].id }} />
             </div>
-          )}
+            {list.map(project => (
+              <article key={project.id} aria-labelledby={'title-' + project.id}>
+                <h2 id={'title-' + project.id}>
+                  <a href={'#' + project.id} aria-current={active === project ? 'true' : undefined}>
+                    {project.name}{active === project ? <Minus size={20} /> : <Plus size={20} />}
+                  </a>
+                </h2>
+                {active === project && (
+                  <div className="scene-cut">
+                    <p>{project.summary[language]}</p>
+                    <Details project={project} />
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </div>

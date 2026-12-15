@@ -23,8 +23,8 @@
 }
 .home .about__heading { font: italic 400 clamp(3rem, 7vw, 7rem)/1 var(--font-serif); letter-spacing: -.035em; }
 .contact-section__prompt { font-size: clamp(1.15rem,2vw,1.65rem); letter-spacing: -.025em; }
-.projects-page__eyebrow, .notes-page__eyebrow { font-family: monospace; letter-spacing: .12em; }
-:is(.notes-page__heading,.projects-page__heading,.resume-page__intro) h1::after { content: ''; display: inline-block; width: .13em; height: .13em; margin-left: .06em; border-radius: 50%; background: var(--accent); }
+.notes-page__eyebrow { font-family: monospace; letter-spacing: .12em; }
+:is(.notes-page__heading,.resume-page__intro) h1::after { content: ''; display: inline-block; width: .13em; height: .13em; margin-left: .06em; border-radius: 50%; background: var(--accent); }
 .context-cursor { position: fixed; inset: 0 auto auto 0; z-index: 500; pointer-events: none; }
 .context-cursor::before, .context-cursor svg { position: absolute; transform: translate(-50%, -50%); }
 .context-cursor::before { content: ''; width: 22px; height: 22px; border-radius: 50%; border: 1px solid #ffd132a6; box-shadow: 0 0 0 1px #1113; transition: width .18s, height .18s, background .18s; }
