@@ -1,39 +1,37 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { X } from 'lucide-react'
 import { homeContent, interfaceContent } from '@/data/content'
 import { useLanguage } from '@/context/LanguageContext'
-import { useReveal } from '@/hooks/useReveal'
+import { useScrollSteps } from '@/hooks/useScrollSteps'
 import { SceneControls } from '@/components/common/SceneControls'
 
 export function ExperienceSection() {
   const { language } = useLanguage()
-  const ref = useRef<HTMLElement>(null)
   const detailsRef = useRef<HTMLDialogElement>(null)
-  const [selectedIndex, setSelectedIndex] = useState(0)
   const section = interfaceContent.experience
   const copy = section[language]
   const items = homeContent.experienceItems
-  const selected = items[selectedIndex]
-  useReveal(ref)
+  const { ref, panel, current, select } = useScrollSteps(items.length)
+  const selected = items[current]
 
   return (
-    <section ref={ref} id={section.id} className="experience-section">
-      <div className="shell" data-reveal>
+    <section ref={ref} data-scroll-steps id={section.id} className="experience-section">
+      <div ref={panel} className="shell" data-reveal>
         <div className="scene-title">
           <h2>{copy.title}</h2>
-          <SceneControls label={copy.chaptersLabel} index={selectedIndex} count={items.length} select={setSelectedIndex}/>
+          <SceneControls label={copy.chaptersLabel} index={current} count={items.length} select={select}/>
         </div>
         <div className="experience-dates">
           {items.map((item, index) => (
-            <button key={item.period.pt} data-experience-date aria-pressed={selectedIndex === index}
-              onClick={() => setSelectedIndex(index)}>
+            <button key={item.period.pt} data-experience-date aria-pressed={current === index}
+              onClick={() => select(index)}>
               {item.period[language].split(' / ')[0]}
             </button>
           ))}
         </div>
         <ol className="timeline-v" aria-label={copy.chaptersLabel}>
           {items.map((item, index) => (
-            <li className="timeline-v__item" key={item.period.pt} hidden={selectedIndex !== index}>
+            <li className="timeline-v__item" key={item.period.pt} hidden={current !== index}>
               <article className="timeline-card">
                 <header className="timeline-card__heading scene-cut">
                   <span aria-hidden="true" className="timeline-year">{item.period.pt.slice(4,8)}</span>

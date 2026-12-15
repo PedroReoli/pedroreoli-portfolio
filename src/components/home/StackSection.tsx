@@ -2,25 +2,23 @@ import { useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import { technologyContent, interfaceContent } from '@/data/content'
 import { useLanguage } from '@/context/LanguageContext'
-import { useReveal } from '@/hooks/useReveal'
+import { useScrollSteps } from '@/hooks/useScrollSteps'
 import { Icon } from '@/components/common/Icon'
 import type { TechnologyTool } from '@/types/content'
 import { SceneControls } from '@/components/common/SceneControls'
 
 export function StackSection() {
   const { language } = useLanguage()
-  const sectionRef = useRef<HTMLElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const section = interfaceContent.stack
   const copy = section[language]
   const { groups } = technologyContent
-  const [current, select] = useState(0)
+  const { ref, panel, current, select } = useScrollSteps(groups.length)
   const [tool, inspect] = useState<TechnologyTool>()
-  useReveal(sectionRef)
 
   return (
-    <section ref={sectionRef} id={section.id} className="stack-section">
-      <div className="shell" data-reveal>
+    <section ref={ref} data-scroll-steps id={section.id} className="stack-section">
+      <div ref={panel} className="shell" data-reveal>
         <div className="scene-title">
           <h2>{copy.title} <em>{section.titleAccent}</em></h2>
           <SceneControls label={copy.ariaLabel} index={current} count={groups.length} select={select} />
