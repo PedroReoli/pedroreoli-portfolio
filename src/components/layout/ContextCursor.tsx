@@ -10,7 +10,12 @@ export function ContextCursor() {
     const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
     let magnet: HTMLElement | null = null
     let portrait: HTMLElement | null = null
+    const clearLight = () => {
+      portrait?.style.removeProperty('--light-x')
+      portrait?.style.removeProperty('--light-y')
+    }
     const reset = () => {
+      clearLight()
       ring.hidden = true
       magnet?.style.removeProperty('translate')
       portrait?.style.removeProperty('--px')
@@ -34,11 +39,14 @@ export function ContextCursor() {
       }
       const hero = target.closest<HTMLElement>('.hero')
       if (portrait !== hero) {
+        clearLight()
         portrait?.style.removeProperty('--px')
         portrait?.style.removeProperty('--py')
         portrait = hero
       }
       if (hero) {
+        hero.style.setProperty('--light-x', x + 'px')
+        hero.style.setProperty('--light-y', (y - hero.getBoundingClientRect().top) + 'px')
         hero.style.setProperty('--px', (x / innerWidth - .5) * 15 + 'px')
         hero.style.setProperty('--py', (y / innerHeight - .5) * 10 + 'px')
       }

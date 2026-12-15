@@ -37,3 +37,18 @@ it('mostra a ação sugerida para o elemento selecionado', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Exportar' }))
   expect(screen.getByText('click(button, "Exportar")')).toBeVisible()
 })
+
+it('alterna camadas, permite explorar o painel e devolve o foco com Escape', () => {
+  demo('autocom3')
+  const layers = screen.getByRole('button', { name: 'Ver camadas' })
+  fireEvent.click(layers)
+  expect(layers).toHaveAttribute('aria-pressed', 'true')
+  const zoom = screen.getByRole('button', { name: 'Ampliar' })
+  fireEvent.click(zoom)
+  const viewport = screen.getByRole('region', { name: /Explore com/ })
+  expect(viewport).toHaveFocus()
+  expect(layers).toHaveAttribute('aria-pressed', 'false')
+  fireEvent.keyDown(viewport, { key: 'Escape' })
+  expect(zoom).toHaveFocus()
+  expect(screen.getByRole('img')).not.toHaveClass('is-zoomed')
+})

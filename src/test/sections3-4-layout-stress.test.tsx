@@ -27,3 +27,11 @@ describe('Projetos da Home e ferramentas: conteúdo completo', () => {
     })
   })
 })
+
+it('atalho da tecnologia abre o detalhe correspondente e transfere o foco', () => {
+  const { container, getByRole } = renderHome()
+  getByRole('button', { name: 'Python' }).click()
+  const summary = container.querySelector('.stack-grid details[open] summary')
+  expect(summary).toHaveTextContent('Python')
+  expect(summary).toHaveFocus()
+})

@@ -2,6 +2,8 @@
   "pt": {
     "gallery": "Telas do portal",
     "zoom": "Ampliar",
+    "layers": "Ver camadas",
+    "pan": "Explore com a rolagem ou as setas",
     "reset": "Restaurar",
     "simulation": "Simulação",
     "tasks": ["Consultar pedido", "Conferir fatura"],
@@ -18,6 +20,8 @@
   "en": {
     "gallery": "Portal screens",
     "zoom": "Zoom in",
+    "layers": "View layers",
+    "pan": "Explore by scrolling or using the arrow keys",
     "reset": "Reset",
     "simulation": "Simulation",
     "tasks": ["Look up order", "Check invoice"],
