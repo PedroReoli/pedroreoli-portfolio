@@ -17,9 +17,10 @@ describe('leitura sem scroll trap', () => {
       sectionIds.forEach(id => expect(container.querySelector('#' + id)).toBeVisible())
     }
   })
-  it('CSS de leitura não limita seções a telas nem cria painéis empilhados', () => {
+  it('cenas usam altura mínima e permitem crescer sem cortar conteúdo', () => {
     const styles = css('home') + css('film')
-    expect(styles).not.toMatch(/height:\s*(?:calc\([^;]*svh|100svh)/)
+    expect(styles).toMatch(/min-height:\s*100svh/)
+    expect(styles).not.toMatch(/(?:^|[;{])\s*height:\s*100svh/)
     expect(styles).not.toMatch(/\.film-panel|\.film-content|overflow-y:\s*(?:scroll|auto)/)
   })
 })

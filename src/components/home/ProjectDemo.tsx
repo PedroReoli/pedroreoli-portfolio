@@ -1,12 +1,38 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Check, Layers, Download, FileText, MousePointer2, Play, Search, ZoomIn, ZoomOut } from 'lucide-react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Maximize2, X, Check, Layers, Download, FileText, MousePointer2, Play, Search, ZoomIn, ZoomOut } from 'lucide-react'
 import demos from '@content/demos.json'
 import { useLanguage } from '@/context/LanguageContext'
 import { projectsContent } from '@/data/content'
 
+function Stage({ children, expanded, setExpanded }: { children: ReactNode; expanded: boolean; setExpanded: (value: boolean) => void }) {
+  const { language } = useLanguage()
+  const dialog = useRef<HTMLDialogElement>(null)
+  useLayoutEffect(() => {
+    if (expanded) dialog.current?.showModal()
+  }, [expanded])
+
+  return (
+    <div className="project-stage">
+      <button className="stage-expand" aria-haspopup="dialog" onClick={() => setExpanded(true)}>
+        <Maximize2 size={15}/>{language === 'pt' ? 'Tela cheia' : 'Full screen'}
+      </button>
+      {expanded ? (
+        <dialog ref={dialog} className="stage-dialog" aria-label={language === 'pt' ? 'Demonstração' : 'Demo'}
+          onClose={() => setExpanded(false)}>
+          <button className="stage-close" onClick={() => dialog.current?.close()}>
+            <X size={18}/>{language === 'pt' ? 'Fechar' : 'Close'}
+          </button>
+          {children}
+        </dialog>
+      ) : children}
+    </div>
+  )
+}
+
 function PortalGallery() {
   const { language } = useLanguage()
   const copy = demos[language]
+  const [expanded, setExpanded] = useState(false)
   const [current, select] = useState(0)
   const [mode, setMode] = useState<'overview' | 'zoom' | 'layers'>('overview')
   const zoom = mode === 'zoom'
@@ -15,11 +41,11 @@ function PortalGallery() {
   const zoomButton = useRef<HTMLButtonElement>(null)
   useLayoutEffect(() => {
     if (zoom) viewport.current?.focus({ preventScroll: true })
-  }, [zoom])
+  }, [zoom, expanded])
   const images = projectsContent.corporateProjectImages
   const image = images[current]
   return (
-    <div className="demo demo--portal">
+    <Stage expanded={expanded} setExpanded={setExpanded}><div className="demo demo--portal">
       <div className="demo__panel" data-mode={mode}>
         <div key={current} className="portal-viewport" ref={viewport}
           tabIndex={zoom ? 0 : undefined} role={zoom ? 'region' : undefined}
@@ -56,13 +82,14 @@ function PortalGallery() {
           <Layers size={16}/>{copy.layers}
         </button>
       </div>
-    </div>
+    </div></Stage>
   )
 }
 
 function AgentDemo() {
   const { language } = useLanguage()
   const copy = demos[language]
+  const [expanded, setExpanded] = useState(false)
   const [task, choose] = useState(0)
   const [step, setStep] = useState(-1)
   const running = step >= 0 && step < 2
@@ -73,7 +100,7 @@ function AgentDemo() {
   }, [running, step])
 
   return (
-    <div className="demo demo--agent">
+    <Stage expanded={expanded} setExpanded={setExpanded}><div className="demo demo--agent">
       <div className="demo__head"><span>{copy.simulation} / MCP</span><span>0{Math.max(0, step + 1)} / 03</span></div>
       <div className="demo__panel">
         <div className="demo__window" data-step={step}>
@@ -90,13 +117,14 @@ function AgentDemo() {
         ))}
         <button disabled={running} onClick={() => setStep(0)}><Play size={14}/>{running ? copy.running : copy.run}</button>
       </div>
-    </div>
+    </div></Stage>
   )
 }
 
 function AccessibilityDemo() {
   const { language } = useLanguage()
   const copy = demos[language]
+  const [expanded, setExpanded] = useState(false)
   const [selected, select] = useState(0)
   const surface = useRef<HTMLDivElement>(null)
   const [center, setCenter] = useState({ x: 0, y: 0 })
@@ -113,10 +141,10 @@ function AccessibilityDemo() {
     observer.observe(panel)
     observer.observe(target)
     return () => observer.disconnect()
-  }, [selected, language])
+  }, [selected, language, expanded])
   const roles = ['searchbox', 'link', 'button']
   return (
-    <div className="demo demo--argos">
+    <Stage expanded={expanded} setExpanded={setExpanded}><div className="demo demo--argos">
       <div className="demo__head"><span>{copy.simulation} / AXTree</span><span>{copy.inspect}</span></div>
       <div className="demo__panel">
         <div className="demo__window" ref={surface}>
@@ -133,7 +161,7 @@ function AccessibilityDemo() {
         <span className="demo__coordinates">X {center.x} · Y {center.y} px</span>
         <code>{selected === 0 ? 'focus' : 'click'}({roles[selected]}, "{copy.targets[selected]}")</code>
       </div>
-    </div>
+    </div></Stage>
   )
 }
 

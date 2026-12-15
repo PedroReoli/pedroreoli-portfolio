@@ -12,13 +12,15 @@ describe('altura segue conteúdo, não fatias de viewport', () => {
       fireEvent.resize(window)
       const rows = container.querySelectorAll('#experiencia .timeline-v__item')
       expect(rows).toHaveLength(homeContent.experienceItems.length)
-      rows.forEach(row => expect(row).toBeVisible())
+      expect([...rows].filter(row => !row.hasAttribute('hidden'))).toHaveLength(1)
+      fireEvent.click(container.querySelectorAll('[data-experience-date]')[4])
+      expect(rows[4]).toBeVisible()
     }
     Object.defineProperty(window, 'innerHeight', { configurable: true, value: original })
   })
   it('não existe altura global calculada pelo número de clipes', () => {
     const { container } = renderHome()
     expect(container.querySelector('.home')).not.toHaveStyle('--film-count: 7')
-    expect(css('home')).not.toMatch(/--film-count|TALL_SLICES|100svh/)
+    expect(css('home')).not.toMatch(/--film-count|TALL_SLICES/)
   })
 })

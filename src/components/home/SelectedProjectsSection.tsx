@@ -1,6 +1,7 @@
 import { ProjectDemo } from './ProjectDemo'
 import { useRouter } from '@/context/RouterContext'
-import { useRef } from 'react'
+import { SceneControls } from '@/components/common/SceneControls'
+import { useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { homeContent, interfaceContent } from '@/data/content'
 import { useLanguage } from '@/context/LanguageContext'
@@ -13,6 +14,7 @@ export function SelectedProjectsSection() {
   const section = interfaceContent.selectedProjects
   const copy = section[language]
   const projects = homeContent.featuredProjects
+  const [current, select] = useState(0)
   useReveal(sectionRef)
 
   function openProject(event: React.MouseEvent<HTMLAnchorElement>) {
@@ -25,24 +27,16 @@ export function SelectedProjectsSection() {
   return (
     <section ref={sectionRef} id={section.id} className="work-section section-dark">
       <div className="shell">
-        <div className="section-kicker section-kicker--dark" data-reveal>
-          <span>{section.sectionNumber}</span>
-          <p>{copy.eyebrow}</p>
-          <p>{projects.length.toString().padStart(2, '0')}</p>
+        <div className="scene-title" data-reveal>
+          <h2>{copy.title}<em>.</em></h2>
+          <SceneControls label={copy.navigation} index={current} count={projects.length} select={select} />
         </div>
-
-        <div className="work-section__heading">
-          <h2 data-reveal>{copy.title}<em>.</em></h2>
-          <a href={section.morePath} onClick={openProject} data-reveal data-reveal-delay="55">{copy.moreAction}<ArrowUpRight aria-hidden="true" /></a>
-        </div>
-
         <ul className="home-projects" aria-label={copy.eyebrow}>
-          {projects.map(project => (
+          {projects.map((project, index) => (
             <li
               key={project.number}
-              className="home-project"
-              data-reveal
-              data-reveal-delay="45"
+              className="home-project scene-cut"
+              hidden={current !== index}
             >
               <ProjectDemo id={project.id} />
               <a
@@ -74,6 +68,14 @@ export function SelectedProjectsSection() {
             </li>
           ))}
         </ul>
+        <div className="project-selector">
+          {projects.map((project, index) => (
+            <button key={project.id} aria-pressed={current === index} onClick={() => select(index)}>
+              <span>{project.number}</span>{project.title}
+            </button>
+          ))}
+          <a href={section.morePath} onClick={openProject}>{copy.moreAction}<ArrowUpRight size={16} /></a>
+        </div>
       </div>
     </section>
   )

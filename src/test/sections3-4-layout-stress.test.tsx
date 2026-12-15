@@ -1,3 +1,4 @@
+import { fireEvent } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import { homeContent, technologyContent } from '../data/content'
 import { renderHome } from './home-fixture'
@@ -28,10 +29,21 @@ describe('Projetos da Home e ferramentas: conteúdo completo', () => {
   })
 })
 
-it('atalho da tecnologia abre o detalhe correspondente e transfere o foco', () => {
-  const { container, getByRole } = renderHome()
-  getByRole('button', { name: 'Python' }).click()
-  const summary = container.querySelector('.stack-grid details[open] summary')
-  expect(summary).toHaveTextContent('Python')
-  expect(summary).toHaveFocus()
+it('troca a área sem empilhar as demais tecnologias', () => {
+  const { getByRole, queryByRole } = renderHome()
+  fireEvent.click(getByRole('button', { name: /Back-end & Dados/ }))
+  expect(getByRole('button', { name: 'Python' })).toBeVisible()
+  expect(queryByRole('button', { name: 'React' })).toBeNull()
+})
+
+it('mantém um único projeto ativo e permite voltar do primeiro ao último pelo teclado', () => {
+  const { container } = renderHome()
+  const current = () => container.querySelector('.home-project:not([hidden]) h3')
+  const controls = container.querySelector('.work-section .scene-controls')!
+  expect(current()).toHaveTextContent('Autocom3')
+  fireEvent.keyDown(controls, { key: 'ArrowLeft' })
+  expect(current()).toHaveTextContent('Argos-Action-1.5B')
+  fireEvent.click(controls.querySelector('button:last-child')!)
+  expect(current()).toHaveTextContent('Autocom3')
+  expect(container.querySelectorAll('.home-project:not([hidden])')).toHaveLength(1)
 })

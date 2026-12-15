@@ -66,6 +66,7 @@ describe('Application Rendering & Integration Tests', () => {
 
     // Experience Section
     expect(screen.getByText('TRAJETÓRIA.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Nov/2024' }));
     expect(within(screen.getByRole('list', { name: 'Capítulos da trajetória' })).getByRole('heading', { name: 'Autocom3' })).toBeInTheDocument();
 
     // Technical and academic work

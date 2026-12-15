@@ -85,3 +85,17 @@ describe('Página de Projetos', () => {
   })
 })
 
+
+it('troca os capítulos da Autocom3 sem empilhar cartões e galerias', () => {
+  window.history.replaceState(null, '', '/projetos')
+  const { container } = renderPage()
+  for (const id of ['desafios', 'arquitetura', 'galeria']) {
+    const stage = container.querySelector('#autocom3-' + id)!
+    const title = () => stage.querySelector('[class$="-grid"] > :not([hidden]) h4')?.textContent
+    const first = title()
+    expect(first).toBeTruthy()
+    fireEvent.click(stage.querySelector('.scene-controls button:last-child')!)
+    expect(title()).not.toEqual(first)
+    expect(stage.querySelectorAll('[class$="-grid"] > :not([hidden])')).toHaveLength(1)
+  }
+})

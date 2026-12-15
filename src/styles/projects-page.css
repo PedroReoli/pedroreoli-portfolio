@@ -1159,15 +1159,6 @@ html:has(.projects-case__modal[open]) { overflow: hidden; }
   .projects-case__modal-info p { display: none; }
 }
 
-@media (max-width: 768px) and (orientation: portrait) {
-  .projects-case__modal-content {
-    width: calc(100dvh - 1rem);
-    height: calc(100dvw - 1rem);
-    flex-shrink: 0;
-    transform: rotate(90deg);
-  }
-}
-
 @media (max-width: 860px) {
   .projects-page__heading,
   .projects-case__header {

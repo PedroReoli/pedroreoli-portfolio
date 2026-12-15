@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from 'lucide-react'
+import { SceneControls } from '@/components/common/SceneControls'
 import { Icon } from '@/components/common/Icon'
 import type { Language } from '@/types/content'
 import type { EditorialCase, EditorialScreenshot, EditorialGalleryGroup } from './projectEditorial'
@@ -27,10 +28,10 @@ function GalleryGroupCarousel({ group, language, onSelect }: { group: EditorialG
         </div>
         <div className="projects-case__carousel-nav">
           <span className="projects-case__carousel-counter">{currentIndex + 1} / {total}</span>
-          <button type="button" onClick={prev} aria-label="Imagem anterior" className="projects-case__carousel-btn">
+          <button type="button" onClick={prev} aria-label={language === 'pt' ? 'Imagem anterior' : 'Previous image'} className="projects-case__carousel-btn">
             <ChevronLeft size={16} />
           </button>
-          <button type="button" onClick={next} aria-label="Próxima imagem" className="projects-case__carousel-btn">
+          <button type="button" onClick={next} aria-label={language === 'pt' ? 'Próxima imagem' : 'Next image'} className="projects-case__carousel-btn">
             <ChevronRight size={16} />
           </button>
         </div>
@@ -41,10 +42,10 @@ function GalleryGroupCarousel({ group, language, onSelect }: { group: EditorialG
         onClick={() => onSelect(current)}
         role="button"
         tabIndex={0}
-        aria-label={`${current.title[language]} - Clique para expandir`}
+        aria-label={`${current.title[language]} — ${language === 'pt' ? 'Expandir' : 'Expand'}`}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(current); } }}
       >
-        <img src={current.src} alt={current.title[language]} loading="lazy" />
+        <img key={current.src} src={current.src} alt={current.title[language]} loading="lazy" />
         <span className="projects-case__gallery-zoom">
           <Icon name="arrow-up-right" size={16} />
         </span>
@@ -69,6 +70,10 @@ export function ProjectCase({ project, language }: Props) {
   const summaryCopy = language === 'pt'
     ? { title: 'Resumo do case', problem: 'O problema', contribution: 'Minha contribuição', results: 'Resultados', evidence: 'Evidência' }
     : { title: 'Case summary', problem: 'The problem', contribution: 'My contribution', results: 'Results', evidence: 'Evidence' }
+  const [storyIndex, setStory] = useState(0)
+  const [architecture, setArchitecture] = useState(0)
+  const [gallery, setGallery] = useState(0)
+  const [zoom, setZoom] = useState(false)
   const [modalIndex, setModalIndex] = useState<number | null>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
 
@@ -88,6 +93,7 @@ export function ProjectCase({ project, language }: Props) {
   }, [modalOpen])
 
   const handleSelectScreenshot = (img: EditorialScreenshot) => {
+    setZoom(false)
     const idx = allScreenshots.findIndex((s) => s.src === img.src)
     setModalIndex(idx !== -1 ? idx : 0)
   }
@@ -111,6 +117,13 @@ export function ProjectCase({ project, language }: Props) {
         </div>
         <p className="projects-case__intro">{project.introduction[language]}</p>
       </div>
+
+      {allScreenshots.length > 0 && (
+        <button className="case-cover" type="button" onClick={() => { setZoom(false); setModalIndex(0) }} aria-haspopup="dialog">
+          <img src={allScreenshots[0].src} alt={allScreenshots[0].title[language]} loading="lazy" />
+          <span>{language === 'pt' ? 'Abrir galeria' : 'Open gallery'} · {allScreenshots.length} <Icon name="arrow-up-right" size={17}/></span>
+        </button>
+      )}
 
       {summary && (
         <section className="projects-case__summary" aria-labelledby={`${project.id}-summary-title`}>
@@ -180,14 +193,15 @@ export function ProjectCase({ project, language }: Props) {
       {project.starStories && project.starStories.length > 0 && (
         <div className="projects-case__star-section" id={`${project.id}-desafios`} tabIndex={-1} data-project-topic>
           <header className="projects-case__sub-header">
-            <h3>{language === 'pt' ? 'Histórias de Desafios & Soluções' : 'Key Challenges & Solutions'}</h3>
+            <h3>{language === 'pt' ? 'Desafios e soluções' : 'Key Challenges & Solutions'}</h3>
             <p>{language === 'pt' ? 'Desafios críticos de arquitetura e entregas em produção' : 'Critical architecture challenges and production deliverables'}</p>
           </header>
+          <SceneControls label={language === 'pt' ? 'Desafios' : 'Challenges'} index={storyIndex} count={project.starStories.length} select={setStory}/>
           <div className="projects-case__star-grid">
             {project.starStories.map((story, idx) => (
               <div
                 key={story.title.pt}
-                className={`projects-case__star-card ${idx === 4 ? 'projects-case__star-card--centered' : ''}`}
+                className="projects-case__star-card scene-cut" hidden={idx !== storyIndex}
               >
                 <div className="projects-case__star-top">
                   <span className="projects-case__star-tag">{story.tag[language]}</span>
@@ -204,12 +218,13 @@ export function ProjectCase({ project, language }: Props) {
       {project.architectures && project.architectures.length > 0 && (
         <div className="projects-case__arch-section" id={`${project.id}-arquitetura`} tabIndex={-1} data-project-topic>
           <header className="projects-case__sub-header">
-            <h3>{language === 'pt' ? 'Arquitetura dos 4 Projetos do Ecossistema' : 'Ecosystem Architecture (4 Projects)'}</h3>
+            <h3>{language === 'pt' ? 'Arquitetura do ecossistema' : 'System architecture'}</h3>
             <p>{language === 'pt' ? 'Portal Web, ERP Desktop, Engine de Dev e App Mobile B2B' : 'Web Portal, Desktop ERP, Dev Engine and B2B Mobile App'}</p>
           </header>
+          <SceneControls label={language === 'pt' ? 'Arquitetura' : 'Architecture'} index={architecture} count={project.architectures.length} select={setArchitecture}/>
           <div className="projects-case__arch-grid">
-            {project.architectures.map((arch) => (
-              <div key={arch.title.pt} className="projects-case__arch-card">
+            {project.architectures.map((arch, index) => (
+              <div key={arch.title.pt} className="projects-case__arch-card scene-cut" hidden={index !== architecture}>
                 <h4>{arch.title[language]}</h4>
                 <code className="projects-case__arch-tech">{arch.tech[language]}</code>
                 <p>{arch.description[language]}</p>
@@ -225,8 +240,9 @@ export function ProjectCase({ project, language }: Props) {
             <h3>{language === 'pt' ? 'Galeria por Sistemas & Módulos' : 'Systems & Modules Gallery'}</h3>
             <p>{language === 'pt' ? 'Capturas organizadas por contexto operacional com dados sensíveis mascarados' : 'Screens categorized by business context with privacy-masked operational data'}</p>
           </header>
+          <SceneControls label={language === 'pt' ? 'Módulos' : 'Modules'} index={gallery} count={project.galleryGroups.length} select={setGallery}/>
           <div className="projects-case__carousels-grid">
-            {project.galleryGroups.map((group) => (
+            {project.galleryGroups.map((group, index) => index === gallery && (
               <GalleryGroupCarousel
                 key={group.id}
                 group={group}
@@ -244,6 +260,11 @@ export function ProjectCase({ project, language }: Props) {
           className="projects-case__modal"
           aria-label={selectedScreenshot.title[language]}
           onCancel={() => setModalIndex(null)}
+          onKeyDown={event => {
+            if (zoom && event.target instanceof HTMLElement && event.target.classList.contains('case-image')) return
+            if (event.key === 'ArrowLeft') prevModal()
+            if (event.key === 'ArrowRight') nextModal()
+          }}
           onClick={event => { if (event.target === event.currentTarget) setModalIndex(null) }}
         >
           <div className="projects-case__modal-content" onClick={(e) => e.stopPropagation()}>
@@ -251,7 +272,7 @@ export function ProjectCase({ project, language }: Props) {
               type="button"
               className="projects-case__modal-close"
               onClick={() => setModalIndex(null)}
-              aria-label="Fechar visualização"
+              aria-label={language === 'pt' ? 'Fechar visualização' : 'Close viewer'}
             >
               ✕
             </button>
@@ -260,16 +281,22 @@ export function ProjectCase({ project, language }: Props) {
                 type="button"
                 className="projects-case__modal-nav projects-case__modal-nav--prev"
                 onClick={prevModal}
-                aria-label="Imagem anterior"
+                aria-label={language === 'pt' ? 'Imagem anterior' : 'Previous image'}
               >
                 <ChevronLeft size={24} />
               </button>
-              <img src={selectedScreenshot.src} alt={selectedScreenshot.title[language]} />
+              <div key={selectedScreenshot.src} className="case-image" data-zoom={zoom} tabIndex={zoom ? 0 : undefined}>
+                <img src={selectedScreenshot.src} alt={selectedScreenshot.title[language]} />
+              </div>
+              <button className="case-zoom" onClick={() => setZoom(!zoom)} aria-pressed={zoom}
+                aria-label={language === 'pt' ? 'Ampliar imagem' : 'Zoom image'}>
+                {zoom ? <ZoomOut size={19}/> : <ZoomIn size={19}/>}
+              </button>
               <button
                 type="button"
                 className="projects-case__modal-nav projects-case__modal-nav--next"
                 onClick={nextModal}
-                aria-label="Próxima imagem"
+                aria-label={language === 'pt' ? 'Próxima imagem' : 'Next image'}
               >
                 <ChevronRight size={24} />
               </button>
