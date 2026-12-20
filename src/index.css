@@ -111,3 +111,13 @@
 @media(orientation:landscape) and (max-height:550px) {
  .hero-name, .hero-role { margin-top: 6px; font-size: .9rem; }
 }
+/* Reserve the sticky panel's viewport while its contents are off screen. */
+.home > [data-scroll-steps] > .shell {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 0;
+}
+@media (max-width:760px) and (prefers-reduced-motion:no-preference) {
+  .hero__headline b { animation: none; }
+  .hero__headline { animation: type-in .42s ease-out backwards; }
+}
+.app-footer { content-visibility: auto; contain-intrinsic-block-size: auto 100svh; }
