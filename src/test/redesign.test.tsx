@@ -1,0 +1,36 @@
+import { describe, expect, it } from 'vitest'
+import { renderToString } from 'react-dom/server'
+import { readFileSync } from 'node:fs'
+import { App } from '@/App'
+import projects from '@content/projectShowcase.json'
+import { resume } from '@content/interfaceContent.json'
+
+describe('vitrine de engenharia', () => {
+  it('mantém a ordem pública e o RemoteDesk apenas em texto', () => {
+    expect(projects.map(item => item.id)).toEqual(['autocom3','agents','remotedesk','achilles','argos','falaatipica'])
+    const remote = projects[2]
+    expect(remote.links).toHaveLength(0)
+    expect(remote.images).toHaveLength(0)
+    expect(JSON.stringify(remote)).not.toMatch(/https?:|www\.|\b(?:\d{1,3}\.){3}\d{1,3}\b|Fastify|PostgreSQL|Prisma/i)
+  })
+
+  it('oferece os dois currículos com cinco vínculos e a mesma seleção de projetos', () => {
+    for (const lang of ['pt','en'] as const) {
+      const profile = resume[lang]
+      expect(profile.experience).toHaveLength(5)
+      expect(profile.experience.filter(job => job.company === 'SIVIS Tecnologia')).toHaveLength(2)
+      expect(profile.projects.map(item => item.name)).toEqual(projects.slice(2).map(item => item.name))
+      expect(profile.summary).toContain('B2')
+      const path = 'public/resume/Pedro-Lucas-Reis-FullStack-AI-Engineer-' + lang.toUpperCase() + '.pdf'
+      expect(readFileSync(path).subarray(0,5).toString()).toEqual('%PDF-')
+    }
+  })
+
+  it('mantém links de navegação e contato no HTML antes da interação', () => {
+    const html = renderToString(<App />)
+    for (const target of ['/curriculo','/projetos?foco=ia','/projetos?foco=fullstack','/midia-blog']) {
+      expect(html).toContain('href="' + target + '"')
+    }
+    expect(html).toContain('mailto:')
+  })
+})

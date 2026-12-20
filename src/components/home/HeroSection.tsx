@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { ArrowDown, ArrowUpRight, FileText } from 'lucide-react'
-import { interfaceContent } from '@/data/content'
+import { interfaceContent, siteContent } from '@/data/content'
 import { useLanguage } from '@/context/LanguageContext'
 import { useRouter } from '@/context/RouterContext'
 import { useReveal } from '@/hooks/useReveal'
@@ -22,7 +22,7 @@ export function HeroSection() {
           <source
             type="image/webp"
             srcSet="/images/hero-bg-480.webp 480w, /images/hero-bg-640.webp 640w, /images/hero-bg-800.webp 800w, /images/hero-bg-1200.webp 1200w, /images/hero-bg-1672.webp 1672w"
-            sizes="(max-width: 760px) 140vw, min(93vw, 1320px)"
+            sizes="(max-width: 760px) 100vw, min(93vw, 1320px)"
           />
           <img
             ref={portraitRef}
@@ -39,17 +39,19 @@ export function HeroSection() {
 
       <div className="shell hero__shell">
         <div className="hero__copy">
-          <p className="hero__eyebrow">{copy.role}</p>
+          <p className="hero__eyebrow">{copy.availability}</p>
           <h1 className="hero__headline" aria-label={hero.name.accessible}>
             {[hero.name.firstLine, hero.name.secondLine].map((word, line) => (
               <span key={word} aria-hidden="true">
-                {Array.from(word).map((letter, index) => (
+                {Array.from(word.replaceAll(' ', '\u00a0')).map((letter, index) => (
                   <b key={index} style={{ animationDelay: (line * 5 + index) * 35 + 'ms' }}>{letter}</b>
                 ))}
                 {line === 1 && <b className="hero__dot">.</b>}
               </span>
             ))}
           </h1>
+          <p className="hero-name">{siteContent.legalName}</p>
+          <p className="hero-role">{copy.role}</p>
           <p className="hero__description">
             {copy.statement}
           </p>
@@ -73,18 +75,11 @@ export function HeroSection() {
             </a>
           </div>
         </div>
-        <div className="hero__rail" data-reveal>
-          <a className="hero__scroll-indicator" href="#sobre">
+        <div className="hero__rail">
+          <a className="hero__scroll-indicator" data-reveal href="#sobre">
             <ArrowDown size={16} aria-hidden="true" />{copy.scroll}
           </a>
-          <span>{copy.availability}</span>
-          <div>
-            {interfaceContent.footer.contacts.filter(link => ['github', 'linkedin'].includes(link.icon)).map(link => (
-              <a key={link.icon} href={link.href} target="_blank" rel="noreferrer">
-                {link.label}<ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-            ))}
-          </div>
+          <p className="hero-stack">{hero.stack}</p>
         </div>
       </div>
     </section>

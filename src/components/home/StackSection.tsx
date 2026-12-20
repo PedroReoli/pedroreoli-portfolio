@@ -9,6 +9,8 @@ import { SceneControls } from '@/components/common/SceneControls'
 
 export function StackSection() {
   const { language } = useLanguage()
+  const toolName = (tool: TechnologyTool) => language === 'en' ? tool.englishName ?? tool.name : tool.name
+  const all = useRef<HTMLDialogElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const section = interfaceContent.stack
   const copy = section[language]
@@ -21,6 +23,7 @@ export function StackSection() {
       <div ref={panel} className="shell" data-reveal>
         <div className="scene-title">
           <h2>{copy.title} <em>{section.titleAccent}</em></h2>
+          <button className="all-stack" onClick={() => all.current?.showModal()}>{language === 'pt' ? 'Ver todas' : 'View all'}</button>
           <SceneControls label={copy.ariaLabel} index={current} count={groups.length} select={select} />
         </div>
         <div className="stack-layout">
@@ -44,7 +47,7 @@ export function StackSection() {
                         dialog.current?.showModal()
                       }}>
                         <Icon name={entry.icon} image={entry.image} size={26} />
-                        {entry.name}
+                        {toolName(entry)}
                       </button>
                     </li>
                   ))}
@@ -54,9 +57,13 @@ export function StackSection() {
           </div>
         </div>
       </div>
+      <dialog ref={all} className="timeline-details" aria-label="Stack">
+        <div className="timeline-details__header"><h3>Stack</h3><button aria-label={language === 'pt' ? 'Fechar' : 'Close'} onClick={() => all.current?.close()}><X /></button></div>
+        {groups.map(group => <p key={group.number}><strong>{group.title[language]}</strong><br />{group.tools.map(toolName).join(' · ')}</p>)}
+      </dialog>
       <dialog ref={dialog} className="timeline-details" aria-labelledby="tool-name">
         <div className="timeline-details__header">
-          <h3 id="tool-name">{tool?.name}</h3>
+          <h3 id="tool-name">{tool && toolName(tool)}</h3>
           <button aria-label={language === 'pt' ? 'Fechar' : 'Close'} onClick={() => dialog.current?.close()}><X size={18}/></button>
         </div>
         <strong>{tool?.where?.[language]}</strong>

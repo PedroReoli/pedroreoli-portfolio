@@ -56,6 +56,16 @@
     ]
   },
   "seo": {
+    "curriculum": {
+      "pt": {
+        "title": "Currículo",
+        "description": "Experiência, projetos, formação e currículos de Pedro Lucas Reis em português e inglês."
+      },
+      "en": {
+        "title": "Resume",
+        "description": "Experience, projects, education and resumes for Pedro Lucas Reis in English and Portuguese."
+      }
+    },
     "home": {
       "pt": {
         "title": "Full Stack Developer e AI Engineer",
@@ -102,8 +112,8 @@
     "sectionNumber": "01",
     "name": {
       "accessible": "Pedro Reoli",
-      "firstLine": "PEDRO",
-      "secondLine": "REOLI"
+      "firstLine": "Pedro",
+      "secondLine": "Reoli"
     },
     "location": "Volta Redonda, BR",
     "actionHref": "#projetos-selecionados",
@@ -114,21 +124,26 @@
     },
     "pt": {
       "eyebrow": "Portfólio",
-      "role": "Full Stack Developer · AI Engineer",
-      "statement": "Construo sistemas que empresas usam todos os dias e agentes de IA que aprendem a operá-los.",
-      "availability": "Remoto · Brasil",
+      "role": "Full Stack Developer & AI Engineer",
+      "statement": "Desde 2022, desenvolvo produtos web. Hoje também integro agentes de IA.",
+      "availability": "Disponível para trabalho remoto",
       "scroll": "Desça para explorar",
       "action": "Ver projetos",
       "actionShort": "Projetos"
     },
     "en": {
       "eyebrow": "Portfolio",
-      "role": "Full Stack Developer · AI Engineer",
-      "statement": "I build software companies use every day and AI agents that learn to operate it.",
-      "availability": "Remote · Brazil",
+      "role": "Full Stack Developer & AI Engineer",
+      "statement": "Building web products since 2022. Today I also integrate AI agents.",
+      "availability": "Available for remote roles",
       "scroll": "Scroll to explore",
       "action": "See the work",
       "actionShort": "Work"
+    },
+    "stack": "TypeScript · React · Next.js · Node.js · Python · C# · PostgreSQL · LLMs · RAG · MCP",
+    "context": {
+      "pt": "Remoto · Brasil e exterior · UTC-3 · Inglês B2 · CLT ou PJ",
+      "en": "Remote · Brazil and worldwide · UTC-3 · B2 English · Employee or contractor"
     }
   },
   "about": {
@@ -147,7 +162,7 @@
       "portraitRole": "Engenheiro de software",
       "areas": "Full Stack / Arquitetura / IA",
       "title": "Quem eu sou",
-      "summary": "Sou Pedro, engenheiro de software em Volta Redonda. Na Autocom3, criei componentes que aceleraram a entrega de novas telas. Hoje também pesquiso como agentes de IA interpretam e usam essas interfaces.",
+      "summary": "React e Design Systems para criar telas mais rápido.\nAPIs com Node.js e C#, dados em PostgreSQL e AWS.\nAgentes com RAG, MCP e avaliações de prompts.\nProjetos autorais de automação e tecnologia assistiva.",
       "statsLabel": "Destaques da carreira"
     },
     "en": {
@@ -157,12 +172,12 @@
       "portraitRole": "Software engineer",
       "areas": "Full Stack / Architecture / AI",
       "title": "Who I am",
-      "summary": "I’m Pedro, a software engineer based in Volta Redonda. At Autocom3, I built components that helped teams ship screens faster. I also research how AI agents understand and use interfaces.",
+      "summary": "React and design systems for faster UI delivery.\nNode.js and C# APIs, PostgreSQL and AWS.\nAgents with RAG, MCP and prompt evaluations.\nPersonal projects in automation and assistive technology.",
       "statsLabel": "Career highlights"
     },
     "stats": [
       {
-        "value": "04",
+        "value": "4+",
         "pt": "anos de experiência",
         "en": "years of experience"
       },
@@ -197,9 +212,9 @@
         "en": "AI agents orchestrated concurrently"
       },
       {
-        "value": "75%",
-        "pt": "menos tempo na triagem de fraudes, na Domus",
-        "en": "less time spent on fraud triage at Domus"
+        "value": "60/60",
+        "pt": "ações destrutivas simuladas bloqueadas no Argos v2",
+        "en": "simulated destructive actions blocked in Argos v2"
       }
     ]
   },
@@ -256,10 +271,17 @@
     },
     "items": [
       {
-        "id": "corporativo",
+        "id": "todos",
         "label": {
-          "pt": "Corporativo",
-          "en": "Enterprise"
+          "pt": "Todos",
+          "en": "All"
+        }
+      },
+      {
+        "id": "fullstack",
+        "label": {
+          "pt": "Full Stack",
+          "en": "Full Stack"
         }
       },
       {
@@ -267,20 +289,6 @@
         "label": {
           "pt": "IA",
           "en": "AI"
-        }
-      },
-      {
-        "id": "clientes",
-        "label": {
-          "pt": "Clientes",
-          "en": "Clients"
-        }
-      },
-      {
-        "id": "proprios",
-        "label": {
-          "pt": "Próprios",
-          "en": "Personal"
         }
       }
     ]
@@ -574,6 +582,14 @@
           "pt": "Notas",
           "en": "Notes"
         }
+      },
+      {
+        "path": "/curriculo",
+        "icon": "file-text",
+        "label": {
+          "pt": "Currículo",
+          "en": "Resume"
+        }
       }
     ],
     "pt": {
@@ -581,7 +597,7 @@
       "work": "Projetos",
       "notes": "Notas",
       "skip": "Pular para o conteúdo",
-      "homeAria": "Ir para o início",
+      "homeAria": "Pedro Reoli, ir para o início",
       "siteLinks": "Links do site",
       "switchLanguage": "Mudar idioma para inglês",
       "contact": "Vamos conversar",
@@ -594,9 +610,9 @@
       "work": "Work",
       "notes": "Notes",
       "skip": "Skip to content",
-      "homeAria": "Go to home",
+      "homeAria": "Pedro Reoli, home",
       "siteLinks": "Site links",
-      "switchLanguage": "Switch language to Portuguese",
+      "switchLanguage": "Switch to Portuguese",
       "contact": "Let's talk",
       "closeMenu": "Close menu",
       "openMenu": "Open menu",
@@ -618,17 +634,6 @@
         "detail": {
           "pt": "Enviar e-mail",
           "en": "Send an email"
-        }
-      },
-      {
-        "label": "WhatsApp",
-        "href": "https://wa.me/5524993264040",
-        "icon": "whatsapp",
-        "color": "#FBBF24",
-        "external": true,
-        "detail": {
-          "pt": "Enviar mensagem",
-          "en": "Send a message"
         }
       },
       {
@@ -660,10 +665,10 @@
       "githubDetail": "Código e repositórios",
       "linkedinDetail": "Trajetória profissional",
       "eyebrow": "Contato",
-      "description": "Conte um pouco sobre o produto, a equipe e o desafio técnico que você tem em mãos.",
-      "prompt": "Qual problema vamos resolver juntos?",
-      "ctaFirst": "VAMOS",
-      "ctaSecond": "CONVERSAR.",
+      "description": "Para conversar sobre uma vaga, um projeto de engenharia ou meu código, envie um e-mail.",
+      "prompt": "Aberto a posições remotas em Full Stack e IA",
+      "ctaFirst": "FALE",
+      "ctaSecond": "COMIGO.",
       "linksLabel": "Contato e redes sociais",
       "externalLabel": " (abre em nova aba)",
       "backToTop": "Voltar ao topo"
@@ -674,13 +679,321 @@
       "githubDetail": "Code and repositories",
       "linkedinDetail": "Professional experience",
       "eyebrow": "Contact",
-      "description": "Tell me about your product, your team and the technical challenge you’re facing.",
-      "prompt": "What problem can we solve together?",
-      "ctaFirst": "LET'S",
-      "ctaSecond": "TALK.",
+      "description": "Email me about an engineering role, a technical project or my code.",
+      "prompt": "Open to remote Full Stack and AI roles",
+      "ctaFirst": "GET IN",
+      "ctaSecond": "TOUCH.",
       "linksLabel": "Contact and social profiles",
       "externalLabel": " (opens in a new tab)",
       "backToTop": "Back to top"
+    }
+  },
+  "resume": {
+    "pt": {
+      "config": {
+        "template": "classic",
+        "palette": "reoli-navy",
+        "typeface": "modern-sans",
+        "colors": {
+          "primary": "#1F374D",
+          "dark": "#142636",
+          "soft": "#E7EEF3",
+          "divider": "#CBD5DD"
+        },
+        "tech_label": "Tecnologias",
+        "section_names": {
+          "summary": "Resumo",
+          "skills": "Stack",
+          "experience": "Experiência",
+          "projects": "Projetos",
+          "education": "Formação",
+          "languages": "Idiomas"
+        }
+      },
+      "layout": {
+        "density": "balanced"
+      },
+      "person": {
+        "name": "Pedro Lucas Reis",
+        "email": "pedrosousa2160@gmail.com",
+        "github": "https://github.com/PedroReoli",
+        "linkedin": "https://www.linkedin.com/in/pedro-lucas-reis-a93945171/",
+        "portfolio": "https://pedroreis.vercel.app"
+      },
+      "headline": "Full Stack Developer & AI Engineer (LLMs, RAG, MCP)",
+      "summary": "Software em produção desde 2022. Construo produtos web de ponta a ponta com TypeScript, React, Next.js e Node.js, e coloco IA confiável dentro deles com RAG, MCP e agentes. 4+ anos desde ago/2022 · 100% remoto · Brasil / LATAM / Global · UTC-3 · Inglês B2 (conversação técnica) · CLT ou PJ.",
+      "skills": {
+        "Frontend": [
+          "React",
+          "TypeScript",
+          "Next.js",
+          "Angular",
+          "React Native",
+          "Expo"
+        ],
+        "Backend": [
+          "Node.js",
+          "NestJS",
+          "C#",
+          "PostgreSQL",
+          "SQL Server",
+          "AWS"
+        ],
+        "IA": [
+          "Python",
+          "LLMs",
+          "RAG",
+          "MCP",
+          "JSON Schema",
+          "Jev",
+          "tracing",
+          "9Router",
+          "LoRA"
+        ]
+      },
+      "experience": [
+        {
+          "company": "SIVIS Tecnologia",
+          "role": "Software Engineer | Frontend, Integrações e IA",
+          "dates": "Nov/2025 / Atual · Remoto · Freelance",
+          "summary": "Evoluo interfaces corporativas em produção e conecto as telas a sistemas de gestão, cobrança e mensageria.",
+          "bullets": [
+            "Integrei Trello e Jira via MCP e trabalhei com desenvolvimento orientado por especificações.",
+            "Integrei telas em React, Next.js e Angular a APIs REST e serviços externos."
+          ]
+        },
+        {
+          "company": "Domus Dev",
+          "role": "Engenheiro de Software Full Stack Pleno · IA aplicada",
+          "dates": "Out/2025 / Atual · Remoto · Autônomo",
+          "summary": "Desenvolvo sistemas de gestão e automatizo rotinas financeiras e operacionais com IA.",
+          "bullets": [
+            "Implementei buscas em documentos e dados internos com RAG, usando embeddings, busca vetorial, reranking e banco em grafo.",
+            "Usei tracing, 9Router e avaliações com Jev para detectar regressões de prompt."
+          ]
+        },
+        {
+          "company": "Autocom3 Tecnologia",
+          "role": "Engenheiro de Software Full Stack Pleno · IA aplicada",
+          "dates": "Nov/2024 / Presente · Híbrido",
+          "summary": "Desenvolvo portais de gestão e autoatendimento usados por mais de 20 organizações.",
+          "bullets": [
+            "Criei um portal com mais de 120 páginas em Next.js.",
+            "Com 500+ componentes reutilizáveis, reduzimos em até 70% o tempo para criar telas.",
+            "Otimizei o cache e a busca de dados. O tempo de carregamento caiu em até 40%.",
+            "Implementei APIs com JWT na AWS e orquestrei 20 agentes simultâneos com MCP.",
+            "Trabalhei no Autocom3 Flex com React Native e Expo."
+          ]
+        },
+        {
+          "company": "UniFOA / EVA.Tech",
+          "role": "Mentor de Tecnologia e IA",
+          "dates": "Jun/2024 / Dez/2024 · Presencial · Volta Redonda/RJ",
+          "summary": "Atuei por seis meses em um programa de inclusão digital do UniFOA e do Sebrae.",
+          "bullets": [
+            "Orientei mais de 30 participantes em lógica de programação, desenvolvimento web e IA.",
+            "Conduzi oficinas em que as pessoas transformavam ideias em protótipos."
+          ]
+        },
+        {
+          "company": "SIVIS Tecnologia",
+          "role": "Junior Full Stack Engineer",
+          "dates": "Ago/2022 / Jun/2024 · Presencial",
+          "summary": "Desenvolvi um sistema que associações e clubes usavam para acompanhar operações e cobranças.",
+          "bullets": [
+            "Criei painéis e relatórios para acompanhar a operação e os fluxos financeiros.",
+            "Integrei serviços de pagamento e mantive os bancos de dados do sistema."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "name": "RemoteDesk",
+          "description": "44 ferramentas MCP com execução controlada no Windows. Separei a decisão do agente da execução em um runtime determinístico. A sessão exige código de uso único e aprovação local. Usei OAuth e integração contínua no Windows."
+        },
+        {
+          "name": "Achilles CDP Agent",
+          "description": "Projeto pessoal MIT usado na Domus para automação web e QA. Criei um servidor MCP para Chrome, Edge e apps Windows que devolve o controle à pessoa em login, CAPTCHA e 2FA."
+        },
+        {
+          "name": "Argos-Action-1.5B",
+          "description": "A proteção da v2 bloqueou 60 de 60 cenários destrutivos simulados. Ajustei o modelo com LoRA para propor chamadas MCP a partir da árvore de acessibilidade. Na v2, uma regra determinística valida a ação antes de delegar a execução ao Achilles."
+        },
+        {
+          "name": "FalaAtípica",
+          "description": "TCC publicado nos anais Tudo é Ciência em janeiro de 2026 e citado no Correio da Manhã. Projetei pranchas interativas para comunicação por imagens e módulos de acompanhamento para famílias e profissionais."
+        }
+      ],
+      "education": [
+        {
+          "degree": "Bacharelado em Sistemas de Informação",
+          "institution": "UniFOA",
+          "dates": "2022 / 2025"
+        }
+      ],
+      "languages": [
+        {
+          "language": "Português",
+          "level": "Nativo"
+        },
+        {
+          "language": "Inglês",
+          "level": "B2, conversação técnica"
+        }
+      ]
+    },
+    "en": {
+      "config": {
+        "template": "classic",
+        "palette": "reoli-navy",
+        "typeface": "modern-sans",
+        "colors": {
+          "primary": "#1F374D",
+          "dark": "#142636",
+          "soft": "#E7EEF3",
+          "divider": "#CBD5DD"
+        },
+        "tech_label": "Technologies",
+        "section_names": {
+          "summary": "Summary",
+          "skills": "Stack",
+          "experience": "Experience",
+          "projects": "Projects",
+          "education": "Education",
+          "languages": "Languages"
+        }
+      },
+      "layout": {
+        "density": "balanced"
+      },
+      "person": {
+        "name": "Pedro Lucas Reis",
+        "email": "pedrosousa2160@gmail.com",
+        "github": "https://github.com/PedroReoli",
+        "linkedin": "https://www.linkedin.com/in/pedro-lucas-reis-a93945171/",
+        "portfolio": "https://pedroreis.vercel.app"
+      },
+      "headline": "Full Stack Developer & AI Engineer (LLMs, RAG, MCP)",
+      "summary": "Shipping production software since 2022. I build end-to-end web products with TypeScript, React, Next.js, and Node.js, and integrate reliable AI with RAG, MCP, and agents. 4+ years since Aug 2022 · Fully remote · Brazil / LATAM / Global · UTC-3 · B2 English (technical conversations) · Employment or contract.",
+      "skills": {
+        "Frontend": [
+          "React",
+          "TypeScript",
+          "Next.js",
+          "Angular",
+          "React Native",
+          "Expo"
+        ],
+        "Backend": [
+          "Node.js",
+          "NestJS",
+          "C#",
+          "PostgreSQL",
+          "SQL Server",
+          "AWS"
+        ],
+        "AI": [
+          "Python",
+          "LLMs",
+          "RAG",
+          "MCP",
+          "JSON Schema",
+          "Jev",
+          "tracing",
+          "9Router",
+          "LoRA"
+        ]
+      },
+      "experience": [
+        {
+          "company": "SIVIS Tecnologia",
+          "role": "Software Engineer | Frontend, Integrations and AI",
+          "dates": "Nov/2025 / Present · Remote · Freelance",
+          "summary": "I improve production business interfaces and connect them to management, billing and messaging systems.",
+          "bullets": [
+            "Integrated Trello and Jira through MCP and used spec-driven development.",
+            "Integrated React, Next.js and Angular screens with REST APIs and external services."
+          ]
+        },
+        {
+          "company": "Domus Dev",
+          "role": "Mid-level Full Stack Software Engineer · Applied AI",
+          "dates": "Oct/2025 / Present · Remote · Self-employed",
+          "summary": "I build business management software and use AI to automate financial and operational tasks.",
+          "bullets": [
+            "Implemented internal document and data search with RAG, using embeddings, vector search, reranking and a graph database.",
+            "Used tracing, 9Router and Jev evaluations to catch prompt regressions."
+          ]
+        },
+        {
+          "company": "Autocom3 Tecnologia",
+          "role": "Mid-level Full Stack Software Engineer · Applied AI",
+          "dates": "Nov/2024 / Present · Hybrid",
+          "summary": "I build management and self-service portals used by more than 20 organizations.",
+          "bullets": [
+            "Built a Next.js portal with more than 120 pages.",
+            "Our library of 500+ reusable components cut screen development time by up to 70%.",
+            "Improved caching and data fetching, cutting load times by up to 40%.",
+            "Built APIs with JWT on AWS and orchestrated 20 concurrent MCP agents.",
+            "Worked on Autocom3 Flex with React Native and Expo."
+          ]
+        },
+        {
+          "company": "UniFOA / EVA.Tech",
+          "role": "Technology and AI Mentor",
+          "dates": "Jun/2024 / Dec/2024 · On-site · Volta Redonda/RJ",
+          "summary": "I spent six months mentoring in a digital inclusion program run by UniFOA and Sebrae.",
+          "bullets": [
+            "Mentored over 30 participants in programming fundamentals, web development and AI.",
+            "Led hands-on workshops where participants turned ideas into prototypes."
+          ]
+        },
+        {
+          "company": "SIVIS Tecnologia",
+          "role": "Junior Full Stack Engineer",
+          "dates": "Aug/2022 / Jun/2024 · On-site",
+          "summary": "I worked on management software that associations and clubs used to track operations and billing.",
+          "bullets": [
+            "Built dashboards and reports to track operations and financial workflows.",
+            "Integrated payment services and maintained the system's databases."
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "name": "RemoteDesk",
+          "description": "44 MCP tools with controlled execution on Windows. I separated agent decisions from execution in a deterministic runtime. Each session requires a single-use code and local approval. I used OAuth and Windows continuous integration."
+        },
+        {
+          "name": "Achilles CDP Agent",
+          "description": "Personal MIT project used at Domus for web automation and QA. I built an MCP server for Chrome, Edge and Windows apps that hands control back to a person for login, CAPTCHA and 2FA."
+        },
+        {
+          "name": "Argos-Action-1.5B",
+          "description": "The v2 guardrail blocked all 60 simulated destructive scenarios. I fine-tuned the model with LoRA to propose MCP calls from the accessibility tree. In v2 a deterministic guardrail checks actions before handing execution to Achilles."
+        },
+        {
+          "name": "FalaAtípica",
+          "description": "Capstone published in the Tudo é Ciência proceedings in January 2026 and covered by Correio da Manhã. I designed interactive picture boards and tracking modules for families and practitioners."
+        }
+      ],
+      "education": [
+        {
+          "degree": "BSc in Information Systems",
+          "institution": "UniFOA",
+          "dates": "2022 / 2025"
+        }
+      ],
+      "languages": [
+        {
+          "language": "Portuguese",
+          "level": "Native"
+        },
+        {
+          "language": "English",
+          "level": "B2, technical conversations"
+        }
+      ]
     }
   }
 }

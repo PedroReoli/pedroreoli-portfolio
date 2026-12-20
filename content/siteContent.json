@@ -3,7 +3,7 @@
   "brand": { "first": "Pedro", "last": "Reoli" },
   "legalName": "Pedro Lucas Reis",
   "siteUrl": "https://pedroreis.vercel.app",
-  "defaultShareImage": "/eu-profissional.png",
+  "defaultShareImage": "/images/share.jpg",
   "staticAssets": { "favicon": "/favicon.ico" },
   "email": "pedrosousa2160@gmail.com",
   "routes": {
@@ -25,8 +25,8 @@
     ]
   },
   "social": {
+    "huggingface": "https://huggingface.co/pedroreoli",
     "github": "https://github.com/PedroReoli",
-    "whatsapp": "https://wa.me/5524993264040",
     "linkedin": "https://www.linkedin.com/in/pedro-lucas-reis-a93945171/"
   },
   "profile": {

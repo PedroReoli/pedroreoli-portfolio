@@ -23,6 +23,7 @@ describe('Home: leitura em fluxo normal substitui painéis sincronizados', () =>
     expect(container.querySelectorAll('footer#contato')).toHaveLength(1)
     expect(container.querySelector('#experiencia footer')).toBeNull()
     expect(container.querySelector('main')?.nextElementSibling?.tagName).toBe('FOOTER')
-    expect(container.querySelectorAll('.contact-grid a')).toHaveLength(4)
+    expect(container.querySelectorAll('.contact-grid a')).toHaveLength(3)
+    expect(container.querySelectorAll('footer a[download]')).toHaveLength(2)
   })
 })

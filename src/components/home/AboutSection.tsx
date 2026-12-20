@@ -14,10 +14,12 @@ export function AboutSection() {
   return (
     <section ref={ref} data-scroll-steps id={about.id} className="about">
       <div ref={panel} className="shell about__shell" data-reveal>
-        <div className="section-kicker"><p>{copy.eyebrow}</p><p>{copy.location}</p></div>
+        <div className="section-kicker"><p>{copy.eyebrow}</p><p>{interfaceContent.hero.context[language]}</p></div>
         <div className="about__center">
           <h2 className="about__heading">{copy.title}</h2>
-          <p className="about__summary">{copy.summary}</p>
+          <div className="about__summary">
+            {copy.summary.split('\n').map(line => <p key={line}>{line}</p>)}
+          </div>
         </div>
         <div className="about__metrics" role="region" aria-label={copy.statsLabel}>
           {groups.map((group, index) => (

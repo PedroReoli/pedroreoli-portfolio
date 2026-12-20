@@ -1,0 +1,10 @@
+# Pedro Lucas Reis (Pedro Reoli)
+
+> Full Stack Developer & AI Engineer based in Brazil. Production software since August 2022. TypeScript, React, Next.js, Node.js, Python, C#, PostgreSQL, LLMs, RAG and MCP.
+
+## Portfolio
+- [Overview](https://pedroreis.vercel.app/)
+- [Engineering cases](https://pedroreis.vercel.app/projetos)
+- [Articles and publications](https://pedroreis.vercel.app/midia-blog)
+- [Resume in Portuguese and English](https://pedroreis.vercel.app/curriculo)
+- [GitHub](https://github.com/PedroReoli)

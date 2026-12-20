@@ -14,8 +14,8 @@ describe('Projetos da Home e ferramentas: conteúdo completo', () => {
       expect(cards[i].querySelector('.project-card__desc')).not.toHaveTextContent(/92.2%|Windows nativo/)
       expect(cards[i].querySelector('a')).toHaveAttribute('href', project.href)
     })
-    expect(cards[2]).toHaveTextContent('Argos-Action-1.5B')
-    expect(cards[2].querySelector('a')).toHaveAttribute('href', '/projetos?tipo=ia#argos')
+    expect(cards[4]).toHaveTextContent('Argos-Action-1.5B')
+    expect(cards[4].querySelector('a')).toHaveAttribute('href', '/projetos#argos')
   })
   it('expõe todos os grupos e ferramentas com seus ícones', () => {
     const { container } = renderHome()
@@ -42,7 +42,7 @@ it('mantém um único projeto ativo e permite voltar do primeiro ao último pelo
   const controls = container.querySelector('.work-section .scene-controls')!
   expect(current()).toHaveTextContent('Autocom3')
   fireEvent.keyDown(controls, { key: 'ArrowLeft' })
-  expect(current()).toHaveTextContent('Argos-Action-1.5B')
+  expect(current()).toHaveTextContent('FalaAtípica')
   fireEvent.click(controls.querySelector('button:last-child')!)
   expect(current()).toHaveTextContent('Autocom3')
   expect(container.querySelectorAll('.home-project:not([hidden])')).toHaveLength(1)

@@ -1,6 +1,117 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/projetos",
+      "destination": "/projetos.html"
+    },
+    {
+      "source": "/midia-blog",
+      "destination": "/midia-blog.html"
+    },
+    {
+      "source": "/curriculo",
+      "destination": "/curriculo.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/resume",
+      "destination": "/curriculo",
+      "permanent": true
+    },
+    {
+      "source": "/projetos=corporativos",
+      "destination": "/projetos?tipo=corporativo",
+      "permanent": true
+    },
+    {
+      "source": "/projetos=coprporativos",
+      "destination": "/projetos?tipo=corporativo",
+      "permanent": true
+    },
+    {
+      "source": "/projetos=gerais",
+      "destination": "/projetos?tipo=gerais",
+      "permanent": true
+    },
+    {
+      "source": "/midia-e-blog",
+      "destination": "/midia-blog",
+      "permanent": true
+    },
+    {
+      "source": "/dossie-tecnico",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/dossie",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/notas",
+      "destination": "/midia-blog",
+      "permanent": true
+    },
+    {
+      "source": "/curriculo.pdf",
+      "destination": "/resume/Pedro-Lucas-Reis-FullStack-AI-Engineer-PT.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/resume/curriculo.pdf",
+      "destination": "/resume/Pedro-Lucas-Reis-FullStack-AI-Engineer-PT.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Pedro_Lucas_Reis_Frontend.pdf",
+      "destination": "/resume/Pedro-Lucas-Reis-FullStack-AI-Engineer-PT.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/resume/Pedro_Lucas_Reis_Frontend.pdf",
+      "destination": "/resume/Pedro-Lucas-Reis-FullStack-AI-Engineer-PT.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Pedro_Lucas_Reis_Fullstack.pdf",
+      "destination": "/resume/Pedro-Lucas-Reis-FullStack-AI-Engineer-PT.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/resume/Pedro_Lucas_Reis_Fullstack.pdf",
+      "destination": "/resume/Pedro-Lucas-Reis-FullStack-AI-Engineer-PT.pdf",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
   ]
 }

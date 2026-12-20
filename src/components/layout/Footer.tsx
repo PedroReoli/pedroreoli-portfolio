@@ -1,3 +1,4 @@
+import { ResumeDownloads } from '@/pages/ResumePage'
 import { useRef } from 'react'
 import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import { interfaceContent, siteContent } from '@/data/content'
@@ -52,6 +53,7 @@ export function Footer({ embedded = false }: { embedded?: boolean } = {}) {
             </a>
           ))}
         </nav>
+        <ResumeDownloads />
 
         <div className="contact-section__bottom" data-reveal data-reveal-delay="110">
           <p>© {new Date().getFullYear()} {siteContent.legalName}</p>

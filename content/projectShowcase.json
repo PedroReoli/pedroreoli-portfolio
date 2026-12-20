@@ -1,17 +1,33 @@
 [
   {
     "id": "autocom3",
-    "name": "Autocom3",
+    "name": "Autocom3 + Autocom3 Flex",
+    "title": {
+      "pt": "Autocom3 + Autocom3 Flex",
+      "en": "Autocom3 + Autocom3 Flex"
+    },
     "categories": [
-      "corporativo"
+      "fullstack"
     ],
-    "summary": {
-      "pt": "Um portal para gerenciar vendas, licenças e faturamento em um só lugar.",
-      "en": "One portal for sales, licensing and billing."
+    "stack": {
+      "pt": "Next.js · React · TypeScript · TanStack Query · NestJS · C# · AWS · Tauri · React Native · Expo",
+      "en": "Next.js · React · TypeScript · TanStack Query · NestJS · C# · AWS · Tauri · React Native · Expo"
+    },
+    "problem": {
+      "pt": "Quatro logins e telas duplicadas dificultavam a operação do ERP.",
+      "en": "Four logins and duplicate screens complicated ERP workflows."
     },
     "contribution": {
-      "pt": "Construí o Portal Unificado em Next.js, liderei o Design System e otimizei o carregamento de dados.",
-      "en": "I built the unified Next.js portal, led the design system, and optimized data loading."
+      "pt": "Unifiquei o acesso a 120+ páginas para 20+ organizações. Criei um Design System com 500+ componentes, otimizei o cache e desenvolvi APIs Node.js, NestJS e C# na AWS. Mantive apps Vue.js de clientes e trabalhei no Flex, app B2B em React Native e Expo.",
+      "en": "I unified access to 120+ pages for 20+ organizations. I built a 500+ component design system, optimized caching and developed Node.js, NestJS and C# APIs on AWS. I maintained client Vue.js apps and worked on Flex, a React Native and Expo B2B app."
+    },
+    "summary": {
+      "pt": "Até 70% menos tempo para criar telas e carregamento até 40% mais rápido.",
+      "en": "Up to 70% less time to build screens and up to 40% faster loading."
+    },
+    "evaluation": {
+      "pt": "Cerca de 60% menos tráfego repetitivo, TTI abaixo de 1,2 s. APIs com 99,9% de disponibilidade e p95 abaixo de 300 ms. A migração de Electron para Tauri reduziu o pacote em cerca de 80%.",
+      "en": "About 60% less redundant traffic, TTI under 1.2 s. APIs reached 99.9% uptime and p95 below 300 ms. Moving from Electron to Tauri reduced package size by about 80%."
     },
     "note": {
       "pt": "As capturas usam dados fictícios e mascarados para preservar o sigilo das empresas.",
@@ -121,45 +137,143 @@
     ]
   },
   {
-    "id": "propose",
-    "name": "Propose",
+    "id": "agents",
+    "name": "Agentes, RAG e MCP em produção",
+    "title": {
+      "pt": "Agentes, RAG e MCP em produção",
+      "en": "Agents, RAG and MCP in production"
+    },
     "categories": [
-      "corporativo"
+      "ia"
     ],
-    "summary": {
-      "pt": "Um editor visual para criar propostas comerciais e receber pagamentos.",
-      "en": "A visual editor for building proposals and collecting payments."
+    "stack": {
+      "pt": "MCP · RAG · JSON Schema · Jev · 9Router",
+      "en": "MCP · RAG · JSON Schema · Jev · 9Router"
+    },
+    "problem": {
+      "pt": "Agentes precisavam consultar dados internos e acionar ferramentas com respostas verificáveis.",
+      "en": "Agents needed to retrieve internal data and call tools with verifiable outputs."
     },
     "contribution": {
-      "pt": "Construí o editor visual e a renderização de formulários por JSON Schema.",
-      "en": "I built the visual editor and the JSON Schema form renderer."
+      "pt": "Na Autocom3, Domus e SIVIS, trabalhei com RAG, tool use, tracing e validação por JSON Schema. Usei Jev para detectar regressões de prompt, 9Router para rotear modelos e defesas contra prompt injection. Na SIVIS, integrei Trello e Jira via MCP.",
+      "en": "Across Autocom3, Domus and SIVIS I worked with RAG, tool use, tracing and JSON Schema validation. I used Jev for prompt regression tests, 9Router for model routing and defenses against prompt injection. At SIVIS I connected Trello and Jira through MCP."
+    },
+    "summary": {
+      "pt": "Orquestrei 20 agentes simultâneos com MCP na Autocom3.",
+      "en": "I orchestrated 20 concurrent MCP agents at Autocom3."
     },
     "links": [],
+    "images": [],
+    "flow": {
+      "pt": "Consulta → recuperação de contexto → agente → validação JSON → ferramenta → rastreamento e avaliação.",
+      "en": "Query → context retrieval → agent → JSON validation → tool → tracing and evaluation."
+    }
+  },
+  {
+    "id": "remotedesk",
+    "name": "RemoteDesk",
+    "title": {
+      "pt": "RemoteDesk",
+      "en": "RemoteDesk"
+    },
+    "categories": [
+      "fullstack",
+      "ia"
+    ],
+    "stack": {
+      "pt": "Rust · Tauri · React · TypeScript · MCP",
+      "en": "Rust · Tauri · React · TypeScript · MCP"
+    },
+    "problem": {
+      "pt": "O suporte remoto no Windows exigia consentimento local e limites de execução.",
+      "en": "Windows remote support needed local consent and execution boundaries."
+    },
+    "contribution": {
+      "pt": "Separei a decisão do agente da execução em um runtime determinístico. A sessão exige código de uso único e aprovação local. Usei OAuth e integração contínua no Windows.",
+      "en": "I separated agent decisions from execution in a deterministic runtime. Each session requires a single-use code and local approval. I used OAuth and Windows continuous integration."
+    },
+    "summary": {
+      "pt": "44 ferramentas MCP com execução controlada no Windows.",
+      "en": "44 MCP tools with controlled execution on Windows."
+    },
+    "links": [],
+    "images": [],
+    "flow": {
+      "pt": "Pedido de suporte → código de uso único → consentimento local → sessão → encerramento.",
+      "en": "Support request → single-use code → local consent → session → disconnect."
+    }
+  },
+  {
+    "id": "achilles",
+    "name": "Achilles CDP Agent",
+    "title": {
+      "pt": "Achilles CDP Agent",
+      "en": "Achilles CDP Agent"
+    },
+    "categories": [
+      "ia"
+    ],
+    "stack": {
+      "pt": "Python · MCP · CDP · UIA · AXTree",
+      "en": "Python · MCP · CDP · UIA · AXTree"
+    },
+    "problem": {
+      "pt": "Testes atravessavam o navegador e aplicativos nativos.",
+      "en": "Tests spanned browsers and native applications."
+    },
+    "contribution": {
+      "pt": "Criei um servidor MCP para Chrome, Edge e apps Windows que devolve o controle à pessoa em login, CAPTCHA e 2FA.",
+      "en": "I built an MCP server for Chrome, Edge and Windows apps that hands control back to a person for login, CAPTCHA and 2FA."
+    },
+    "summary": {
+      "pt": "Projeto pessoal MIT usado na Domus para automação web e QA.",
+      "en": "Personal MIT project used at Domus for web automation and QA."
+    },
+    "links": [
+      {
+        "href": "https://github.com/PedroReoli/Achilles-CDP-Agent",
+        "label": {
+          "pt": "Código e documentação",
+          "en": "Code and documentation"
+        }
+      }
+    ],
     "images": []
   },
   {
     "id": "argos",
     "name": "Argos-Action-1.5B",
+    "title": {
+      "pt": "Argos-Action-1.5B",
+      "en": "Argos-Action-1.5B"
+    },
     "categories": [
       "ia"
     ],
-    "summary": {
-      "pt": "Um modelo de IA que lê a interface e sugere a próxima ação.",
-      "en": "An AI model that reads an interface and suggests the next action."
+    "stack": {
+      "pt": "Qwen2.5-1.5B-Instruct · LoRA · AXTree · MCP",
+      "en": "Qwen2.5-1.5B-Instruct · LoRA · AXTree · MCP"
+    },
+    "problem": {
+      "pt": "Na v1, em 132 casos inéditos, cerca de 92% das respostas seguiram o formato JSON. O modelo falhou nos 28 casos que exigiam intervenção humana.",
+      "en": "In v1, about 92% of responses matched the JSON format across 132 unseen cases. The model missed all 28 cases requiring human escalation."
     },
     "contribution": {
-      "pt": "Treinei o adaptador LoRA e comparei suas respostas com o modelo base em 132 casos inéditos.",
-      "en": "I trained the LoRA adapter and compared its responses with the base model on 132 unseen cases."
+      "pt": "Ajustei o modelo com LoRA para propor chamadas MCP a partir da árvore de acessibilidade. Na v2, uma regra determinística valida a ação antes de delegar a execução ao Achilles.",
+      "en": "I fine-tuned the model with LoRA to propose MCP calls from the accessibility tree. In v2 a deterministic guardrail checks actions before handing execution to Achilles."
     },
-    "evaluation": {
-      "pt": "O primeiro script validava os rótulos do dataset. Na avaliação posterior, em 132 casos inéditos, 92% das respostas do adaptador seguiram o schema, frente a 0% do modelo base. O Argos deixou de escalar para uma pessoa nos 28 casos em que deveria parar.",
-      "en": "The first script checked the dataset labels. In a later evaluation on 132 unseen cases, 92% of the adapter’s responses matched the schema, compared with 0% for the base model. Argos failed to escalate in all 28 cases where it should have stopped."
-    },
-    "note": {
-      "pt": "Os resultados medem formato e escalonamento no conjunto avaliado. Bloqueios no executor e validação ponta a ponta seguem como próximos passos.",
-      "en": "The results measure schema adherence and escalation on the evaluation set. Executor-side safeguards and end-to-end validation are next steps."
+    "summary": {
+      "pt": "A proteção da v2 bloqueou 60 de 60 cenários destrutivos simulados.",
+      "en": "The v2 guardrail blocked all 60 simulated destructive scenarios."
     },
     "links": [
+      {
+        "href": "https://github.com/PedroReoli/argos-action",
+        "label": {
+          "pt": "Código do protótipo",
+          "en": "Prototype code"
+        }
+      },
       {
         "href": "https://www.kaggle.com/code/pedroreoli/argos-holdout-v2-eval-of-a-1-5b-ui-action-model",
         "label": {
@@ -176,94 +290,17 @@
         }
       },
       {
-        "href": "https://github.com/PedroReoli/argos-action",
-        "label": {
-          "pt": "Código do protótipo",
-          "en": "Prototype code"
-        }
-      },
-      {
         "href": "https://huggingface.co/pedroreoli/argos-action-1.5b",
         "label": {
           "pt": "Adaptador LoRA",
           "en": "LoRA adapter"
         }
-      }
-    ],
-    "images": []
-  },
-  {
-    "id": "achilles",
-    "name": "Achilles CDP Agent",
-    "categories": [
-      "proprios",
-      "ia"
-    ],
-    "summary": {
-      "pt": "Um agente para testar tarefas no navegador e em aplicativos Windows.",
-      "en": "An agent for testing workflows in browsers and Windows apps."
-    },
-    "contribution": {
-      "pt": "Desenvolvi um servidor MCP em Python com transferência de controle para uma pessoa em etapas de autenticação.",
-      "en": "I built a Python MCP server that hands control to a person during authentication."
-    },
-    "links": [
+      },
       {
-        "href": "https://github.com/PedroReoli/Achilles-CDP-Agent",
+        "href": "https://huggingface.co/datasets/pedroreoli/argos-computer-use-mcp",
         "label": {
-          "pt": "Código e documentação",
-          "en": "Code and documentation"
-        }
-      }
-    ],
-    "images": []
-  },
-  {
-    "id": "organon",
-    "name": "Organon",
-    "categories": [
-      "proprios",
-      "ia"
-    ],
-    "summary": {
-      "pt": "Um aplicativo para coordenar agentes de IA e revisar suas ações.",
-      "en": "A desktop app for coordinating AI agents and reviewing their actions."
-    },
-    "contribution": {
-      "pt": "Desenvolvi um aplicativo desktop local-first com um painel de revisão e aprovação humana.",
-      "en": "I built a local-first desktop app with a human review and approval panel."
-    },
-    "note": {
-      "pt": "Projeto próprio com repositório privado.",
-      "en": "Personal project with a private repository."
-    },
-    "links": [],
-    "images": []
-  },
-  {
-    "id": "geoambiental",
-    "name": "GeoAmbiental",
-    "categories": [
-      "proprios"
-    ],
-    "summary": {
-      "pt": "Um mapa interativo para explorar dados ambientais de Volta Redonda.",
-      "en": "An interactive map of environmental data in Volta Redonda."
-    },
-    "contribution": {
-      "pt": "Reuni camadas, detalhes e consultas ao IBGE em uma interface com OpenLayers.",
-      "en": "I combined layers, details and IBGE data queries in an OpenLayers interface."
-    },
-    "note": {
-      "pt": "As camadas geográficas são ilustrativas, conforme informado no repositório.",
-      "en": "The geographic layers are illustrative, as stated in the repository."
-    },
-    "links": [
-      {
-        "href": "https://github.com/PedroReoli/showcase-geoambiental-vr",
-        "label": {
-          "pt": "Código e documentação",
-          "en": "Code and documentation"
+          "pt": "Conjunto de dados",
+          "en": "Dataset"
         }
       }
     ],
@@ -272,16 +309,28 @@
   {
     "id": "falaatipica",
     "name": "FalaAtípica",
+    "title": {
+      "pt": "FalaAtípica",
+      "en": "FalaAtípica"
+    },
     "categories": [
-      "proprios"
+      "fullstack"
     ],
-    "summary": {
-      "pt": "Um projeto para famílias e profissionais acompanharem o desenvolvimento da fala infantil.",
-      "en": "A project for families and professionals to track children’s speech development."
+    "stack": {
+      "pt": "UniFOA · TCC · Tecnologia assistiva",
+      "en": "UniFOA · Capstone · Assistive technology"
+    },
+    "problem": {
+      "pt": "Famílias e fonoaudiólogos precisavam acompanhar o uso de recursos de comunicação.",
+      "en": "Families and speech therapists needed to track the use of communication aids."
     },
     "contribution": {
-      "pt": "Concebi, como TCC, módulos para crianças, cuidadores e profissionais.",
-      "en": "For my capstone, I designed modules for children, caregivers and practitioners."
+      "pt": "Projetei pranchas interativas para comunicação por imagens e módulos de acompanhamento para famílias e profissionais.",
+      "en": "I designed interactive picture boards and tracking modules for families and practitioners."
+    },
+    "summary": {
+      "pt": "TCC publicado nos anais Tudo é Ciência em janeiro de 2026 e citado no Correio da Manhã.",
+      "en": "Capstone published in the Tudo é Ciência proceedings in January 2026 and covered by Correio da Manhã."
     },
     "links": [
       {
@@ -296,56 +345,6 @@
         "label": {
           "pt": "Reportagem do UniFOA",
           "en": "UniFOA coverage"
-        }
-      }
-    ],
-    "images": []
-  },
-  {
-    "id": "loog",
-    "name": "Loog Proteção Veicular",
-    "categories": [
-      "clientes"
-    ],
-    "summary": {
-      "pt": "Um site para simular a cotação de proteção veicular.",
-      "en": "A website for requesting vehicle protection quotes."
-    },
-    "contribution": {
-      "pt": "Construí um formulário dinâmico, com validação de dados e integração ao CRM.",
-      "en": "I built a dynamic form with input validation and CRM integration."
-    },
-    "links": [
-      {
-        "href": "https://loogprotecaoveicular.com.br/",
-        "label": {
-          "pt": "Acessar website",
-          "en": "Visit website"
-        }
-      }
-    ],
-    "images": []
-  },
-  {
-    "id": "nexus",
-    "name": "Nexus Brazil",
-    "categories": [
-      "clientes"
-    ],
-    "summary": {
-      "pt": "Um site que apresenta os serviços da Nexus e facilita o contato com a equipe.",
-      "en": "A website for exploring Nexus services and contacting the team."
-    },
-    "contribution": {
-      "pt": "Estruturei a interface, a navegação e os pontos de contato do site institucional.",
-      "en": "I structured the site interface, navigation and contact points."
-    },
-    "links": [
-      {
-        "href": "https://www.nexusbrazil.com.br/",
-        "label": {
-          "pt": "Acessar website",
-          "en": "Visit website"
         }
       }
     ],

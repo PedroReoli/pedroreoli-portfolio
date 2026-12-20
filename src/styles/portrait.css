@@ -106,12 +106,10 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero__headline b { animation: type-in .7s cubic-bezier(.2,.8,.2,1) backwards; }
-  .hero__background picture { animation: aperture .95s cubic-bezier(.18,.76,.24,1) backwards; }
   .hero__orbit { animation: orbit 95s linear infinite; }
   .hero__background-image { translate: var(--px,0px) var(--py,0px); transition: translate .6s ease-out; }
   .hero__description, .hero__actions-group { animation: type-in .65s .32s ease-out backwards; }
   .hero__actions-group:focus-within { animation: none; }
 }
 @keyframes type-in { from { opacity: 0; transform: translateY(.34em); } }
-@keyframes aperture { from { clip-path: circle(0% at 50% 45%); } to { clip-path: circle(76% at 50% 45%); } }
 @keyframes orbit { to { rotate: 360deg; } }

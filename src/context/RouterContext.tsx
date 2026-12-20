@@ -25,9 +25,9 @@ function resolveAlias(to: string): string {
   return to;
 }
 
-export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const RouterProvider: React.FC<{ children: React.ReactNode; initialPath?: string }> = ({ children, initialPath }) => {
   const [currentUrl, setCurrentUrl] = useState<string>(() => {
-    if (typeof window === 'undefined') return '/';
+    if (typeof window === 'undefined') return initialPath ?? '/';
     const resolved = resolveAlias(window.location.pathname + window.location.search);
     if (resolved !== window.location.pathname + window.location.search) {
       window.history.replaceState(null, '', resolved);
@@ -36,11 +36,11 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   });
 
   const pathname = useMemo(() => {
-    return new URL(currentUrl, window.location.origin).pathname;
+    return new URL(currentUrl, siteContent.siteUrl).pathname;
   }, [currentUrl]);
 
   const search = useMemo(() => {
-    return new URL(currentUrl, window.location.origin).search;
+    return new URL(currentUrl, siteContent.siteUrl).search;
   }, [currentUrl]);
 
   const searchParams = useMemo(() => new URLSearchParams(search), [search]);

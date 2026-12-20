@@ -1,3 +1,4 @@
+import { Icon } from '@/components/common/Icon'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { interfaceContent } from '@/data/content'
@@ -52,7 +53,7 @@ export function Header() {
     <header className="site-header" ref={header}>
       <a className="skip-link" href="#main-content">{copy.skip}</a>
       <div className="site-header__inner shell">
-        <a className="brand" href="/" onClick={e => go(e, '/')} aria-label={copy.homeAria}>
+        <a className="brand" href="/" onClick={e => go(e, '/')} aria-label={'pr. ' + copy.homeAria}>
           <span className="brand__mark" aria-hidden="true">pr.</span>
           <span className="brand__name">Pedro Reoli</span>
         </a>
@@ -63,13 +64,16 @@ export function Header() {
           ))}
         </nav>
         <div className="site-header__actions">
-          <button className="language-switch" type="button" onClick={toggleLanguage} aria-label={copy.switchLanguage}>
-            <span aria-hidden="true">{language === 'pt' ? 'PT' : 'EN'}</span>
+          <button className="language-switch" type="button" onClick={toggleLanguage} title={copy.switchLanguage}>
+            <span>{language === 'pt' ? 'PT' : 'EN'}</span>
             <span className="language-switch__next">{language === 'pt' ? 'EN' : 'PT'}</span>
+            <span className="sr-action">{copy.switchLanguage}</span>
           </button>
-          <a className="header-contact" href={contact} onClick={e => go(e, contact)}>
-            {copy.contact}<ArrowUpRight size={15} aria-hidden="true" />
-          </a>
+          {interfaceContent.footer.contacts.map(link => (
+            <a className="header-social" href={link.href} key={link.icon} aria-label={link.label}>
+              <Icon name={link.icon} size={17} />
+            </a>
+          ))}
           <button ref={trigger} className="menu-trigger" type="button" aria-expanded={open}
             aria-controls="mobile-menu" aria-label={open ? copy.closeMenu : copy.openMenu}
             onClick={() => setOpen(value => !value)}>

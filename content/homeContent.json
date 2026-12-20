@@ -3,28 +3,31 @@
     {
       "number": "01",
       "id": "autocom3",
-      "title": "Autocom3",
+      "title": "Autocom3 + Autocom3 Flex",
       "category": {
-        "pt": "Software corporativo",
-        "en": "Enterprise system"
+        "pt": "Next.js · React · TypeScript · TanStack Query · NestJS · C# · AWS · Tauri · React Native · Expo",
+        "en": "Next.js · React · TypeScript · TanStack Query · NestJS · C# · AWS · Tauri · React Native · Expo"
       },
       "year": "2024 / 26",
       "description": {
-        "pt": "Mais de 20 organizações usam o portal. Com uma biblioteca de mais de 500 componentes, a equipe passou a criar novas telas em até 70% menos tempo.",
-        "en": "More than 20 organizations use the portal. A library of over 500 components helped the team cut development time for new screens by up to 70%."
+        "pt": "Até 70% menos tempo para criar telas e carregamento até 40% mais rápido.",
+        "en": "Up to 70% less time to build screens and up to 40% faster loading."
       },
       "technologies": [
-        "React",
         "Next.js",
+        "React",
         "TypeScript",
-        "Node.js / NestJS",
-        "PostgreSQL",
+        "TanStack Query",
+        "NestJS",
+        "C#",
         "AWS",
-        "Design System"
+        "Tauri",
+        "React Native",
+        "Expo"
       ],
       "action": {
-        "pt": "Explorar interfaces",
-        "en": "Explore the interfaces"
+        "pt": "Ver case",
+        "en": "View case"
       },
       "actionIcon": "arrow-up-right",
       "visual": "image",
@@ -34,228 +37,239 @@
         "pt": "Interface do painel de operações da Autocom3",
         "en": "Autocom3 operations dashboard interface"
       },
-      "href": "/projetos?tipo=corporativo"
+      "href": "/projetos#autocom3"
     },
     {
       "number": "02",
-      "id": "achilles",
-      "title": "Achilles",
+      "id": "agents",
+      "title": "Agentes, RAG e MCP em produção",
       "category": {
-        "pt": "Automação com MCP",
-        "en": "MCP automation"
+        "pt": "MCP · RAG · JSON Schema · Jev · 9Router",
+        "en": "MCP · RAG · JSON Schema · Jev · 9Router"
       },
-      "year": "2026",
       "description": {
-        "pt": "O Achilles automatiza tarefas no navegador e em aplicativos Windows. Quando chega a hora de fazer login, ele devolve o controle à pessoa que iniciou o fluxo.",
-        "en": "Achilles automates tasks in browsers and Windows apps. When it’s time to sign in, it hands control back to the person who started the task."
+        "pt": "Orquestrei 20 agentes simultâneos com MCP na Autocom3.",
+        "en": "I orchestrated 20 concurrent MCP agents at Autocom3."
+      },
+      "technologies": [
+        "MCP",
+        "RAG",
+        "JSON Schema",
+        "Jev",
+        "9Router"
+      ],
+      "action": {
+        "pt": "Ver case",
+        "en": "View case"
+      },
+      "actionIcon": "arrow-up-right",
+      "href": "/projetos#agents"
+    },
+    {
+      "number": "03",
+      "id": "remotedesk",
+      "title": "RemoteDesk",
+      "category": {
+        "pt": "Rust · Tauri · React · TypeScript · MCP",
+        "en": "Rust · Tauri · React · TypeScript · MCP"
+      },
+      "description": {
+        "pt": "44 ferramentas MCP com execução controlada no Windows.",
+        "en": "44 MCP tools with controlled execution on Windows."
+      },
+      "technologies": [
+        "Rust",
+        "Tauri",
+        "React",
+        "TypeScript",
+        "MCP"
+      ],
+      "action": {
+        "pt": "Ver case",
+        "en": "View case"
+      },
+      "actionIcon": "arrow-up-right",
+      "href": "/projetos#remotedesk"
+    },
+    {
+      "number": "04",
+      "id": "achilles",
+      "title": "Achilles CDP Agent",
+      "category": {
+        "pt": "Python · MCP · CDP · UIA · AXTree",
+        "en": "Python · MCP · CDP · UIA · AXTree"
+      },
+      "description": {
+        "pt": "Projeto pessoal MIT usado na Domus para automação web e QA.",
+        "en": "Personal MIT project used at Domus for web automation and QA."
       },
       "technologies": [
         "Python",
         "MCP",
         "CDP",
-        "Playwright"
+        "UIA",
+        "AXTree"
       ],
       "action": {
-        "pt": "Ver no GitHub",
-        "en": "View on GitHub"
+        "pt": "Ver case",
+        "en": "View case"
       },
       "actionIcon": "arrow-up-right",
-      "visual": "agent",
-      "artwork": {
-        "name": "ACHILLES",
-        "subtitle": "Autonomous Browser Agent",
-        "kicker": {
-          "pt": "AGENTE LOCAL / CDP",
-          "en": "LOCAL AGENT / CDP"
-        },
-        "alt": {
-          "pt": "Diagrama do agente de navegador Achilles",
-          "en": "Achilles browser agent system diagram"
-        },
-        "steps": [
-          {
-            "number": "01",
-            "label": {
-              "pt": "OBSERVAR",
-              "en": "OBSERVE"
-            }
-          },
-          {
-            "number": "02",
-            "label": {
-              "pt": "DECIDIR",
-              "en": "DECIDE"
-            }
-          },
-          {
-            "number": "03",
-            "label": {
-              "pt": "OPERAR",
-              "en": "OPERATE"
-            },
-            "accent": true
-          }
-        ]
-      },
-      "href": "https://github.com/PedroReoli/Achilles-CDP-Agent",
-      "external": true
+      "href": "/projetos#achilles"
     },
     {
-      "number": "03",
+      "number": "05",
       "id": "argos",
       "title": "Argos-Action-1.5B",
       "category": {
-        "pt": "IA aplicada · Pesquisa aberta",
-        "en": "Applied AI · Open research"
+        "pt": "Qwen2.5-1.5B-Instruct · LoRA · AXTree · MCP",
+        "en": "Qwen2.5-1.5B-Instruct · LoRA · AXTree · MCP"
       },
-      "year": "2026",
       "description": {
-        "pt": "Como um agente decide onde clicar? O Argos lê a árvore de acessibilidade da tela e sugere uma ação por vez. O protótipo usa Qwen 2.5 com ajuste via LoRA.",
-        "en": "How does an agent decide where to click? Argos reads the screen’s accessibility tree and suggests one action at a time. The prototype uses Qwen 2.5 fine-tuned with LoRA."
+        "pt": "A proteção da v2 bloqueou 60 de 60 cenários destrutivos simulados.",
+        "en": "The v2 guardrail blocked all 60 simulated destructive scenarios."
       },
       "technologies": [
-        "Python",
-        "Qwen 2.5",
+        "Qwen2.5-1.5B-Instruct",
         "LoRA",
         "AXTree",
         "MCP"
       ],
       "action": {
-        "pt": "Explorar o projeto",
-        "en": "Explore the project"
+        "pt": "Ver case",
+        "en": "View case"
       },
       "actionIcon": "arrow-up-right",
-      "visual": "agent",
-      "artwork": {
-        "name": "ARGOS",
-        "subtitle": "Computer Use Research",
-        "kicker": { "pt": "PROTÓTIPO ABERTO", "en": "OPEN PROTOTYPE" },
-        "alt": { "pt": "Fluxo do protótipo Argos", "en": "Argos prototype workflow" },
-        "steps": [
-          { "number": "01", "label": { "pt": "LER A AXTREE", "en": "READ THE AXTREE" } },
-          { "number": "02", "label": { "pt": "PROPOR AÇÃO", "en": "PROPOSE ACTION" } },
-          { "number": "03", "label": { "pt": "GERAR JSON", "en": "GENERATE JSON" }, "accent": true }
-        ]
+      "href": "/projetos#argos"
+    },
+    {
+      "number": "06",
+      "id": "falaatipica",
+      "title": "FalaAtípica",
+      "category": {
+        "pt": "UniFOA · TCC · Tecnologia assistiva",
+        "en": "UniFOA · Capstone · Assistive technology"
       },
-      "href": "/projetos?tipo=ia#argos",
-      "external": false
+      "description": {
+        "pt": "TCC publicado nos anais Tudo é Ciência em janeiro de 2026 e citado no Correio da Manhã.",
+        "en": "Capstone published in the Tudo é Ciência proceedings in January 2026 and covered by Correio da Manhã."
+      },
+      "technologies": [
+        "UniFOA",
+        "TCC",
+        "Tecnologia assistiva"
+      ],
+      "action": {
+        "pt": "Ver case",
+        "en": "View case"
+      },
+      "actionIcon": "arrow-up-right",
+      "href": "/projetos#falaatipica"
     }
   ],
   "experienceItems": [
     {
       "period": {
-        "pt": "Nov/2025 / Presente · Remoto",
-        "en": "Nov/2025 / Present · Remote"
+        "pt": "Ago/2022 / Jun/2024 · Presencial",
+        "en": "Aug/2022 / Jun/2024 · On-site"
       },
       "company": "SIVIS Tecnologia",
       "role": {
-        "pt": "Engenheiro de Software Freelancer · Frontend e Integrações",
-        "en": "Freelance Software Engineer · Frontend and Integrations"
+        "pt": "Junior Full Stack Engineer",
+        "en": "Junior Full Stack Engineer"
       },
       "description": {
-        "pt": "Evoluo interfaces corporativas em produção e conecto as telas a sistemas de gestão, cobrança e mensageria.",
-        "en": "I improve production business interfaces and connect them to management, billing and messaging systems."
+        "pt": "Desenvolvi um sistema que associações e clubes usavam para acompanhar operações e cobranças.",
+        "en": "I worked on management software that associations and clubs used to track operations and billing."
       },
       "highlights": {
         "pt": [
-          "Separei estado, regras e apresentação em componentes TypeScript reutilizáveis.",
-          "Integrei telas em React, Next.js e Angular a APIs REST e serviços externos."
+          "Criei painéis e relatórios para acompanhar a operação e os fluxos financeiros.",
+          "Integrei serviços de pagamento e mantive os bancos de dados do sistema."
         ],
         "en": [
-          "Separated state, business logic and presentation into reusable TypeScript components.",
-          "Integrated React, Next.js and Angular screens with REST APIs and external services."
+          "Built dashboards and reports to track operations and financial workflows.",
+          "Integrated payment services and maintained the system's databases."
         ]
       },
-      "details": [
-        {
-          "pt": "Refatorei fluxos por etapas para manter a aplicação em funcionamento durante a evolução das telas.",
-          "en": "Refactored workflows in stages to keep the application operational as screens evolved."
-        },
-        {
-          "pt": "Combinei o escopo das entregas remotas, abri PRs para revisão e documentei as mudanças por fluxo.",
-          "en": "Agreed on the scope of remote deliveries, opened pull requests for review and documented changes by workflow."
-        }
-      ],
       "technologies": [
         "React",
-        "Next.js",
-        "Angular",
         "TypeScript",
+        "C#",
+        "PHP",
+        "PostgreSQL",
+        "MySQL",
         "REST APIs"
+      ],
+      "details": [
+        {
+          "pt": "Construí telas e regras para módulos fiscais, financeiros, de estoque, vendas, faturamento, compras, contabilidade e RH.",
+          "en": "Built screens and business rules for tax, finance, inventory, sales, invoicing, purchasing, accounting and HR modules."
+        },
+        {
+          "pt": "Ajudei a migrar partes do frontend de JavaScript para TypeScript, reduzindo erros em tempo de execução nos módulos migrados.",
+          "en": "Helped migrate parts of the frontend from JavaScript to TypeScript, reducing runtime errors in the migrated modules."
+        },
+        {
+          "pt": "Modelei dados e escrevi consultas em PostgreSQL e MySQL. Trabalhei com serviços existentes em C# e PHP.",
+          "en": "Modeled data and wrote PostgreSQL and MySQL queries. Worked with existing C# and PHP services."
+        },
+        {
+          "pt": "Integrei APIs REST de parceiros e participei de revisões de código e programação em dupla.",
+          "en": "Integrated partner REST APIs and took part in code reviews and pair programming."
+        }
       ]
     },
     {
       "period": {
-        "pt": "Out/2025 / Presente · Remoto",
-        "en": "Oct/2025 / Present · Remote"
+        "pt": "Jun/2024 / Dez/2024 · Presencial · Volta Redonda/RJ",
+        "en": "Jun/2024 / Dec/2024 · On-site · Volta Redonda/RJ"
       },
-      "company": "Domus | Sua Solução Digital",
+      "company": "UniFOA / EVA.Tech",
       "role": {
-        "pt": "Engenheiro de Software Full Stack Pleno · IA aplicada",
-        "en": "Mid-level Full Stack Software Engineer · Applied AI"
+        "pt": "Mentor de Tecnologia e IA",
+        "en": "Technology and AI Mentor"
       },
       "description": {
-        "pt": "Desenvolvo sistemas de gestão e automatizo rotinas financeiras e operacionais com IA.",
-        "en": "I build business management software and use AI to automate financial and operational tasks."
+        "pt": "Atuei por seis meses em um programa de inclusão digital do UniFOA e do Sebrae.",
+        "en": "I spent six months mentoring in a digital inclusion program run by UniFOA and Sebrae."
       },
       "highlights": {
         "pt": [
-          "Criei o Propose, um editor de propostas comerciais que dispensa programação.",
-          "Automatizei a detecção de fraudes e reduzi em 75% o tempo de triagem.",
-          "A cobrança por WhatsApp, e-mail e SMS elevou a recuperação em 20%."
+          "Orientei mais de 30 participantes em lógica de programação, desenvolvimento web e IA.",
+          "Conduzi oficinas em que as pessoas transformavam ideias em protótipos."
         ],
         "en": [
-          "Built Propose, an editor for creating sales proposals without code.",
-          "Automated fraud detection and cut triage time by 75%.",
-          "Collections over WhatsApp, email and SMS increased debt recovery by 20%."
+          "Mentored over 30 participants in programming fundamentals, web development and AI.",
+          "Led hands-on workshops where participants turned ideas into prototypes."
         ]
       },
       "technologies": [
-        "TypeScript",
-        "React",
-        "Next.js",
-        "Node.js",
-        "Python",
-        "Go",
-        "Fastify",
-        "Express",
-        "PostgreSQL",
-        "Supabase",
-        "RAG",
-        "MCP",
-        "Jev",
-        "n8n",
-        "Zapier",
-        "Make"
+        {
+          "pt": "Inteligência Artificial",
+          "en": "Artificial Intelligence"
+        },
+        {
+          "pt": "Prototipação",
+          "en": "Prototyping"
+        },
+        {
+          "pt": "Inclusão Digital",
+          "en": "Digital Inclusion"
+        },
+        {
+          "pt": "Educação Tecnológica",
+          "en": "Technology Education"
+        },
+        {
+          "pt": "Mentoria",
+          "en": "Mentoring"
+        }
       ],
       "details": [
         {
-          "pt": "Implementei buscas em documentos e dados internos com RAG, usando embeddings, busca vetorial, reranking e banco em grafo.",
-          "en": "Implemented internal document and data search with RAG, using embeddings, vector search, reranking and a graph database."
-        },
-        {
-          "pt": "Integrei Claude, GPT e Gemini a ferramentas via MCP e avaliei as respostas e regressões de prompt com Jev.",
-          "en": "Connected Claude, GPT and Gemini to tools via MCP and used Jev to evaluate outputs and catch prompt regressions."
-        },
-        {
-          "pt": "Montei monitoramento 24/7 com IA e SQL. O tempo gasto em anomalias caiu 70%, e o modelo de churn atingiu 85% de precisão.",
-          "en": "Built 24/7 AI and SQL monitoring. Time spent on anomalies fell 70%, and the churn model reached 85% accuracy."
-        },
-        {
-          "pt": "Criei um assistente que consulta o SQL Server pelo WhatsApp, reduzindo em 80% o tempo gasto em relatórios.",
-          "en": "Built a WhatsApp assistant for querying SQL Server, cutting time spent on reports by 80%."
-        },
-        {
-          "pt": "Integrei CRM, qualificação e agendamento no Zapier. O tempo de qualificação caiu 65%.",
-          "en": "Connected CRM, qualification and scheduling in Zapier. Qualification time fell 65%."
-        },
-        {
-          "pt": "Conectei pedidos, estoque e faturamento entre marketplaces e e-commerce no Make. O processamento manual caiu 80%.",
-          "en": "Connected orders, inventory and invoicing across marketplaces and e-commerce in Make. Manual processing fell 80%."
-        },
-        {
-          "pt": "Entreguei aplicações em React, Next.js e Node.js e desenvolvi um proxy em Go com roteamento, cache e novas tentativas.",
-          "en": "Delivered React, Next.js and Node.js apps and built a Go proxy with routing, caching and retries."
+          "pt": "Trabalhei com JavaScript e React nas atividades de desenvolvimento web e com ferramentas de IA nas oficinas.",
+          "en": "Used JavaScript and React for web development activities and AI tools in workshops."
         }
       ]
     },
@@ -264,7 +278,7 @@
         "pt": "Nov/2024 / Presente · Híbrido",
         "en": "Nov/2024 / Present · Hybrid"
       },
-      "company": "Autocom3",
+      "company": "Autocom3 Tecnologia",
       "role": {
         "pt": "Engenheiro de Software Full Stack Pleno · IA aplicada",
         "en": "Mid-level Full Stack Software Engineer · Applied AI"
@@ -330,112 +344,102 @@
         {
           "pt": "Mantive aplicações Vue.js de clientes que passaram a ser atendidos pela equipe.",
           "en": "Maintained customer Vue.js applications that the team took over."
+        },
+        {
+          "pt": "Trabalhei no Autocom3 Flex com React Native e Expo.",
+          "en": "Worked on Autocom3 Flex with React Native and Expo."
         }
       ]
     },
     {
       "period": {
-        "pt": "Jun/2024 / Dez/2024",
-        "en": "Jun/2024 / Dec/2024"
+        "pt": "Out/2025 / Atual · Remoto · Autônomo",
+        "en": "Oct/2025 / Present · Remote · Self-employed"
       },
-      "company": "EVA.Tech · UniFOA / Sebrae",
+      "company": "Domus Dev",
       "role": {
-        "pt": "Mentor de Tecnologia & Inteligência Artificial",
-        "en": "Technology & AI Mentor"
+        "pt": "Engenheiro de Software Full Stack Pleno · IA aplicada",
+        "en": "Mid-level Full Stack Software Engineer · Applied AI"
       },
       "description": {
-        "pt": "Atuei por seis meses em um programa de inclusão digital do UniFOA e do Sebrae.",
-        "en": "I spent six months mentoring in a digital inclusion program run by UniFOA and Sebrae."
+        "pt": "Desenvolvo sistemas de gestão e automatizo rotinas financeiras e operacionais com IA.",
+        "en": "I build business management software and use AI to automate financial and operational tasks."
       },
       "highlights": {
         "pt": [
-          "Orientei mais de 30 participantes em lógica de programação, desenvolvimento web e IA.",
-          "Conduzi oficinas em que as pessoas transformavam ideias em protótipos."
+          "Implementei buscas em documentos e dados internos com RAG, usando embeddings, busca vetorial, reranking e banco em grafo.",
+          "Usei tracing, 9Router e avaliações com Jev para detectar regressões de prompt."
         ],
         "en": [
-          "Mentored over 30 participants in programming fundamentals, web development and AI.",
-          "Led hands-on workshops where participants turned ideas into prototypes."
+          "Implemented internal document and data search with RAG, using embeddings, vector search, reranking and a graph database.",
+          "Used tracing, 9Router and Jev evaluations to catch prompt regressions."
         ]
       },
       "technologies": [
-        {
-          "pt": "Inteligência Artificial",
-          "en": "Artificial Intelligence"
-        },
-        {
-          "pt": "Prototipação",
-          "en": "Prototyping"
-        },
-        {
-          "pt": "Inclusão Digital",
-          "en": "Digital Inclusion"
-        },
-        {
-          "pt": "Educação Tecnológica",
-          "en": "Technology Education"
-        },
-        {
-          "pt": "Mentoria",
-          "en": "Mentoring"
-        }
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Node.js",
+        "Python",
+        "Go",
+        "Fastify",
+        "Express",
+        "PostgreSQL",
+        "Supabase",
+        "RAG",
+        "MCP",
+        "Jev",
+        "n8n",
+        "Zapier",
+        "Make"
       ],
       "details": [
         {
-          "pt": "Trabalhei com JavaScript e React nas atividades de desenvolvimento web e com ferramentas de IA nas oficinas.",
-          "en": "Used JavaScript and React for web development activities and AI tools in workshops."
+          "pt": "Integrei Claude, GPT e Gemini a ferramentas via MCP e avaliei as respostas e regressões de prompt com Jev.",
+          "en": "Connected Claude, GPT and Gemini to tools via MCP and used Jev to evaluate outputs and catch prompt regressions."
         }
       ]
     },
     {
       "period": {
-        "pt": "Ago/2022 / Jun/2024",
-        "en": "Aug/2022 / Jun/2024"
+        "pt": "Nov/2025 / Atual · Remoto · Freelance",
+        "en": "Nov/2025 / Present · Remote · Freelance"
       },
       "company": "SIVIS Tecnologia",
       "role": {
-        "pt": "Engenheiro Full Stack Júnior",
-        "en": "Junior Full Stack Engineer"
+        "pt": "Software Engineer | Frontend, Integrações e IA",
+        "en": "Software Engineer | Frontend, Integrations and AI"
       },
       "description": {
-        "pt": "Desenvolvi um sistema que associações e clubes usavam para acompanhar operações e cobranças.",
-        "en": "I worked on management software that associations and clubs used to track operations and billing."
+        "pt": "Evoluo interfaces corporativas em produção e conecto as telas a sistemas de gestão, cobrança e mensageria.",
+        "en": "I improve production business interfaces and connect them to management, billing and messaging systems."
       },
       "highlights": {
         "pt": [
-          "Criei painéis e relatórios para acompanhar a operação e os fluxos financeiros.",
-          "Integrei serviços de pagamento e mantive os bancos de dados do sistema."
+          "Integrei Trello e Jira via MCP e trabalhei com desenvolvimento orientado por especificações.",
+          "Integrei telas em React, Next.js e Angular a APIs REST e serviços externos."
         ],
         "en": [
-          "Built dashboards and reports to track operations and financial workflows.",
-          "Integrated payment services and maintained the system's databases."
+          "Integrated Trello and Jira through MCP and used spec-driven development.",
+          "Integrated React, Next.js and Angular screens with REST APIs and external services."
         ]
       },
-      "technologies": [
-        "React",
-        "TypeScript",
-        "C#",
-        "PHP",
-        "PostgreSQL",
-        "MySQL",
-        "REST APIs"
-      ],
       "details": [
         {
-          "pt": "Construí telas e regras para módulos fiscais, financeiros, de estoque, vendas, faturamento, compras, contabilidade e RH.",
-          "en": "Built screens and business rules for tax, finance, inventory, sales, invoicing, purchasing, accounting and HR modules."
+          "pt": "Refatorei fluxos por etapas para manter a aplicação em funcionamento durante a evolução das telas.",
+          "en": "Refactored workflows in stages to keep the application operational as screens evolved."
         },
         {
-          "pt": "Ajudei a migrar partes do frontend de JavaScript para TypeScript, reduzindo erros em tempo de execução nos módulos migrados.",
-          "en": "Helped migrate parts of the frontend from JavaScript to TypeScript, reducing runtime errors in the migrated modules."
-        },
-        {
-          "pt": "Modelei dados e escrevi consultas em PostgreSQL e MySQL. Trabalhei com serviços existentes em C# e PHP.",
-          "en": "Modeled data and wrote PostgreSQL and MySQL queries. Worked with existing C# and PHP services."
-        },
-        {
-          "pt": "Integrei APIs REST de parceiros e participei de revisões de código e programação em dupla.",
-          "en": "Integrated partner REST APIs and took part in code reviews and pair programming."
+          "pt": "Combinei o escopo das entregas remotas, abri PRs para revisão e documentei as mudanças por fluxo.",
+          "en": "Agreed on the scope of remote deliveries, opened pull requests for review and documented changes by workflow."
         }
+      ],
+      "technologies": [
+        "React",
+        "Next.js",
+        "Angular",
+        "TypeScript",
+        "REST APIs"
       ]
     }
   ]

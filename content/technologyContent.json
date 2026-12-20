@@ -2,313 +2,516 @@
   "groups": [
     {
       "number": "01",
-      "title": { "pt": "Interfaces", "en": "Interfaces" },
+      "title": {
+        "pt": "Interfaces",
+        "en": "Interfaces"
+      },
       "tools": [
         {
           "name": "React",
           "icon": "react",
           "color": "#FBBF24",
           "source": "simple-icons",
-          "where": { "pt": "Autocom3 · Domus", "en": "Autocom3 · Domus" },
-          "usage": { "pt": "Interfaces para portais corporativos, dashboards e produtos SaaS.", "en": "Interfaces for enterprise portals, dashboards and SaaS products." }
+          "where": {
+            "pt": "Autocom3 · Domus",
+            "en": "Autocom3 · Domus"
+          },
+          "usage": {
+            "pt": "Interfaces para portais corporativos, dashboards e produtos SaaS.",
+            "en": "Interfaces for enterprise portals, dashboards and SaaS products."
+          }
         },
         {
           "name": "TypeScript",
           "icon": "typescript",
           "color": "#FBBF24",
           "source": "simple-icons",
-          "where": { "pt": "Autocom3 · Domus", "en": "Autocom3 · Domus" },
-          "usage": { "pt": "Contratos tipados entre interfaces, componentes e APIs.", "en": "Typed contracts across interfaces, components and APIs." }
+          "where": {
+            "pt": "Autocom3 · Domus",
+            "en": "Autocom3 · Domus"
+          },
+          "usage": {
+            "pt": "Contratos tipados entre interfaces, componentes e APIs.",
+            "en": "Typed contracts across interfaces, components and APIs."
+          }
         },
         {
           "name": "Next.js",
           "icon": "nextjs",
           "color": "#182033",
           "source": "simple-icons",
-          "where": { "pt": "Autocom3 · Propose", "en": "Autocom3 · Propose" },
-          "usage": { "pt": "Portal Unificado com mais de 120 páginas e aplicações com SSR e SSG.", "en": "Unified portal with more than 120 pages and applications using SSR and SSG." }
+          "where": {
+            "pt": "Autocom3 · Domus",
+            "en": "Autocom3 · Domus"
+          },
+          "usage": {
+            "pt": "Portal Unificado com mais de 120 páginas e aplicações com SSR e SSG.",
+            "en": "Unified portal with more than 120 pages and applications using SSR and SSG."
+          }
         },
         {
           "name": "Angular",
           "icon": "angular",
           "color": "#FBBF24",
           "source": "simple-icons",
-          "where": { "pt": "SIVIS Tecnologia", "en": "SIVIS Tecnologia" },
-          "usage": { "pt": "Módulos de gestão corporativa complexos com RxJS, injeção de dependências e services desacoplados.", "en": "Complex enterprise management modules with RxJS, dependency injection and decoupled services." }
+          "where": {
+            "pt": "SIVIS Tecnologia",
+            "en": "SIVIS Tecnologia"
+          },
+          "usage": {
+            "pt": "Módulos de gestão corporativa complexos com RxJS, injeção de dependências e services desacoplados.",
+            "en": "Complex enterprise management modules with RxJS, dependency injection and decoupled services."
+          }
         },
         {
           "name": "Tailwind",
           "icon": "tailwind",
           "color": "#FBBF24",
           "source": "simple-icons",
-          "where": { "pt": "Autocom3 · Domus", "en": "Autocom3 · Domus" },
-          "usage": { "pt": "Estilos utilitários e padrões visuais em aplicações React.", "en": "Utility styles and visual patterns in React applications." }
+          "where": {
+            "pt": "Autocom3 · Domus",
+            "en": "Autocom3 · Domus"
+          },
+          "usage": {
+            "pt": "Estilos utilitários e padrões visuais em aplicações React.",
+            "en": "Utility styles and visual patterns in React applications."
+          }
         },
         {
           "name": "Design System",
           "icon": "component",
           "color": "#182033",
           "source": "concept",
-          "where": { "pt": "Autocom3", "en": "Autocom3" },
-          "usage": { "pt": "Biblioteca de mais de 500 componentes em React e TypeScript. Até 70% menos tempo para entregar novas telas.", "en": "Library of more than 500 React and TypeScript components. Up to 70% less time to ship new screens." }
+          "where": {
+            "pt": "Autocom3",
+            "en": "Autocom3"
+          },
+          "usage": {
+            "pt": "Biblioteca de mais de 500 componentes em React e TypeScript. Até 70% menos tempo para entregar novas telas.",
+            "en": "Library of more than 500 React and TypeScript components. Up to 70% less time to ship new screens."
+          }
         },
         {
           "name": "TanStack Query",
           "icon": "component",
           "color": "#FBBF24",
           "source": "concept",
-          "where": { "pt": "Autocom3", "en": "Autocom3" },
-          "usage": { "pt": "Cache e carregamento de dados no Portal Unificado. Cerca de 60% menos tráfego repetitivo e TTI abaixo de 1,2 s.", "en": "Caching and data loading in the unified portal. Around 60% less redundant traffic and TTI under 1.2 s." }
+          "where": {
+            "pt": "Autocom3",
+            "en": "Autocom3"
+          },
+          "usage": {
+            "pt": "Cache e carregamento de dados no Portal Unificado. Cerca de 60% menos tráfego repetitivo e TTI abaixo de 1,2 s.",
+            "en": "Caching and data loading in the unified portal. Around 60% less redundant traffic and TTI under 1.2 s."
+          }
         },
         {
           "name": "Vue.js",
           "icon": "vue",
           "source": "simple-icons",
           "color": "#FBBF24",
-          "where": { "pt": "Autocom3", "en": "Autocom3" },
-          "usage": { "pt": "Manutenção de aplicações web de clientes.", "en": "Maintenance of customer-facing web apps." }
+          "where": {
+            "pt": "Autocom3",
+            "en": "Autocom3"
+          },
+          "usage": {
+            "pt": "Manutenção de aplicações de clientes.",
+            "en": "Maintenance of client applications."
+          }
         }
       ]
     },
     {
       "number": "02",
-      "title": { "pt": "Back-end & Dados", "en": "Back-end & Data" },
+      "title": {
+        "pt": "Back-end & Dados",
+        "en": "Back-end & Data"
+      },
       "tools": [
         {
           "name": "Node.js",
           "icon": "nodejs",
           "color": "#FBBF24",
           "source": "simple-icons",
-          "where": { "pt": "Domus · Autocom3", "en": "Domus · Autocom3" },
-          "usage": { "pt": "APIs e serviços em NestJS, Fastify e Express para SaaS e portais.", "en": "APIs and services using NestJS, Fastify and Express for SaaS products and portals." }
+          "where": {
+            "pt": "Domus · Autocom3",
+            "en": "Domus · Autocom3"
+          },
+          "usage": {
+            "pt": "APIs e serviços em NestJS, Fastify e Express para SaaS e portais.",
+            "en": "APIs and services using NestJS, Fastify and Express for SaaS products and portals."
+          }
         },
         {
           "name": "NestJS",
           "icon": "nestjs",
           "color": "#FBBF24",
           "source": "simple-icons",
-          "where": { "pt": "Autocom3 Backend", "en": "Autocom3 Backend" },
-          "usage": { "pt": "Microsserviços corporativos modulares com DTOs tipados, Swagger integrado, guards JWT e RBAC.", "en": "Enterprise modular microservices with typed DTOs, integrated Swagger, JWT guards and RBAC." }
+          "where": {
+            "pt": "Autocom3",
+            "en": "Autocom3"
+          },
+          "usage": {
+            "pt": "Microsserviços corporativos modulares com DTOs tipados, Swagger integrado, guards JWT e RBAC.",
+            "en": "Enterprise modular microservices with typed DTOs, integrated Swagger, JWT guards and RBAC."
+          }
         },
         {
           "name": "C# / .NET",
           "icon": "csharp",
           "color": "#FBBF24",
           "source": "simple-icons",
-          "where": { "pt": "Autocom3 ERP & GeoAmbiental VR", "en": "Autocom3 ERP & GeoAmbiental VR" },
-          "usage": { "pt": "Processamento de regras fiscais/ERP e simulação 3D em Unity com alta performance de CPU.", "en": "ERP and fiscal rule execution engines plus 3D Unity simulation with high CPU throughput." }
+          "where": {
+            "pt": "Autocom3 ERP & GeoAmbiental VR",
+            "en": "Autocom3 ERP & GeoAmbiental VR"
+          },
+          "usage": {
+            "pt": "Processamento de regras fiscais/ERP e simulação 3D em Unity com alta performance de CPU.",
+            "en": "ERP and fiscal rule execution engines plus 3D Unity simulation with high CPU throughput."
+          }
         },
         {
           "name": "Python",
           "icon": "python",
           "color": "#FBBF24",
           "source": "simple-icons",
-          "where": { "pt": "Argos-Action · Achilles", "en": "Argos-Action · Achilles" },
-          "usage": { "pt": "Fine-tuning LoRA, avaliação de modelos e automação de navegador e desktop.", "en": "LoRA fine-tuning, model evaluation, and browser and desktop automation." }
+          "where": {
+            "pt": "Argos-Action · Achilles",
+            "en": "Argos-Action · Achilles"
+          },
+          "usage": {
+            "pt": "Fine-tuning LoRA, avaliação de modelos e automação de navegador e desktop.",
+            "en": "LoRA fine-tuning, model evaluation, and browser and desktop automation."
+          }
         },
         {
           "name": "PostgreSQL",
           "icon": "postgresql",
           "color": "#FBBF24",
           "source": "simple-icons",
-          "where": { "pt": "Autocom3 & Propose-SaaS", "en": "Autocom3 & Propose-SaaS" },
-          "usage": { "pt": "Modelagem relacional de catálogo e licenças, índices otimizados, transações ACID e consultas rápidas.", "en": "Relational data modeling for SKUs and licenses, query indexing, ACID transactions and low latency." }
+          "where": {
+            "pt": "Autocom3 & Domus",
+            "en": "Autocom3 & Domus"
+          },
+          "usage": {
+            "pt": "Modelagem relacional de catálogo e licenças, índices otimizados, transações ACID e consultas rápidas.",
+            "en": "Relational data modeling for SKUs and licenses, query indexing, ACID transactions and low latency."
+          }
         },
         {
           "name": "SQL Server",
           "icon": "database",
           "color": "#FBBF24",
           "source": "concept",
-          "where": { "pt": "Autocom3 · Domus", "en": "Autocom3 · Domus" },
-          "usage": { "pt": "Modelagem, migrations e automação de relatórios com dados SQL.", "en": "Data modeling, migrations and SQL reporting automation." }
+          "where": {
+            "pt": "Autocom3 · Domus",
+            "en": "Autocom3 · Domus"
+          },
+          "usage": {
+            "pt": "Modelagem, migrations e automação de relatórios com dados SQL.",
+            "en": "Data modeling, migrations and SQL reporting automation."
+          }
         },
         {
           "name": "Go",
           "icon": "go",
           "color": "#FBBF24",
           "source": "simple-icons",
-          "where": { "pt": "Domus", "en": "Domus" },
-          "usage": { "pt": "Proxy com roteamento, cache e retentativas.", "en": "Proxy with routing, caching and retries." }
-        },
-        {
-          "name": "Express · Fastify",
-          "icon": "fastify",
-          "source": "simple-icons",
-          "color": "#FBBF24",
-          "where": { "pt": "Domus", "en": "Domus" },
-          "usage": { "pt": "Serviços e APIs para aplicações SaaS.", "en": "Services and APIs for SaaS applications." }
+          "where": {
+            "pt": "Domus",
+            "en": "Domus"
+          },
+          "usage": {
+            "pt": "Proxy com roteamento, cache e retentativas.",
+            "en": "Proxy with routing, caching and retries."
+          }
         },
         {
           "name": "JWT · RBAC",
           "icon": "jwt",
           "source": "simple-icons",
           "color": "#FBBF24",
-          "where": { "pt": "Autocom3", "en": "Autocom3" },
-          "usage": { "pt": "Autenticação e permissões por função em portais de gestão.", "en": "Authentication and role-based access in management portals." }
+          "where": {
+            "pt": "Autocom3",
+            "en": "Autocom3"
+          },
+          "usage": {
+            "pt": "Autenticação e permissões por função em portais de gestão.",
+            "en": "Authentication and role-based access in management portals."
+          }
         },
         {
           "name": "APIs REST · Webhooks",
           "icon": "network",
           "source": "concept",
           "color": "#FBBF24",
-          "where": { "pt": "Autocom3 · SIVIS", "en": "Autocom3 · SIVIS" },
-          "usage": { "pt": "Integrações de cobrança, mensageria e eventos entre serviços.", "en": "Billing, messaging and event integrations between services." }
+          "where": {
+            "pt": "Autocom3 · SIVIS",
+            "en": "Autocom3 · SIVIS"
+          },
+          "usage": {
+            "pt": "Integrações de cobrança, mensageria e eventos entre serviços.",
+            "en": "Billing, messaging and event integrations between services."
+          }
         },
         {
           "name": "Supabase",
           "icon": "supabase",
           "source": "simple-icons",
           "color": "#FBBF24",
-          "where": { "pt": "Propose", "en": "Propose" },
-          "usage": { "pt": "Banco PostgreSQL e integrações do editor de propostas.", "en": "PostgreSQL and integrations for the proposal editor." }
+          "where": {
+            "pt": "Domus",
+            "en": "Domus"
+          },
+          "usage": {
+            "pt": "Banco PostgreSQL e integrações do editor de propostas.",
+            "en": "PostgreSQL and integrations for the proposal editor."
+          }
         },
         {
           "name": "MySQL",
           "icon": "database",
           "source": "concept",
           "color": "#FBBF24",
-          "where": { "pt": "SIVIS", "en": "SIVIS" },
-          "usage": { "pt": "Modelagem de dados e consultas em módulos corporativos.", "en": "Data modeling and queries for enterprise modules." }
+          "where": {
+            "pt": "SIVIS",
+            "en": "SIVIS"
+          },
+          "usage": {
+            "pt": "Modelagem de dados e consultas em módulos corporativos.",
+            "en": "Data modeling and queries for enterprise modules."
+          }
         }
       ]
     },
     {
       "number": "03",
-      "title": { "pt": "Cloud, desktop e qualidade", "en": "Cloud, desktop and quality" },
+      "title": {
+        "pt": "Cloud, desktop e qualidade",
+        "en": "Cloud, desktop and quality"
+      },
       "tools": [
         {
           "name": "AWS Lambda",
           "icon": "lambda",
           "color": "#FBBF24",
           "source": "brand-asset",
-          "where": { "pt": "Autocom3 Cloud", "en": "Autocom3 Cloud" },
-          "usage": { "pt": "Execução serverless acionada por eventos, webhooks assíncronos e processamento em lote sem servidores ociosos.", "en": "Event-driven serverless workloads, async webhooks and batch processing without idle server costs." }
+          "where": {
+            "pt": "Autocom3 Cloud",
+            "en": "Autocom3 Cloud"
+          },
+          "usage": {
+            "pt": "Execução serverless acionada por eventos, webhooks assíncronos e processamento em lote sem servidores ociosos.",
+            "en": "Event-driven serverless workloads, async webhooks and batch processing without idle server costs."
+          }
         },
         {
           "name": "API Gateway",
           "icon": "api-gateway",
           "color": "#FBBF24",
           "source": "brand-asset",
-          "where": { "pt": "Autocom3 & SIVIS", "en": "Autocom3 & SIVIS" },
-          "usage": { "pt": "Roteamento corporativo de endpoints, autenticação JWT centralizada e controle de taxa (rate limiting).", "en": "Enterprise endpoint routing, unified JWT authentication and strict rate limiting." }
-        },
-        {
-          "name": "Docker",
-          "icon": "docker",
-          "color": "#FBBF24",
-          "source": "simple-icons",
-          "where": { "pt": "Ambientes de Dev & CI/CD", "en": "Dev Environments & CI/CD" },
-          "usage": { "pt": "Contêineres isolados para bancos locais, microsserviços e pipelines de testes reproduzíveis.", "en": "Isolated containers for local databases, microservices and reproducible test pipelines." }
+          "where": {
+            "pt": "Autocom3",
+            "en": "Autocom3"
+          },
+          "usage": {
+            "pt": "Roteamento corporativo de endpoints, autenticação JWT centralizada e controle de taxa (rate limiting).",
+            "en": "Enterprise endpoint routing, unified JWT authentication and strict rate limiting."
+          }
         },
         {
           "name": "Playwright",
           "icon": "playwright",
           "color": "#FBBF24",
           "source": "concept",
-          "where": { "pt": "AC3 Cloud · Achilles", "en": "AC3 Cloud · Achilles" },
-          "usage": { "pt": "Testes E2E de fluxos de mapeamento e administração, além de automação controlada de navegador.", "en": "End-to-end tests for mapping and administration flows, plus controlled browser automation." }
+          "where": {
+            "pt": "AC3 Cloud · Achilles",
+            "en": "AC3 Cloud · Achilles"
+          },
+          "usage": {
+            "pt": "Testes E2E de fluxos de mapeamento e administração, além de automação controlada de navegador.",
+            "en": "End-to-end tests for mapping and administration flows, plus controlled browser automation."
+          }
         },
         {
           "name": "Electron · Tauri",
           "icon": "tauri",
           "color": "#FBBF24",
           "source": "simple-icons",
-          "where": { "pt": "Autocom3", "en": "Autocom3" },
-          "usage": { "pt": "Migração de aplicações desktop de Electron para Tauri.", "en": "Desktop application migration from Electron to Tauri." }
+          "where": {
+            "pt": "Autocom3",
+            "en": "Autocom3"
+          },
+          "usage": {
+            "pt": "Migração de aplicações desktop de Electron para Tauri.",
+            "en": "Desktop application migration from Electron to Tauri."
+          }
         },
         {
           "name": "Git",
           "icon": "git",
           "source": "simple-icons",
           "color": "#FBBF24",
-          "where": { "pt": "SIVIS · Autocom3", "en": "SIVIS · Autocom3" },
-          "usage": { "pt": "Controle de versão, revisão de PRs e trabalho em equipe.", "en": "Version control, pull request reviews and collaboration." }
+          "where": {
+            "pt": "SIVIS · Autocom3",
+            "en": "SIVIS · Autocom3"
+          },
+          "usage": {
+            "pt": "Controle de versão, revisão de PRs e trabalho em equipe.",
+            "en": "Version control, pull request reviews and collaboration."
+          }
         }
       ]
     },
     {
       "number": "04",
-      "title": { "pt": "IA aplicada e automação", "en": "Applied AI and automation" },
+      "title": {
+        "pt": "IA aplicada e automação",
+        "en": "Applied AI and automation"
+      },
       "tools": [
         {
           "name": "LLMs · Saídas estruturadas",
           "icon": "agentic-ai",
           "color": "#FBBF24",
           "source": "concept",
-          "where": { "pt": "Domus · Autocom3", "en": "Domus · Autocom3" },
-          "usage": { "pt": "Engenharia de prompt com Claude, GPT e Gemini, saídas estruturadas, rastreio e controle de custo e latência.", "en": "Prompt engineering with Claude, GPT and Gemini, structured outputs, tracing, and cost and latency controls." }
+          "where": {
+            "pt": "Domus · Autocom3",
+            "en": "Domus · Autocom3"
+          },
+          "usage": {
+            "pt": "Engenharia de prompt com Claude, GPT e Gemini, saídas estruturadas, rastreio e controle de custo e latência.",
+            "en": "Prompt engineering with Claude, GPT and Gemini, structured outputs, tracing, and cost and latency controls."
+          },
+          "englishName": "LLMs · Structured outputs"
         },
         {
           "name": "RAG",
           "icon": "rag",
           "color": "#FBBF24",
           "source": "concept",
-          "where": { "pt": "Domus", "en": "Domus" },
-          "usage": { "pt": "Pipelines com embeddings, chunking, reranking, banco vetorial e banco em grafo.", "en": "Pipelines with embeddings, chunking, reranking, vector databases and graph databases." }
+          "where": {
+            "pt": "Domus",
+            "en": "Domus"
+          },
+          "usage": {
+            "pt": "Pipelines com embeddings, chunking, reranking, banco vetorial e banco em grafo.",
+            "en": "Pipelines with embeddings, chunking, reranking, vector databases and graph databases."
+          }
         },
         {
           "name": "MCP · Tool use",
           "icon": "mcp",
           "color": "#FBBF24",
           "source": "simple-icons",
-          "where": { "pt": "Autocom3 · Argos-Action", "en": "Autocom3 · Argos-Action" },
-          "usage": { "pt": "Orquestração de agentes e integração de modelos com ferramentas por MCP e function calling.", "en": "Agent orchestration and model integration with tools through MCP and function calling." }
+          "where": {
+            "pt": "Autocom3 · Argos-Action",
+            "en": "Autocom3 · Argos-Action"
+          },
+          "usage": {
+            "pt": "Orquestração de agentes e integração de modelos com ferramentas por MCP e function calling.",
+            "en": "Agent orchestration and model integration with tools through MCP and function calling."
+          }
         },
         {
           "name": "Evals · Jev",
           "icon": "playwright",
           "color": "#FBBF24",
           "source": "concept",
-          "where": { "pt": "Domus · Autocom3", "en": "Domus · Autocom3" },
-          "usage": { "pt": "Avaliações de saídas estruturadas, testes de regressão de prompt e rastreio de ações.", "en": "Structured-output evaluation, prompt regression testing and action tracing." }
+          "where": {
+            "pt": "Domus · Autocom3",
+            "en": "Domus · Autocom3"
+          },
+          "usage": {
+            "pt": "Avaliações de saídas estruturadas, testes de regressão de prompt e rastreio de ações.",
+            "en": "Structured-output evaluation, prompt regression testing and action tracing."
+          }
         },
         {
           "name": "LoRA · Hugging Face",
           "icon": "hugging-face",
           "color": "#FBBF24",
           "source": "simple-icons",
-          "where": { "pt": "Argos-Action", "en": "Argos-Action" },
-          "usage": { "pt": "Fine-tuning leve de Qwen2.5-1.5B-Instruct e publicação do adaptador para pesquisa.", "en": "Lightweight fine-tuning of Qwen2.5-1.5B-Instruct and release of the research adapter." }
+          "where": {
+            "pt": "Argos-Action",
+            "en": "Argos-Action"
+          },
+          "usage": {
+            "pt": "Fine-tuning leve de Qwen2.5-1.5B-Instruct e publicação do adaptador para pesquisa.",
+            "en": "Lightweight fine-tuning of Qwen2.5-1.5B-Instruct and release of the research adapter."
+          }
         },
         {
           "name": "n8n · Zapier · Make",
           "icon": "agentic-ai",
           "color": "#FBBF24",
           "source": "concept",
-          "where": { "pt": "Domus", "en": "Domus" },
-          "usage": { "pt": "Monitoramento com IA e SQL, automação de cobrança, fluxos de CRM e pedidos omnichannel.", "en": "AI and SQL monitoring, collections automation, CRM workflows and omnichannel orders." }
+          "where": {
+            "pt": "Domus",
+            "en": "Domus"
+          },
+          "usage": {
+            "pt": "Monitoramento com IA e SQL, automação de cobrança, fluxos de CRM e pedidos omnichannel.",
+            "en": "AI and SQL monitoring, collections automation, CRM workflows and omnichannel orders."
+          }
         },
         {
           "name": "Embeddings · Reranking",
           "icon": "rag",
           "source": "concept",
           "color": "#FBBF24",
-          "where": { "pt": "Domus", "en": "Domus" },
-          "usage": { "pt": "Indexação de documentos e reordenação de resultados em buscas com RAG.", "en": "Document indexing and result reranking in RAG search." }
+          "where": {
+            "pt": "Domus",
+            "en": "Domus"
+          },
+          "usage": {
+            "pt": "Indexação de documentos e reordenação de resultados em buscas com RAG.",
+            "en": "Document indexing and result reranking in RAG search."
+          }
         },
         {
           "name": "Bancos vetoriais e em grafo",
           "icon": "database",
           "source": "concept",
           "color": "#FBBF24",
-          "where": { "pt": "Domus · Autocom3", "en": "Domus · Autocom3" },
-          "usage": { "pt": "Recuperação semântica e consultas que usam relações entre registros.", "en": "Semantic retrieval and queries that use relationships between records." }
+          "where": {
+            "pt": "Domus · Autocom3",
+            "en": "Domus · Autocom3"
+          },
+          "usage": {
+            "pt": "Recuperação semântica e consultas que usam relações entre registros.",
+            "en": "Semantic retrieval and queries that use relationships between records."
+          },
+          "englishName": "Vector and graph databases"
         },
         {
           "name": "PyTorch · PEFT",
           "icon": "pytorch",
           "source": "simple-icons",
           "color": "#FBBF24",
-          "where": { "pt": "Argos-Action", "en": "Argos-Action" },
-          "usage": { "pt": "Ajuste leve de um modelo Qwen com LoRA para pesquisa.", "en": "Lightweight LoRA fine-tuning of a Qwen model for research." }
+          "where": {
+            "pt": "Argos-Action",
+            "en": "Argos-Action"
+          },
+          "usage": {
+            "pt": "Ajuste leve de um modelo Qwen com LoRA para pesquisa.",
+            "en": "Lightweight LoRA fine-tuning of a Qwen model for research."
+          }
         },
         {
           "name": "Defesa contra prompt injection",
           "icon": "playwright",
           "source": "concept",
           "color": "#FBBF24",
-          "where": { "pt": "Domus · Autocom3", "en": "Domus · Autocom3" },
-          "usage": { "pt": "Validação de entradas e controles para o uso de ferramentas por modelos.", "en": "Input validation and controls for model tool use." }
+          "where": {
+            "pt": "Domus · Autocom3",
+            "en": "Domus · Autocom3"
+          },
+          "usage": {
+            "pt": "Validação de entradas e controles para o uso de ferramentas por modelos.",
+            "en": "Input validation and controls for model tool use."
+          },
+          "englishName": "Prompt injection defense"
         }
       ]
     }

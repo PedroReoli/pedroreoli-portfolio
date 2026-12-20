@@ -69,7 +69,7 @@ function PortalGallery() {
       <p className="portal-caption" aria-live="polite">{zoom ? copy.pan : image.alt[language]}</p>
       <div className="demo__controls" role="group" aria-label={copy.gallery}>
         {images.map((item, index) => (
-          <button key={item.src} aria-label={item.alt[language]} aria-pressed={current === index}
+          <button key={item.src} aria-label={'0' + (index + 1) + ' ' + item.alt[language]} aria-pressed={current === index}
             onClick={() => { select(index); setMode('overview') }}>0{index + 1}</button>
         ))}
         <button ref={zoomButton} onClick={() => setMode(zoom ? 'overview' : 'zoom')} aria-label={zoom ? copy.reset : copy.zoom}>

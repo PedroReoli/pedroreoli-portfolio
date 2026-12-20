@@ -87,7 +87,7 @@
 .work-details h3 { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.1; letter-spacing: -.04em; margin-bottom: 22px; }
 .work-details p { margin-bottom: 18px; font-size: 1rem; }
 .work-details a { border-top: 1px solid var(--line-dark); padding-block: 14px; gap: 12px; }
-html:has(.work-page dialog[open]) { overflow: hidden; }
+html:has(.work-page dialog[open], .work-details[open]) { overflow: hidden; }
 .work-page .project-modal { margin: auto; }
 .work-page .project-modal__controls { gap: clamp(8px, 4vw, 30px); }
 .work-page .project-modal__controls a { display: grid; width: 44px; height: 44px; place-items: center; }
@@ -141,4 +141,29 @@ html:has(.work-page dialog[open]) { overflow: hidden; }
   .work-list p { font-size: .88rem; }
   .work-preview .project-stage { height: min(40svh, 224px); }
   .work-cover, .work-art { max-height: 37svh; }
+}
+.case-actions { display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; margin-top: 12px; font-size: .92rem; }
+.case-actions > :is(a,button), .work-list .case-actions .work-more, .all-stack { display: inline-flex; align-items: center; gap: 5px; border: 0; padding: 0; margin: 0; background: none; min-height: 40px; }
+.case-actions > :is(a,button):hover, .all-stack { color: var(--accent); }
+.case-actions .work-details { text-align: left; }
+.case-actions .work-details h3 { margin: 0 0 18px; font-size: 1.7rem; }
+.case-actions .work-details p { line-height: 1.5; color: var(--color-text-secondary); }
+.case-actions summary { cursor: pointer; }
+.flow-preview { background: radial-gradient(ellipse at 20% 0%,#242a32,#101115); padding: 4%; border-radius: 12px; display: grid; align-content: center; min-height: min(44svh,440px); }
+.flow-preview span { display: flex; gap: 20px; padding-block: min(1.4svh,12px); border-bottom: 1px solid var(--line-dark); align-items: center; }
+.flow-preview small { color: var(--accent); font: 12px monospace; }
+.case-photo { width: 100%; border-radius: 12px; }
+.home-project .case-copy h3 { margin: 0; font-size: clamp(1.6rem,3.1vw,3.2rem); }
+.home .project-selector { gap: 1vw; }
+.home .project-selector button { font-size: 0; gap: 0; min-width: 32px; justify-content: center; }
+.work-list h2 { font-size: clamp(1.25rem,2vw,2.1rem); }
+.work-list h2 a { padding-block: clamp(8px,1.35svh,18px); }
+@media(max-width:760px), (max-height:600px) {
+ .home-project .case-copy h3 { font-size: 1.28rem; }
+ .case-actions { margin-top: 3px; font-size: .8rem; gap: 0 12px; }
+ .flow-preview { min-height: 0; font-size: .84rem; }
+ .flow-preview span { padding-block: 5px; }
+ .home .project-selector button { min-width: 24px; }
+ .home .project-selector a { font-size: .72rem; gap: 3px; }
+ .all-stack { font-size: .78rem; }
 }

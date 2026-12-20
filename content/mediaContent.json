@@ -2,56 +2,104 @@
   "publications": [
     {
       "id": "argos-avaliacao",
-      "category": { "pt": "Artigo técnico", "en": "Technical article" },
+      "category": {
+        "pt": "Artigo técnico",
+        "en": "Technical article"
+      },
       "title": {
         "pt": "Argos-Action: o que 132 casos inéditos revelaram",
         "en": "Argos-Action: what 132 unseen cases revealed"
       },
       "highlights": [
-        { "pt": "O teste inicial de 100% validava os rótulos do dataset.", "en": "The initial 100% check validated the dataset labels." },
-        { "pt": "92% das respostas seguiram o schema, ante 0% do modelo base.", "en": "92% of responses matched the schema, versus 0% for the base model." },
-        { "pt": "O modelo falhou nos 28 casos que exigiam intervenção humana.", "en": "The model failed all 28 cases that required human intervention." },
-        { "pt": "O próximo passo é bloquear ações destrutivas no executor.", "en": "The next step is to block destructive actions at execution time." }
+        {
+          "pt": "O teste inicial de 100% validava os rótulos do dataset.",
+          "en": "The initial 100% check validated the dataset labels."
+        },
+        {
+          "pt": "92% das respostas seguiram o schema, ante 0% do modelo base.",
+          "en": "92% of responses matched the schema, versus 0% for the base model."
+        },
+        {
+          "pt": "O modelo falhou nos 28 casos que exigiam intervenção humana.",
+          "en": "The model failed all 28 cases that required human intervention."
+        },
+        {
+          "pt": "O próximo passo é bloquear ações destrutivas no executor.",
+          "en": "The next step is to block destructive actions at execution time."
+        }
       ],
       "links": [
         {
-          "label": { "pt": "Ler no Medium", "en": "Read on Medium" },
+          "label": {
+            "pt": "Ler no Medium",
+            "en": "Read on Medium"
+          },
           "href": "https://medium.com/@pedrosousa2160/meu-script-disse-100-ele-s%C3%B3-tinha-validado-o-gerador-d7433b381927"
         },
         {
-          "label": { "pt": "Notebook e dados no Kaggle", "en": "Notebook and data on Kaggle" },
+          "label": {
+            "pt": "Notebook e dados no Kaggle",
+            "en": "Notebook and data on Kaggle"
+          },
           "href": "https://www.kaggle.com/code/pedroreoli/argos-holdout-v2-eval-of-a-1-5b-ui-action-model"
         }
       ]
     },
     {
       "id": "argos-prototipo",
-      "category": { "pt": "Nota de pesquisa", "en": "Research note" },
+      "category": {
+        "pt": "Nota de pesquisa",
+        "en": "Research note"
+      },
       "title": {
         "pt": "Argos-Action: da árvore de acessibilidade ao conjunto de teste",
         "en": "Argos-Action: from accessibility trees to the test set"
       },
       "highlights": [
-        { "pt": "Adaptei o Qwen2.5-1.5B com LoRA para propor uma ação por vez.", "en": "Adapted Qwen2.5-1.5B with LoRA to propose one action at a time." },
-        { "pt": "As árvores do dataset sintético tiveram 87,2 tokens em média.", "en": "Synthetic dataset trees averaged 87.2 tokens." },
-        { "pt": "Refiz a divisão após encontrar repetições entre treino e teste.", "en": "Rebuilt the split after finding overlap between training and testing." },
-        { "pt": "O playground mostra exemplos estáticos do protocolo.", "en": "The playground shows static protocol examples." }
+        {
+          "pt": "Adaptei o Qwen2.5-1.5B com LoRA para propor uma ação por vez.",
+          "en": "Adapted Qwen2.5-1.5B with LoRA to propose one action at a time."
+        },
+        {
+          "pt": "As árvores do dataset sintético tiveram 87,2 tokens em média.",
+          "en": "Synthetic dataset trees averaged 87.2 tokens."
+        },
+        {
+          "pt": "Refiz a divisão após encontrar repetições entre treino e teste.",
+          "en": "Rebuilt the split after finding overlap between training and testing."
+        },
+        {
+          "pt": "O playground mostra exemplos estáticos do protocolo.",
+          "en": "The playground shows static protocol examples."
+        }
       ],
       "links": [
         {
-          "label": { "pt": "Código no GitHub", "en": "Code on GitHub" },
+          "label": {
+            "pt": "Código no GitHub",
+            "en": "Code on GitHub"
+          },
           "href": "https://github.com/PedroReoli/argos-action"
         },
         {
-          "label": { "pt": "Adaptador LoRA", "en": "LoRA adapter" },
+          "label": {
+            "pt": "Adaptador LoRA",
+            "en": "LoRA adapter"
+          },
           "href": "https://huggingface.co/pedroreoli/argos-action-1.5b"
         },
         {
-          "label": { "pt": "Dataset sintético", "en": "Synthetic dataset" },
+          "label": {
+            "pt": "Dataset sintético",
+            "en": "Synthetic dataset"
+          },
           "href": "https://huggingface.co/datasets/pedroreoli/argos-computer-use-mcp"
         },
         {
-          "label": { "pt": "Playground estático", "en": "Static playground" },
+          "label": {
+            "pt": "Playground estático",
+            "en": "Static playground"
+          },
           "href": "https://huggingface.co/spaces/pedroreoli/argos-action-demo"
         }
       ]
@@ -60,7 +108,10 @@
   "mediaNotes": [
     {
       "number": "01",
-      "category": { "pt": "Agentes locais", "en": "Local agents" },
+      "category": {
+        "pt": "Agentes locais",
+        "en": "Local agents"
+      },
       "title": {
         "pt": "Agentes que operam, não só respondem",
         "en": "Agents that operate, not only respond"
@@ -69,28 +120,19 @@
         "pt": "Código e documentação do Achilles: automação de navegador com ferramentas observáveis.",
         "en": "Achilles code and documentation: browser automation with observable tools."
       },
-      "destination": { "pt": "Repositório no GitHub", "en": "GitHub repository" },
+      "destination": {
+        "pt": "Repositório no GitHub",
+        "en": "GitHub repository"
+      },
       "icon": "arrow-up-right",
       "href": "https://github.com/PedroReoli/Achilles-CDP-Agent"
     },
     {
-      "number": "02",
-      "category": { "pt": "Produto local-first", "en": "Local-first product" },
-      "title": {
-        "pt": "Privacidade como escolha de arquitetura",
-        "en": "Privacy as an architecture choice"
-      },
-      "description": {
-        "pt": "Explore no código do Organon a organização de dados e o funcionamento local-first.",
-        "en": "Explore data organization and local-first behavior in the Organon codebase."
-      },
-      "destination": { "pt": "Repositório no GitHub", "en": "GitHub repository" },
-      "icon": "arrow-up-right",
-      "href": "https://github.com/PedroReoli/organon"
-    },
-    {
       "number": "03",
-      "category": { "pt": "Código aberto", "en": "Open source" },
+      "category": {
+        "pt": "Código aberto",
+        "en": "Open source"
+      },
       "title": {
         "pt": "Projetos como laboratório público",
         "en": "Projects as a public laboratory"
@@ -99,7 +141,10 @@
         "pt": "Meu perfil no GitHub reúne os repositórios públicos e os experimentos em andamento.",
         "en": "My GitHub profile brings together public repositories and ongoing experiments."
       },
-      "destination": { "pt": "Perfil no GitHub", "en": "GitHub profile" },
+      "destination": {
+        "pt": "Perfil no GitHub",
+        "en": "GitHub profile"
+      },
       "icon": "arrow-up-right",
       "href": "https://github.com/PedroReoli"
     }

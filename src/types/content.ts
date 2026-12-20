@@ -28,7 +28,7 @@ export interface SiteContent {
     home: string;
     projects: string;
     media: string;
-    curriculum?: string;
+    curriculum: string;
     notFound: string;
     projectCorporate: string;
     projectIndependent: string;
@@ -36,7 +36,7 @@ export interface SiteContent {
   };
   social: {
     github: string;
-    whatsapp: string;
+    huggingface: string;
     linkedin: string;
   };
   profile: {
@@ -82,12 +82,15 @@ export interface InterfaceContent {
     scenes: Array<{ id: string; background: string; steps: number }>;
   };
   seo: {
+    curriculum: Record<Language, {title: string; description: string}>;
     home: { pt: { title: string; description: string }; en: { title: string; description: string } };
     projects: { pt: { title: string; description: string }; en: { title: string; description: string } };
     media: { pt: { title: string; description: string }; en: { title: string; description: string } };
     notFound: { pt: { title: string; description: string }; en: { title: string; description: string } };
   };
   hero: {
+    stack: string;
+    context: LocalizedString;
     id: string;
     sectionNumber: string;
     name: { accessible: string; firstLine: string; secondLine: string };
@@ -508,6 +511,7 @@ export interface MediaContent {
 }
 
 export interface TechnologyTool {
+  englishName?: string;
   name: string;
   icon: string;
   color: string;

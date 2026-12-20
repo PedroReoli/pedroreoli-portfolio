@@ -1,9 +1,11 @@
+import projects from '@content/projectShowcase.json'
+import { CaseActions } from '@/components/projects/CaseActions'
 import { ProjectDemo } from './ProjectDemo'
 import { useRouter } from '@/context/RouterContext'
 import { SceneControls } from '@/components/common/SceneControls'
 import { useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import { homeContent, interfaceContent } from '@/data/content'
+import { interfaceContent } from '@/data/content'
 import { useLanguage } from '@/context/LanguageContext'
 import { useReveal } from '@/hooks/useReveal'
 
@@ -13,7 +15,6 @@ export function SelectedProjectsSection() {
   const sectionRef = useRef<HTMLElement>(null)
   const section = interfaceContent.selectedProjects
   const copy = section[language]
-  const projects = homeContent.featuredProjects
   const [current, select] = useState(0)
   useReveal(sectionRef)
 
@@ -34,44 +35,26 @@ export function SelectedProjectsSection() {
         <ul className="home-projects" aria-label={copy.eyebrow}>
           {projects.map((project, index) => (
             <li
-              key={project.number}
+              key={project.id}
               className="home-project scene-cut"
               hidden={current !== index}
             >
-              <ProjectDemo id={project.id} />
-              <a
-                onClick={project.external ? undefined : openProject}
-                href={project.href}
-                target={project.external ? '_blank' : undefined}
-                rel={project.external ? 'noreferrer' : undefined}
-              >
-                <div className="project-card__top">
-                  <span className="project-card__index">{project.number}</span>
-                  <span className="project-card__meta">{project.category[language]}</span>
-                  <span className="project-card__year">{project.year}</span>
-                </div>
-
-                <h3 style={{ viewTransitionName: `project-${project.id}` }}>{project.title}</h3>
-                <p className="project-card__desc">{project.description[language]}</p>
-
-                <ul className="project-card__tech" aria-label={interfaceContent.featuredProject[language].technologiesLabel}>
-                  {project.technologies.map((tech) => (
-                    <li key={tech}>{tech}</li>
-                  ))}
-                </ul>
-
-                <span className="project-card__action">
-                  {project.action[language]}
-                  <ArrowUpRight aria-hidden="true" />
-                </span>
-              </a>
+              {project.flow ? <div className="flow-preview">{project.flow[language].split(' → ').map((label, i) =>
+                <span key={label}><small>0{i + 1}</small>{label}</span>)}</div>
+                : project.id === 'falaatipica' ? <img className="case-photo" loading="lazy" src={interfaceContent.purpose.media.src} alt={interfaceContent.purpose[language].imageAlt} />
+                : <ProjectDemo id={project.id} />}
+              <div className="case-copy">
+                <h3><a href={'/projetos#' + project.id} onClick={openProject}>{project.title[language]}</a></h3>
+                <p className="project-card__desc">{project.summary[language]}</p>
+                <CaseActions project={project} />
+              </div>
             </li>
           ))}
         </ul>
         <div className="project-selector">
           {projects.map((project, index) => (
             <button key={project.id} aria-pressed={current === index} onClick={() => select(index)}>
-              <span>{project.number}</span>{project.title}
+              <span>0{index + 1}</span>{project.title[language]}
             </button>
           ))}
           <a href={section.morePath} onClick={openProject}>{copy.moreAction}<ArrowUpRight size={16} /></a>

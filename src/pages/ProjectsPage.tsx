@@ -1,5 +1,6 @@
-import { useRef, useState, useSyncExternalStore } from 'react'
-import { ArrowUpRight, Maximize2, Minus, Plus, X } from 'lucide-react'
+import { CaseActions } from '@/components/projects/CaseActions'
+import { useState, useSyncExternalStore } from 'react'
+import { Maximize2, Minus, Plus } from 'lucide-react'
 import projects from '@content/projectShowcase.json'
 import { interfaceContent } from '@/data/content'
 import { useLanguage } from '@/context/LanguageContext'
@@ -38,6 +39,8 @@ function Preview({ project }: { project: Project }) {
   )
   if (id === 'achilles' || id === 'argos') return <ProjectDemo id={id} />
 
+  if (project.flow) return <div className="flow-preview">{project.flow[language].split(' → ').map((label, index) =>
+    <span key={label}><small>0{index + 1}</small>{label}</span>)}</div>
   return (
     <div aria-hidden="true" className="work-art" data-project={id}>
       <svg viewBox="-320 -200 640 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor">
@@ -45,47 +48,21 @@ function Preview({ project }: { project: Project }) {
           <ellipse key={i} cx={i * 3} rx={100 + i * 4} ry={54 + i * 2} transform={`rotate(${i * 3})`} />
         ))}
       </svg>
-      <span>{project.name}</span>
+      <span>{project.title[language]}</span>
     </div>
-  )
-}
-
-function Details({ project }: { project: Project }) {
-  const { language } = useLanguage()
-  const dialog = useRef<HTMLDialogElement>(null)
-  const pt = language === 'pt'
-  return (
-    <>
-      <button className="work-more" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
-        {pt ? 'Ver detalhes' : 'View details'} <ArrowUpRight size={17} />
-      </button>
-      <dialog className="work-details" ref={dialog} aria-labelledby="work-title">
-        <button onClick={() => dialog.current?.close()} aria-label={pt ? 'Fechar' : 'Close'}><X /></button>
-        <h3 id="work-title">{project.name}</h3>
-        <p>{project.contribution[language]}</p>
-        {project.evaluation && <p>{project.evaluation[language]}</p>}
-        {project.note && <p>{project.note[language]}</p>}
-        {project.links.map(link => (
-          <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer"
-            aria-label={link.label[language] + (pt ? ' (abre em nova aba)' : ' (opens in a new tab)')}>
-            {link.label[language]} <ArrowUpRight size={17} />
-          </a>
-        ))}
-      </dialog>
-    </>
   )
 }
 
 export function ProjectsPage() {
   const { language } = useLanguage()
   const { searchParams, setSearchParam } = useRouter()
-  const hash = useSyncExternalStore(subscribe, getHash)
+  const hash = useSyncExternalStore(subscribe, getHash, () => '')
   const categories = interfaceContent.projectCategories
-  const type = searchParams.get('tipo')
+  const type = searchParams.get('foco') ?? searchParams.get('tipo')
   const linked = projects.find(p => hash === p.id || hash.startsWith(p.id + '-'))
   const filter = categories.items.find(item => item.id === type)?.id
-  const category = filter ?? linked?.categories[0] ?? (type === 'gerais' ? 'clientes' : 'corporativo')
-  const list = projects.filter(p => p.categories.includes(category))
+  const category = filter ?? (type && linked ? linked.categories[0] : 'todos')
+  const list = projects.filter(p => category === 'todos' || p.categories.includes(category))
   const active = list.find(p => p === linked) ?? list[0]
 
   return (
@@ -97,7 +74,7 @@ export function ProjectsPage() {
           <div role="group" aria-label={categories.label[language]}>
             {categories.items.map(item => (
               <button key={item.id} aria-pressed={category === item.id}
-                onClick={() => setSearchParam('tipo', item.id)}>{item.label[language]}</button>
+                onClick={() => setSearchParam('foco', item.id)}>{item.label[language]}</button>
             ))}
           </div>
         </header>
@@ -105,7 +82,7 @@ export function ProjectsPage() {
           <div className="work-preview scene-cut" key={active.id}><Preview project={active} /></div>
           <div className="work-list">
             <div className="work-switch">
-              <strong>{active.name}</strong>
+              <strong>{active.title[language]}</strong>
               <SceneControls label={interfaceContent.projectsPage[language].title}
                 index={list.indexOf(active)} count={list.length}
                 select={index => { window.location.hash = list[index].id }} />
@@ -114,13 +91,13 @@ export function ProjectsPage() {
               <article key={project.id} aria-labelledby={'title-' + project.id}>
                 <h2 id={'title-' + project.id}>
                   <a href={'#' + project.id} aria-current={active === project ? 'true' : undefined}>
-                    {project.name}{active === project ? <Minus size={20} /> : <Plus size={20} />}
+                    {project.title[language]}{active === project ? <Minus size={20} /> : <Plus size={20} />}
                   </a>
                 </h2>
                 {active === project && (
                   <div className="scene-cut">
                     <p>{project.summary[language]}</p>
-                    <Details project={project} />
+                    <CaseActions project={project} />
                   </div>
                 )}
               </article>

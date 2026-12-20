@@ -3,7 +3,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { siteContent, interfaceContent } from '@/data/content';
 
 interface SEOProps {
-  pageKey: 'home' | 'projects' | 'media' | 'notFound';
+  pageKey: 'home' | 'projects' | 'media' | 'curriculum' | 'notFound';
 }
 
 export const SEO: React.FC<SEOProps> = ({ pageKey }) => {
@@ -12,8 +12,8 @@ export const SEO: React.FC<SEOProps> = ({ pageKey }) => {
   useEffect(() => {
     const pageSeo = interfaceContent.seo[pageKey][language];
     const pageTitle = pageKey === 'home'
-      ? `${siteContent.name} | ${pageSeo.title}`
-      : `${pageSeo.title} | ${siteContent.name}`;
+      ? `${siteContent.legalName} | ${pageSeo.title}`
+      : `${pageSeo.title} | ${siteContent.legalName}`;
 
     document.title = pageTitle;
 
@@ -39,15 +39,8 @@ export const SEO: React.FC<SEOProps> = ({ pageKey }) => {
     setMeta('twitter:title', pageTitle);
     setMeta('twitter:description', pageSeo.description);
 
-    const canonicalPath =
-      pageKey === 'home'
-        ? '/'
-        : pageKey === 'projects'
-        ? siteContent.routes.projects
-        : pageKey === 'media'
-        ? siteContent.routes.media
-        : siteContent.routes.notFound;
-
+    const canonicalPath = siteContent.routes[pageKey];
+    setMeta('og:image', siteContent.siteUrl + siteContent.defaultShareImage, true);
     const fullUrl = `${siteContent.siteUrl}${canonicalPath}`;
     setMeta('og:url', fullUrl, true);
     setMeta('twitter:url', fullUrl);

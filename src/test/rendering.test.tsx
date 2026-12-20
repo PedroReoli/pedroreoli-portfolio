@@ -37,11 +37,12 @@ describe('Application Rendering & Integration Tests', () => {
     expect(screen.getByText('Pular para o conteúdo')).toBeInTheDocument();
 
     // Brand in Header
-    expect(screen.getByRole('link', { name: 'Ir para o início' })).toHaveTextContent('Pedro Reoli');
+    expect(screen.getByRole('link', { name: 'pr. Pedro Reoli, ir para o início' })).toHaveTextContent('Pedro Reoli');
 
     // Hero Section
-    expect(screen.getByText('Full Stack Developer · AI Engineer')).toBeInTheDocument();
+    expect(screen.getByText('Full Stack Developer & AI Engineer')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Pedro Reoli', level: 1 })).toBeInTheDocument();
+    expect(screen.getByText('Pedro Lucas Reis', { selector: '.hero-name' })).toBeInTheDocument();
 
     // About Section
     expect(screen.getByText('Quem eu sou')).toBeInTheDocument();
@@ -50,9 +51,9 @@ describe('Application Rendering & Integration Tests', () => {
 
     // Selected Projects Section
     const selectedProjects = within(screen.getByRole('list', { name: 'Trabalhos selecionados' }));
-    expect(selectedProjects.getByText('Autocom3')).toBeInTheDocument();
-    expect(selectedProjects.getByText('Achilles')).toBeInTheDocument();
-    expect(selectedProjects.getByText('Argos-Action-1.5B')).toBeInTheDocument();
+    expect(selectedProjects.getByText('Autocom3 + Autocom3 Flex', { selector: 'h3 a' })).toBeInTheDocument();
+    expect(selectedProjects.getByText('Achilles CDP Agent', { selector: 'h3 a' })).toBeInTheDocument();
+    expect(selectedProjects.getByText('Argos-Action-1.5B', { selector: 'h3 a' })).toBeInTheDocument();
 
     // Stack Section
     expect(screen.getByText('MINHA')).toBeInTheDocument();
@@ -67,7 +68,7 @@ describe('Application Rendering & Integration Tests', () => {
     // Experience Section
     expect(screen.getByText('TRAJETÓRIA.')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Nov/2024' }));
-    expect(within(screen.getByRole('list', { name: 'Capítulos da trajetória' })).getByRole('heading', { name: 'Autocom3' })).toBeInTheDocument();
+    expect(within(screen.getByRole('list', { name: 'Capítulos da trajetória' })).getByRole('heading', { name: 'Autocom3 Tecnologia' })).toBeInTheDocument();
 
     // Technical and academic work
     const production = within(screen.getByRole('region', { name: 'Produção Técnica e Acadêmica' }));
@@ -75,15 +76,15 @@ describe('Application Rendering & Integration Tests', () => {
     expect(production.getByRole('heading', { name: 'FalaAtípica' })).toBeInTheDocument();
 
     // Footer
-    expect(screen.getByText('VAMOS')).toBeInTheDocument();
-    expect(screen.getByText('CONVERSAR.')).toBeInTheDocument();
+    expect(screen.getByText('FALE')).toBeInTheDocument();
+    expect(screen.getByText('COMIGO.')).toBeInTheDocument();
   });
 
   it('toggles language between PT and EN smoothly', () => {
     render(<App />);
 
     // Initially in Portuguese
-    expect(screen.getByText('Construo sistemas que empresas usam todos os dias', { exact: false })).toBeInTheDocument();
+    expect(screen.getByText('Desde 2022, desenvolvo produtos web', { exact: false })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('pt-BR');
 
     // Click language switch button (desktop or mobile)
@@ -91,15 +92,15 @@ describe('Application Rendering & Integration Tests', () => {
     fireEvent.click(langButtons[0]);
 
     // Now in English
-    expect(screen.getByText('I build software companies use every day', { exact: false })).toBeInTheDocument();
+    expect(screen.getByText('Building web products since 2022', { exact: false })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Technical and Academic Work' })).toBeInTheDocument();
     expect(screen.getByText('Who I am')).toBeInTheDocument();
     expect(screen.getByText('years of experience')).toBeInTheDocument();
     expect(screen.getByText('VOICE')).toBeInTheDocument();
     expect(screen.getByText('for all.')).toBeInTheDocument();
     expect(screen.getByText('JOURNEY.')).toBeInTheDocument();
-    expect(screen.getByText("LET'S")).toBeInTheDocument();
-    expect(screen.getByText('TALK.')).toBeInTheDocument();
+    expect(screen.getByText("GET IN")).toBeInTheDocument();
+    expect(screen.getByText('TOUCH.')).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('en');
   });
 
@@ -110,23 +111,23 @@ describe('Application Rendering & Integration Tests', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Projetos' })).toBeInTheDocument();
 
     // Os filtros são botões de pressão (não abas): estado exposto por aria-pressed.
-    const corporateFilter = screen.getByRole('button', { name: 'Corporativo' });
+    const corporateFilter = screen.getByRole('button', { name: 'Todos' });
     const aiFilter = screen.getByRole('button', { name: 'IA' });
     expect(corporateFilter).toHaveAttribute('aria-pressed', 'true');
     expect(aiFilter).toHaveAttribute('aria-pressed', 'false');
 
     // Case editorial da categoria corporativa (nome real em projectEditorial.ts).
-    expect(screen.getByRole('heading', { name: 'Autocom3', level: 2 })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Autocom3 + Autocom3 Flex', level: 2 })).toBeInTheDocument();
 
     // Troca de categoria pela barra de filtros editorial
     fireEvent.click(aiFilter);
 
     expect(aiFilter).toHaveAttribute('aria-pressed', 'true');
     expect(corporateFilter).toHaveAttribute('aria-pressed', 'false');
-    expect(window.location.search).toContain('tipo=ia');
+    expect(window.location.search).toContain('foco=ia');
     expect(screen.getByRole('heading', { name: 'Achilles CDP Agent' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Argos-Action-1.5B' })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Autocom3', level: 2 })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Autocom3 + Autocom3 Flex', level: 2 })).not.toBeInTheDocument();
   });
 
   it('navigates to notes & media page', () => {

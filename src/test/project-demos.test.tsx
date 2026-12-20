@@ -13,7 +13,7 @@ it('restaura o enquadramento ao mudar a tela do portal', () => {
   demo('autocom3')
   fireEvent.click(screen.getByRole('button', { name: 'Ampliar' }))
   expect(screen.getByRole('img')).toHaveClass('is-zoomed')
-  fireEvent.click(screen.getByRole('button', { name: 'Gestão de propostas comerciais' }))
+  fireEvent.click(screen.getByRole('button', { name: '02 Gestão de propostas comerciais' }))
   expect(screen.getByRole('img')).not.toHaveClass('is-zoomed')
   expect(screen.getByRole('img')).toHaveAccessibleName('Gestão de propostas comerciais')
 })

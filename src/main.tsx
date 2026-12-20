@@ -9,9 +9,13 @@ import './index.css';
 const rootElement = document.getElementById('root');
 
 if (rootElement) {
-  ReactDOM.createRoot(rootElement).render(
+  const app = (
     <React.StrictMode>
       <App />
     </React.StrictMode>
   );
+  let english = false;
+  try { english = localStorage.getItem('pedroreoli_language') === 'en' } catch { /* storage disabled */ }
+  if (rootElement.hasChildNodes() && !english && !location.search) ReactDOM.hydrateRoot(rootElement, app)
+  else ReactDOM.createRoot(rootElement).render(app)
 }

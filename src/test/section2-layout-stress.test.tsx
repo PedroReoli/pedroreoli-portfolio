@@ -8,7 +8,8 @@ describe('Sobre: conteúdo real sem cartão sobre o rosto', () => {
   it('preserva título, resumo e todas as estatísticas em ordem', () => {
     const { container } = render(<LanguageProvider><AboutSection /></LanguageProvider>)
     expect(container.querySelector('h2')).toHaveTextContent(interfaceContent.about.pt.title)
-    expect(container.querySelector('.about__summary')).toHaveTextContent(interfaceContent.about.pt.summary)
+    expect([...container.querySelectorAll('.about__summary p')].map(node => node.textContent))
+      .toEqual(interfaceContent.about.pt.summary.split('\n'))
     const groups = [...container.querySelectorAll('.stats-grid[data-scroll-chapter]')]
     expect(groups.map(group => group.children.length)).toEqual([4, 4])
     const stats = container.querySelectorAll('.stats-grid > div')
