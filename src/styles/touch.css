@@ -27,3 +27,44 @@ html:has(.project-modal[open]) { overflow: hidden; }
   .site-header .site-header__inner { width: calc(100% - 12px); padding-inline: 6px; }
   .site-header__actions { gap: 6px; }
 }
+
+.swipe-hint { display: none; }
+@media (max-width: 768px) and (any-pointer: coarse), (hover: none) and (pointer: coarse) {
+  .scene-controls:has(.swipe-hint) {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    justify-items: center;
+    row-gap: 5px;
+  }
+  .swipe-hint {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    color: var(--color-text-secondary);
+    font: 500 .75rem/1.25 var(--font-sans);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .swipe-hint svg { color: var(--accent); }
+  .about .swipe-hint svg { color: currentColor; }
+  .work-switch .scene-controls:has(.swipe-hint) span { position: static; clip-path: none; }
+  .project-modal .swipe-hint { padding-top: 8px; }
+  .work-page .project-modal .project-modal__img { max-height: calc(90dvh - 100px); }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .swipe-hint svg {
+        animation: swipe-cue linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 35%;
+      }
+    }
+  }
+}
+@keyframes swipe-cue {
+  0%, 100% { transform: translateX(0); }
+  35% { transform: translateX(-5px); }
+  70% { transform: translateX(3px); }
+}

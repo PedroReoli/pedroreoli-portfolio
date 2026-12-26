@@ -75,6 +75,7 @@ export interface FooterContact {
 }
 
 export interface InterfaceContent {
+  swipeHint: LocalizedString;
   homeStructure: {
     intro: string[];
     sections: string[];

@@ -1,3 +1,4 @@
+import { SwipeHint } from '@/components/common/SceneControls'
 import { useSwipeSteps } from '@/hooks/useSwipeSteps'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, ExternalLink, X } from 'lucide-react'
@@ -63,6 +64,7 @@ export function ProjectViewerModal({ images, index, onChange }: Props) {
           alt={image.alt[language]}
           onLoad={() => setLoadedSrc(image.src)}
         />
+        {images.length > 1 && <SwipeHint />}
         <div className="project-modal__controls">
           <button type="button" onClick={() => onChange((index! - 1 + images.length) % images.length)} aria-label={copy.previous}><ArrowLeft /></button>
           <span aria-live="polite">{String(index! + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}</span>

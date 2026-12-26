@@ -1,4 +1,8 @@
 {
+  "swipeHint": {
+    "pt": "Deslize para o lado",
+    "en": "Swipe sideways"
+  },
   "homeStructure": {
     "intro": [
       "hero",

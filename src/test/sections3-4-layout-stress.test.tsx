@@ -1,4 +1,4 @@
-import { fireEvent } from '@testing-library/react'
+import { fireEvent, within } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import { homeContent, technologyContent } from '../data/content'
 import { renderHome } from './home-fixture'
@@ -39,11 +39,11 @@ it('troca a área sem empilhar as demais tecnologias', () => {
 it('mantém um único projeto ativo e permite voltar do primeiro ao último pelo teclado', () => {
   const { container } = renderHome()
   const current = () => container.querySelector('.home-project:not([hidden]) h3')
-  const controls = container.querySelector('.work-section .scene-controls')!
+  const controls = container.querySelector<HTMLElement>('.work-section .scene-controls')!
   expect(current()).toHaveTextContent('Autocom3')
   fireEvent.keyDown(controls, { key: 'ArrowLeft' })
   expect(current()).toHaveTextContent('FalaAtípica')
-  fireEvent.click(controls.querySelector('button:last-child')!)
+  fireEvent.click(within(controls).getByRole('button', { name: 'Próximo' }))
   expect(current()).toHaveTextContent('Autocom3')
   expect(container.querySelectorAll('.home-project:not([hidden])')).toHaveLength(1)
 })

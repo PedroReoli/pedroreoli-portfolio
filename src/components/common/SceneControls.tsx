@@ -1,5 +1,16 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, MoveHorizontal } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
+import { interfaceContent } from '@/data/content'
+
+export function SwipeHint() {
+  const { language } = useLanguage()
+  return (
+    <small className="swipe-hint">
+      <MoveHorizontal size={16} aria-hidden="true" />
+      {interfaceContent.swipeHint[language]}
+    </small>
+  )
+}
 
 type Props = {
   index: number
@@ -23,6 +34,7 @@ export function SceneControls({ index, count, label, select }: Props) {
       <button type="button" aria-label={language === 'pt' ? 'Próximo' : 'Next'} onClick={() => move(1)}>
         <ArrowRight size={19} />
       </button>
+      {count > 1 && <SwipeHint />}
     </div>
   )
 }

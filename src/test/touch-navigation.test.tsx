@@ -59,3 +59,12 @@ it('preserva o zoom da prévia e os gestos dentro de diálogos', () => {
   swipe(section.querySelector('dialog')!, -100, 0)
   expect(section.querySelector('.scene-controls span')).toHaveTextContent(/^01/)
 })
+
+it('explica o gesto nos quatro controles da home e traduz a dica', () => {
+  const root = renderPhone()
+  const hints = root.querySelectorAll('.scene-controls .swipe-hint')
+  expect(hints).toHaveLength(4)
+  hints.forEach(hint => expect(hint).toHaveTextContent('Deslize para o lado'))
+  fireEvent.click(root.querySelector('.language-switch')!)
+  hints.forEach(hint => expect(hint).toHaveTextContent('Swipe sideways'))
+})
