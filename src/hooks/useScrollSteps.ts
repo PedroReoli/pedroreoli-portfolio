@@ -1,3 +1,4 @@
+import { useCompactNavigation } from './useCompactNavigation'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { useReveal } from './useReveal'
 
@@ -6,6 +7,7 @@ export function useScrollSteps(count: number) {
   const panel = useRef<HTMLDivElement>(null)
   const step = useRef(0)
   const [current, setCurrent] = useState(0)
+  const compact = useCompactNavigation()
   useReveal(ref)
 
   useLayoutEffect(() => {
@@ -13,6 +15,9 @@ export function useScrollSteps(count: number) {
     const shell = panel.current
     if (!section || !shell) return
 
+    if (compact) return
+
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
     const last = count - 1
     const sync = () => {
       if (!step.current) return
@@ -21,7 +26,7 @@ export function useScrollSteps(count: number) {
     }
     const measure = () => {
       // Keep manual navigation when zoom or large text needs more than one screen.
-      const fits = last > 0 && shell.offsetHeight <= window.innerHeight + 1
+      const fits = !motion.matches && last > 0 && shell.offsetHeight <= window.innerHeight + 1
       section.toggleAttribute('data-pinned', fits)
       section.style.setProperty('--scroll-steps', String(last))
       step.current = fits ? (section.offsetHeight - shell.offsetHeight) / last : 0
@@ -31,14 +36,19 @@ export function useScrollSteps(count: number) {
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
     if (observer) observer.observe(shell)
     else measure()
+    motion.addEventListener('change', measure)
     window.addEventListener('resize', measure)
     window.addEventListener('scroll', sync, { passive: true })
     return () => {
       observer?.disconnect()
+      motion.removeEventListener('change', measure)
+      section.removeAttribute('data-pinned')
+      section.style.removeProperty('--scroll-steps')
+      step.current = 0
       window.removeEventListener('resize', measure)
       window.removeEventListener('scroll', sync)
     }
-  }, [count])
+  }, [count, compact])
 
   function select(index: number) {
     setCurrent(index)
@@ -47,5 +57,5 @@ export function useScrollSteps(count: number) {
     window.scrollTo({ top: start + index * step.current, behavior: 'instant' })
   }
 
-  return { ref, panel, current, select }
+  return { ref, panel, current, select, compact }
 }

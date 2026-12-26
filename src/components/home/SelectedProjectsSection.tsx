@@ -1,3 +1,6 @@
+import { useCompactNavigation } from '@/hooks/useCompactNavigation'
+import { ProjectCover } from '@/components/projects/ProjectCover'
+import { ProjectPicker } from '@/components/projects/ProjectPicker'
 import projects from '@content/projectShowcase.json'
 import { CaseActions } from '@/components/projects/CaseActions'
 import { ProjectDemo } from './ProjectDemo'
@@ -12,6 +15,7 @@ import { useReveal } from '@/hooks/useReveal'
 export function SelectedProjectsSection() {
   const { href, language } = useLanguage()
   const { navigate } = useRouter()
+  const compact = useCompactNavigation()
   const sectionRef = useRef<HTMLElement>(null)
   const section = interfaceContent.selectedProjects
   const copy = section[language]
@@ -32,6 +36,7 @@ export function SelectedProjectsSection() {
           <h2>{copy.title}<em>.</em></h2>
           <SceneControls label={copy.navigation} index={current} count={projects.length} select={select} />
         </div>
+        <ProjectPicker items={projects} index={current} select={select} />
         <ul className="home-projects" aria-label={copy.eyebrow}>
           {projects.map((project, index) => (
             <li
@@ -39,7 +44,8 @@ export function SelectedProjectsSection() {
               className="home-project scene-cut"
               hidden={current !== index}
             >
-              {project.flow ? <div className="flow-preview">{project.flow[language].split(' → ').map((label, i) =>
+              {compact && project.images.length > 0 ? <ProjectCover images={project.images} />
+                : project.flow ? <div className="flow-preview">{project.flow[language].split(' → ').map((label, i) =>
                 <span key={label}><small>0{i + 1}</small>{label}</span>)}</div>
                 : project.id === 'falaatipica' ? <img className="case-photo" loading="lazy" src={interfaceContent.purpose.media.src} alt={interfaceContent.purpose[language].imageAlt} />
                 : <ProjectDemo id={project.id} />}

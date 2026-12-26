@@ -11,7 +11,7 @@ export function ExperienceSection() {
   const section = interfaceContent.experience
   const copy = section[language]
   const items = homeContent.experienceItems
-  const { ref, panel, current, select } = useScrollSteps(items.length)
+  const { ref, panel, current, select, compact } = useScrollSteps(items.length)
   const selected = items[current]
 
   return (
@@ -19,39 +19,60 @@ export function ExperienceSection() {
       <div ref={panel} className="shell" data-reveal>
         <div className="scene-title">
           <h2>{copy.title}</h2>
-          <SceneControls label={copy.chaptersLabel} index={current} count={items.length} select={select}/>
+          {!compact && <SceneControls label={copy.chaptersLabel} index={current} count={items.length} select={select}/>}
         </div>
-        <div className="experience-dates">
-          {items.map((item, index) => (
-            <button key={item.period.pt} data-experience-date aria-pressed={current === index}
-              onClick={() => select(index)}>
-              {item.period[language].split(' / ')[0]}
-            </button>
-          ))}
-        </div>
-        <ol className="timeline-v" aria-label={copy.chaptersLabel}>
-          {items.map((item, index) => (
-            <li className="timeline-v__item" key={item.period.pt} hidden={current !== index}>
-              <article className="timeline-card">
-                <header className="timeline-card__heading scene-cut">
-                  <span aria-hidden="true" className="timeline-year">{item.period.pt.slice(4,8)}</span>
-                  <p className="timeline-v__period">{item.period[language]}</p>
-                  <h3>{item.company}</h3>
-                  <h4>{item.role[language]}</h4>
-                </header>
-                <div className="timeline-copy scene-cut">
-                  <p className="timeline-card__desc">{item.description[language]}</p>
-                  <ul className="timeline-card__highlights">
-                    {item.highlights[language].map(highlight => <li key={highlight}>{highlight}</li>)}
+        {compact ? (
+          <ol className="career-list" aria-label={copy.chaptersLabel}>
+            {items.map(item => (
+              <li key={item.period.pt}>
+                <details>
+                  <summary>
+                    <span>{item.period[language]}</span>
+                    <strong>{item.company}</strong>
+                    <span>{item.role[language]}</span>
+                  </summary>
+                  <p>{item.description[language]}</p>
+                  <ul>
+                    {item.highlights[language].map(text => <li key={text}>{text}</li>)}
+                    {item.details?.map(detail => <li key={detail.pt}>{detail[language]}</li>)}
                   </ul>
-                  <button className="timeline-card__more" type="button" aria-haspopup="dialog" onClick={() => detailsRef.current?.showModal()}>
-                    {language === 'pt' ? 'Ver mais detalhes' : 'See more details'} ↗
-                  </button>
-                </div>
-              </article>
-            </li>
-          ))}
-        </ol>
+                </details>
+              </li>
+            ))}
+          </ol>
+        ) : <>
+          <div className="experience-dates">
+            {items.map((item, index) => (
+              <button key={item.period.pt} data-experience-date aria-pressed={current === index}
+                onClick={() => select(index)}>
+                {item.period[language].split(' / ')[0]}
+              </button>
+            ))}
+          </div>
+          <ol className="timeline-v" aria-label={copy.chaptersLabel}>
+            {items.map((item, index) => (
+              <li className="timeline-v__item" key={item.period.pt} hidden={current !== index}>
+                <article className="timeline-card">
+                  <header className="timeline-card__heading scene-cut">
+                    <span aria-hidden="true" className="timeline-year">{item.period.pt.slice(4,8)}</span>
+                    <p className="timeline-v__period">{item.period[language]}</p>
+                    <h3>{item.company}</h3>
+                    <h4>{item.role[language]}</h4>
+                  </header>
+                  <div className="timeline-copy scene-cut">
+                    <p className="timeline-card__desc">{item.description[language]}</p>
+                    <ul className="timeline-card__highlights">
+                      {item.highlights[language].map(highlight => <li key={highlight}>{highlight}</li>)}
+                    </ul>
+                    <button className="timeline-card__more" type="button" aria-haspopup="dialog" onClick={() => detailsRef.current?.showModal()}>
+                      {language === 'pt' ? 'Ver mais detalhes' : 'See more details'} ↗
+                    </button>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ol>
+        </>}
       </div>
       <dialog className="timeline-details" ref={detailsRef} aria-labelledby="timeline-details-title">
         <div className="timeline-details__header">

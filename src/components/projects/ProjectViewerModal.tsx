@@ -13,6 +13,7 @@ interface Props {
 export function ProjectViewerModal({ images, index, onChange }: Props) {
   const { language } = useLanguage()
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const swipe = useRef<{ x: number; y: number } | null>(null)
   const copy = interfaceContent.projectViewer[language]
   const open = index !== null
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null)
@@ -59,6 +60,19 @@ export function ProjectViewerModal({ images, index, onChange }: Props) {
           srcSet={image.srcSet}
           alt={image.alt[language]}
           onLoad={() => setLoadedSrc(image.src)}
+          onTouchStart={({ touches }) => {
+            swipe.current = touches.length === 1 ? { x: touches[0].clientX, y: touches[0].clientY } : null
+          }}
+          onTouchCancel={() => { swipe.current = null }}
+          onTouchEnd={({ changedTouches }) => {
+            const start = swipe.current
+            swipe.current = null
+            if (!start || index === null || (window.visualViewport?.scale ?? 1) > 1) return
+            const dx = changedTouches[0].clientX - start.x
+            const dy = changedTouches[0].clientY - start.y
+            if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return
+            onChange((index + (dx < 0 ? 1 : -1) + images.length) % images.length)
+          }}
         />
         <div className="project-modal__controls">
           <button type="button" onClick={() => onChange((index! - 1 + images.length) % images.length)} aria-label={copy.previous}><ArrowLeft /></button>

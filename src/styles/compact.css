@@ -109,7 +109,7 @@
   .stage-expand { top: 4px; right: 6px; min-height: 32px; }
   .project-selector button,.project-selector a { font-size: .76rem; min-height: 32px; }
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html:has(.home):not(:has(dialog[open])) { scroll-snap-type: y proximity; }
   .home > section, .app-shell:has(.home) .contact-section { scroll-snap-align: start; }
 }
