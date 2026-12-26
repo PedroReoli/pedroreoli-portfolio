@@ -19,8 +19,8 @@ it('mantém a rolagem livre e a categoria escolhida no celular', () => {
   const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
   fireEvent.resize(window)
   expect(root.querySelector('[data-pinned]')).toBeNull()
-  expect(root.querySelectorAll('.stats-grid:not([hidden])')).toHaveLength(2)
-  expect(root.querySelectorAll('.career-list summary')).toHaveLength(5)
+  expect(root.querySelectorAll('.stats-grid:not([hidden])')).toHaveLength(1)
+  expect(root.querySelectorAll('.timeline-v__item:not([hidden])')).toHaveLength(1)
   const category = root.querySelectorAll('.stack-index button')[2]
   fireEvent.click(category)
   fireEvent.scroll(window)
@@ -28,13 +28,34 @@ it('mantém a rolagem livre e a categoria escolhida no celular', () => {
   expect(scroll).not.toHaveBeenCalled()
 })
 
-it('oferece atalhos e seleção de projeto por nome', () => {
-  const root = renderPhone()
-  fireEvent.click(root.querySelector('.menu-trigger')!)
-  for (const link of root.querySelectorAll<HTMLAnchorElement>('.section-shortcuts a')) {
-    expect(root.querySelector(link.hash)).toBeInTheDocument()
-  }
-  expect(root.querySelector('.work-cover')).toBeInTheDocument()
-  fireEvent.change(root.querySelector('.project-picker select')!, { target: { value: '2' } })
-  expect(root.querySelector('.home-project:not([hidden]) h3')).toHaveTextContent('RemoteDesk')
+function swipe(target: Element, x: number, y: number) {
+  const end = { clientX: 200 + x, clientY: 240 + y }
+  fireEvent.touchStart(target, { touches: [{ clientX: 200, clientY: 240 }] })
+  fireEvent.touchMove(target, { touches: [end] })
+  fireEvent.touchEnd(target, { changedTouches: [end] })
+}
+
+it.each(['#sobre', '#stack', '#experiencia', '#projetos-selecionados'])(
+  'só troca o painel de %s com gesto horizontal intencional',
+  selector => {
+    const section = renderPhone().querySelector(selector)!
+    const counter = section.querySelector('.scene-controls span')!
+    swipe(section, -40, -120)
+    swipe(section, -80, -70)
+    swipe(section, -20, 0)
+    expect(counter).toHaveTextContent(/^01/)
+    swipe(section, -100, 8)
+    expect(counter).toHaveTextContent(/^02/)
+    swipe(section, 120, 0)
+    expect(counter).toHaveTextContent(/^01/)
+  },
+)
+
+it('preserva o zoom da prévia e os gestos dentro de diálogos', () => {
+  const section = renderPhone().querySelector('.work-section')!
+  const panel = section.querySelector('.demo__panel')!
+  panel.setAttribute('data-mode', 'zoom')
+  swipe(panel, -100, 0)
+  swipe(section.querySelector('dialog')!, -100, 0)
+  expect(section.querySelector('.scene-controls span')).toHaveTextContent(/^01/)
 })

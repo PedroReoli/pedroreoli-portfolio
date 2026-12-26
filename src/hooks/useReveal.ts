@@ -1,4 +1,3 @@
-import { compactQuery } from './useCompactNavigation'
 import { useLayoutEffect, type RefObject } from 'react'
 import { animate } from 'motion/mini'
 
@@ -16,7 +15,6 @@ export function useReveal<T extends HTMLElement>(scope: RefObject<T | null>, opt
     const root = scope.current
     if (!root || typeof IntersectionObserver === 'undefined' || typeof Element.prototype.animate !== 'function') return
 
-    if (!root.matches('.hero') && matchMedia(compactQuery).matches) return
     const nodes = Array.from(root.querySelectorAll<HTMLElement>('[data-reveal]'))
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (preference.matches) return

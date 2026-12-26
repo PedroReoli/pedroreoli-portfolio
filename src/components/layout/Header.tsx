@@ -12,12 +12,6 @@ export function Header() {
   const trigger = useRef<HTMLButtonElement>(null)
   const header = useRef<HTMLElement>(null)
   const copy = interfaceContent.header[language]
-  const shortcuts = [
-    { id: interfaceContent.about.id, title: interfaceContent.about[language].title },
-    { id: interfaceContent.selectedProjects.id, title: language === 'pt' ? 'Destaques' : 'Highlights' },
-    { id: interfaceContent.stack.id, title: 'Stack' },
-    { id: interfaceContent.experience.id, title: language === 'pt' ? 'Trajetória' : 'Experience' },
-  ]
   const contact = pathname === '/' ? '#contato' : '/#contato'
 
   useEffect(() => {
@@ -92,12 +86,6 @@ export function Header() {
           <a key={item.path} href={href(item.path)} onClick={e => go(e, item.path)}
             aria-current={item.active ? 'page' : undefined}>{item.label[language]}</a>
         ))}
-        {open && pathname === '/' && <div className="section-shortcuts">
-          <p>{language === 'pt' ? 'Nesta página' : 'On this page'}</p>
-          {shortcuts.map(item => (
-            <a key={item.id} href={'#' + item.id} onClick={() => setOpen(false)}>{item.title}</a>
-          ))}
-        </div>}
         <a href={href(contact)} onClick={e => go(e, contact)}>{copy.contact}<ArrowUpRight size={18} aria-hidden="true" /></a>
       </nav>
     </header>

@@ -15,7 +15,7 @@ export function StackSection() {
   const section = interfaceContent.stack
   const copy = section[language]
   const { groups } = technologyContent
-  const { ref, panel, current, select } = useScrollSteps(groups.length)
+  const { ref, panel, current, select, swipe } = useScrollSteps(groups.length)
   const [tool, inspect] = useState<TechnologyTool>()
   const [nearby, setNearby] = useState(false)
 
@@ -36,7 +36,7 @@ export function StackSection() {
   }, [ref])
 
   return (
-    <section ref={ref} data-scroll-steps id={section.id} className="stack-section">
+    <section ref={ref} {...swipe} data-scroll-steps id={section.id} className="stack-section">
       <div ref={panel} className="shell" data-reveal>
         <div className="scene-title">
           <h2>{copy.title} <em>{section.titleAccent}</em></h2>

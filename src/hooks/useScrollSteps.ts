@@ -1,3 +1,4 @@
+import { useSwipeSteps } from './useSwipeSteps'
 import { useCompactNavigation } from './useCompactNavigation'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { useReveal } from './useReveal'
@@ -57,5 +58,6 @@ export function useScrollSteps(count: number) {
     window.scrollTo({ top: start + index * step.current, behavior: 'instant' })
   }
 
-  return { ref, panel, current, select, compact }
+  const swipe = useSwipeSteps(current, count, select)
+  return { ref, panel, current, select, swipe: compact ? swipe : undefined }
 }

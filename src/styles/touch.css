@@ -1,151 +1,29 @@
-.project-picker { display: none; }
-
-/* A rolagem vertical pertence ao documento, inclusive em paisagem. */
+/* Mantém a composição original e amplia a área de toque sem deslocar os controles. */
 @media (max-width: 768px), (hover: none) and (pointer: coarse) {
-  html { scroll-behavior: auto; --header-height: 76px; }
-  .home > section:not(.hero), .app-footer .contact-section {
-    --scene-top: 36px;
-    --scene-gap: 20px;
-    min-height: auto;
-    scroll-margin-top: 48px;
-  }
-  .home > section[data-scroll-steps] > .shell {
-    min-height: auto;
-    padding-block: 36px;
-    content-visibility: visible;
-  }
-  .home > section:not(.hero) { content-visibility: visible; }
-  .home > section:not(.hero) > .shell { gap: 20px; }
-  .home > section:not(.hero) [data-reveal].is-reveal-observed { opacity: 1; }
-  .home .scene-title h2 { font-size: clamp(1.65rem, 7vw, 2.6rem); }
-  .home .focus-links { gap: 4px 20px; padding-block: 16px; }
-  .focus-links a, .notes-index a, .notes-page .notes-publication__links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-  .home .scene-controls button, .work-page .scene-controls button {
-    width: 44px;
-    height: 44px;
-  }
-  .home .scene-controls, .work-page .scene-controls { gap: 6px; }
-  .home .scene-controls span { font-size: .72rem; }
-  .about__metrics { gap: 18px; }
-  .about__metrics .stats-grid { grid-area: auto; gap: 18px; animation: none; }
-  .about__metrics .stats-grid span { font-size: .88rem; }
-  .about__metrics .stats-grid strong { font-size: clamp(2rem, 8vw, 3rem); }
-  .about .about__summary { font-size: 1rem; line-height: 1.48; }
-  .home .stack-section .scene-controls { display: none; }
-  .stack-section .all-stack { min-height: 44px; font-size: .94rem; }
-  .stack-section .stack-layout { grid-template-columns: minmax(0,1fr); gap: 18px; }
-  .stack-index p, .stack-index button span, .stack-grid h3 { display: none; }
-  .stack-index { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
-  .stack-index button {
-    padding: 8px 12px;
-    min-height: 52px;
-    font-size: .9rem;
-    border: 1px solid var(--line-dark);
-    border-radius: 12px;
-  }
-  .stack-index button[aria-pressed=true] { background: #ffc9000d; border-color: #ffc90080; }
-  .stack-grid ul { grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%),1fr)); gap: 8px; }
-  .stack-grid button { min-height: 52px; font-size: .88rem; padding: 9px; overflow-wrap: anywhere; }
-  .stack-grid button :is(svg,img) { width: 20px; height: 20px; flex: none; }
-  .home .stack-grid > article[hidden], .home .home-project[hidden] { display: none; }
-  .stack-grid li { animation: none; }
-
-  .career-list { list-style: none; padding: 0; }
-  .career-list details { border-top: 1px solid var(--line-dark); }
-  .career-list summary {
-    display: grid;
+  html { scroll-behavior: auto; }
+  .scene-controls button, .menu-trigger, .language-switch, .header-social {
     position: relative;
-    gap: 6px;
-    padding: 20px 38px 20px 0;
-    list-style: none;
-    line-height: 1.4;
-    cursor: pointer;
   }
-  .career-list summary::-webkit-details-marker { display: none; }
-  .career-list summary::after {
-    content: '+';
+  :is(.scene-controls button, .menu-trigger, .language-switch, .header-social)::before {
+    content: '';
     position: absolute;
-    right: 4px;
-    top: 18px;
-    color: var(--accent);
-    font-size: 1.45rem;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: max(100%, 44px);
+    height: max(100%, 44px);
   }
-  .career-list details[open] summary::after { content: '−'; }
-  .career-list summary strong { font-size: 1.3rem; line-height: 1.2; letter-spacing: -.035em; }
-  .career-list summary span { font-size: .94rem; color: var(--color-text-secondary); }
-  .career-list summary span:first-child { font-size: .8rem; }
-  .career-list ul { padding: 12px 0 22px 18px; color: var(--color-text-secondary); }
-  .career-list ul li + li { margin-top: 8px; }
-  .career-list li::marker { color: var(--accent); }
-
-  .project-picker {
-    position: relative;
-    display: grid;
-    min-width: 0;
-    background: var(--color-surface);
-    border: 1px solid var(--line-dark);
-    border-radius: 12px;
-    color-scheme: dark;
-  }
-  .project-picker span { position: absolute; left: 14px; top: 7px; font-size: .76rem; color: var(--color-text-secondary); }
-  .project-picker svg { position: absolute; right: 12px; top: calc(50% - 9px); color: var(--accent); }
-  .project-picker :is(svg, span) { pointer-events: none; }
-  .project-picker select {
-    appearance: none;
-    width: 100%;
-    min-width: 0;
-    padding: 28px 38px 10px 14px;
-    background: transparent;
-    border: none;
-    color: var(--paper);
-    font: 600 1rem/1.3 var(--font-sans);
-    text-overflow: ellipsis;
-  }
-  .project-picker option { background: var(--color-surface); }
-  .home .project-selector button { display: none; }
-  .home .project-selector a { font-size: .95rem; min-height: 44px; }
-  .home-project .project-card__desc, .work-list article p { font-size: .98rem; line-height: 1.5; }
-  .case-actions > :is(a,button), .work-list .case-actions .work-more,
-  .work-page header [role=group] button { min-height: 44px; font-size: .92rem; }
-  .work-page > .shell { padding-block: 88px 24px; gap: 16px; align-content: start; }
-  .work-page .work-switch .scene-controls { flex-shrink: 0; }
-  .work-page .work-switch strong { font-size: 1rem; }
+  .site-header .header-social { width: 36px; }
+  .home .project-selector { justify-content: space-between; }
+  .home .project-selector a { margin-left: 0; }
+  .home .project-selector button { flex: 1; min-height: 44px; }
+  .scene-controls button:active { background: var(--accent); color: var(--ink); }
   dialog, .mobile-menu { overscroll-behavior: contain; }
+  .project-modal__img { touch-action: pan-y pinch-zoom; }
   .work-details > button:first-child { position: sticky; top: 0; background: var(--color-surface-raised); border-radius: 50%; }
   .timeline-details__header { position: sticky; top: 0; background: var(--color-surface); }
-  #publicacoes .scene-controls { display: none; }
-  #publicacoes .notes-publications { grid-auto-flow: row; grid-template-columns: minmax(0,1fr); overflow: visible; scroll-snap-type: none; }
-  #publicacoes .notes-publication { animation: none; }
-}
-@media (max-width: 768px) {
-  .site-header .site-header__inner { gap: 4px; padding: 3px 6px 3px 12px; }
-  .site-header .brand__name { display: none; }
-  .site-header__actions { gap: 2px; }
-  .site-header .header-social, .site-header .menu-trigger, .site-header .brand { width: 44px; min-height: 44px; }
-  .site-header .language-switch { min-height: 44px; }
-  .mobile-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-  .mobile-menu a { padding: 8px 12px; min-height: 46px; font-size: 1rem; }
-  .mobile-menu > a:last-child { grid-column: 1/-1; color: var(--accent); }
-  .section-shortcuts { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--line-dark); padding-block: 8px; }
-  .section-shortcuts p { grid-column: 1/-1; padding-inline: 12px; font-size: .8rem; color: var(--color-text-secondary); }
-  .section-shortcuts a { font-size: .93rem; }
-}
-@media (max-width: 359px) {
-  .site-header .site-header__inner { width: calc(100% - 12px); padding-inline: 6px; }
-  .site-header .language-switch { padding-inline: 6px; }
-  .home .scene-controls span { position: absolute; clip-path: inset(50%); }
-  .stack-grid ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
-}
-@media (scripting: none) {
-  .project-picker { display: none; }
 }
 html:has(.project-modal[open]) { overflow: hidden; }
-@media (max-width: 768px), (hover: none) and (pointer: coarse) {
-  .home .work-cover { position: relative; color: var(--paper); }
-  .project-modal__img { touch-action: pan-y pinch-zoom; }
-  .project-modal .project-modal__controls { gap: clamp(6px, 3vw, 18px); }
+@media (max-width: 359px) {
+  .site-header .site-header__inner { width: calc(100% - 12px); padding-inline: 6px; }
+  .site-header__actions { gap: 6px; }
 }
