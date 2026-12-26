@@ -14,6 +14,10 @@ if (rootElement) {
       <App />
     </React.StrictMode>
   );
-  if (rootElement.hasChildNodes() && !location.search) ReactDOM.hydrateRoot(rootElement, app)
-  else ReactDOM.createRoot(rootElement).render(app)
+  const home = location.pathname === '/' || location.pathname === '/en'
+  if (rootElement.hasChildNodes() && (home || !location.search)) {
+    ReactDOM.hydrateRoot(rootElement, app)
+  } else {
+    ReactDOM.createRoot(rootElement).render(app)
+  }
 }

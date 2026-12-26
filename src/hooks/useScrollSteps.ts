@@ -27,9 +27,10 @@ export function useScrollSteps(count: number) {
       step.current = fits ? (section.offsetHeight - shell.offsetHeight) / last : 0
       sync()
     }
-    measure()
+    // O ResizeObserver já faz a primeira medição após o layout do navegador.
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
-    observer?.observe(shell)
+    if (observer) observer.observe(shell)
+    else measure()
     window.addEventListener('resize', measure)
     window.addEventListener('scroll', sync, { passive: true })
     return () => {

@@ -22,6 +22,14 @@ for (const name of ['index', 'projetos', 'curriculo', 'midia-blog', 'en', 'en/pr
     assert.equal(single('link[hreflang="pt-BR"]').href, origin + base)
     assert.equal(single('link[hreflang="en"]').href, origin + '/en' + (base === '/' ? '' : base))
   }
+  if (base === '/') {
+    assert.equal(single('script[type="module"]').getAttribute('fetchpriority'), 'low')
+    const preload = single('link[as=image]')
+    assert.equal(preload.getAttribute('imagesrcset'), single('#hero picture source').srcset)
+    assert.equal(preload.getAttribute('imagesizes'), single('#hero picture source').sizes)
+    assert.equal(single('#hero img').getAttribute('fetchpriority'), 'high')
+    assert.equal(document.querySelectorAll('.stack-grid svg path').length, 0)
+  }
   if (base === '/projetos') {
     assert.equal(document.querySelectorAll('.work-list .work-details').length, 6)
     assert.equal(document.querySelectorAll('.work-list .scene-cut:not([hidden])').length, 1)

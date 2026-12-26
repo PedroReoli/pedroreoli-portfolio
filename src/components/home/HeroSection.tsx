@@ -31,6 +31,7 @@ export function HeroSection() {
             className="hero__background-image"
             width="1672"
             height="941"
+            decoding="async"
             fetchPriority="high"
             loading="eager"
           />

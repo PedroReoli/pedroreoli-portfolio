@@ -22,6 +22,10 @@ for (const key of ['home', 'projects', 'media', 'curriculum', 'notFound']) {
       .replace('<div id="root"></div>', () => '<div id="root">' + markup + '</div><noscript>' + fallback + '</noscript>')
     // Evita a espera por outra requisição antes de pintar a primeira tela.
     if (key === 'home' || key === 'projects') html = html.replace(stylesheet[0], () => '<style>' + css + '</style>')
+    if (key === 'home') {
+      // Os links e o retrato já estão no HTML. Priorize a imagem sobre a hidratação.
+      html = html.replace('<script type="module"', '<script type="module" fetchpriority="low"')
+    }
     if (!html.includes('<h1')) throw Error('Incomplete HTML for ' + path)
     await writeFile('dist' + (path === '/' ? '/index' : path) + '.html', html)
   }

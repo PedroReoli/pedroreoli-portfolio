@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import { technologyContent, interfaceContent } from '@/data/content'
 import { useLanguage } from '@/context/LanguageContext'
@@ -17,6 +17,23 @@ export function StackSection() {
   const { groups } = technologyContent
   const { ref, panel, current, select } = useScrollSteps(groups.length)
   const [tool, inspect] = useState<TechnologyTool>()
+  const [nearby, setNearby] = useState(false)
+
+  // Os traçados SVG da stack ocupam cerca de 40 KB no HTML da home.
+  useEffect(() => {
+    const section = ref.current
+    if (!section || typeof IntersectionObserver === 'undefined') {
+      setNearby(true)
+      return
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return
+      setNearby(true)
+      observer.disconnect()
+    }, { rootMargin: '100% 0px' })
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [ref])
 
   return (
     <section ref={ref} data-scroll-steps id={section.id} className="stack-section">
@@ -46,7 +63,9 @@ export function StackSection() {
                         inspect(entry)
                         dialog.current?.showModal()
                       }}>
-                        <Icon name={entry.icon} image={entry.image} size={26} />
+                        {nearby && current === index
+                          ? <Icon name={entry.icon} image={entry.image} size={26} />
+                          : <svg width="26" height="26" aria-hidden="true" />}
                         {toolName(entry)}
                       </button>
                     </li>
