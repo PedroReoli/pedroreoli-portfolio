@@ -530,22 +530,3 @@ export interface TechnologyGroup {
 export interface TechnologyContent {
   groups: TechnologyGroup[];
 }
-
-export interface SceneClip {
-  id: string;
-  from: string;
-  to: string;
-  src: string;
-  webm?: string;
-  holdAt: number;
-  duration: number;
-  poster: string;
-}
-
-export interface SceneClipsContent {
-  version: number;
-  basePath: string;
-  heroPoster: string;
-  fallbackPoster?: string;
-  clips: SceneClip[];
-}

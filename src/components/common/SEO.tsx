@@ -1,3 +1,4 @@
+import { localPath } from '@/context/paths'
 import { useEffect } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { siteContent, interfaceContent } from '@/data/content';
@@ -41,7 +42,10 @@ export const SEO: React.FC<SEOProps> = ({ pageKey }) => {
 
     const canonicalPath = siteContent.routes[pageKey];
     setMeta('og:image', siteContent.siteUrl + siteContent.defaultShareImage, true);
-    const fullUrl = `${siteContent.siteUrl}${canonicalPath}`;
+    const fullUrl = siteContent.siteUrl + localPath(canonicalPath, language);
+    document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]').forEach(link => {
+      link.href = siteContent.siteUrl + localPath(canonicalPath, link.hreflang === 'en' ? 'en' : 'pt')
+    })
     setMeta('og:url', fullUrl, true);
     setMeta('twitter:url', fullUrl);
 

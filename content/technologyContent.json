@@ -152,8 +152,8 @@
             "en": "Autocom3"
           },
           "usage": {
-            "pt": "Microsserviços corporativos modulares com DTOs tipados, Swagger integrado, guards JWT e RBAC.",
-            "en": "Enterprise modular microservices with typed DTOs, integrated Swagger, JWT guards and RBAC."
+            "pt": "Microsserviços corporativos modulares com DTOs tipados, Swagger integrado, controle de acesso por função.",
+            "en": "Enterprise modular microservices with typed DTOs, integrated Swagger, role-based access control."
           }
         },
         {
@@ -224,20 +224,6 @@
           "usage": {
             "pt": "Proxy com roteamento, cache e retentativas.",
             "en": "Proxy with routing, caching and retries."
-          }
-        },
-        {
-          "name": "JWT · RBAC",
-          "icon": "jwt",
-          "source": "simple-icons",
-          "color": "#FBBF24",
-          "where": {
-            "pt": "Autocom3",
-            "en": "Autocom3"
-          },
-          "usage": {
-            "pt": "Autenticação e permissões por função em portais de gestão.",
-            "en": "Authentication and role-based access in management portals."
           }
         },
         {
@@ -315,8 +301,8 @@
             "en": "Autocom3"
           },
           "usage": {
-            "pt": "Roteamento corporativo de endpoints, autenticação JWT centralizada e controle de taxa (rate limiting).",
-            "en": "Enterprise endpoint routing, unified JWT authentication and strict rate limiting."
+            "pt": "Roteamento corporativo de endpoints, autenticação centralizada e controle de taxa (rate limiting).",
+            "en": "Enterprise endpoint routing, centralized authentication and strict rate limiting."
           }
         },
         {

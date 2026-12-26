@@ -31,7 +31,9 @@ function Preview({ project }: { project: Project }) {
   if (images.length) return (
     <>
       <button className="work-cover" aria-haspopup="dialog" onClick={() => setIndex(0)}>
-        <img src={images[0].src} alt={images[0].alt[language]} />
+        <img src="/images/autocom3-1280.webp" width="1920" height="1080" fetchPriority="high"
+          srcSet="/images/autocom3-480.webp 480w, /images/autocom3-800.webp 800w, /images/autocom3-1280.webp 1280w, /images/autocom3-1920.webp 1920w"
+          sizes="(max-width: 760px) 92vw, min(55vw, 760px)" alt={images[0].alt[language]} />
         <span><Maximize2 size={16} />{language === 'pt' ? 'Abrir galeria' : 'Open gallery'} · {images.length}</span>
       </button>
       <ProjectViewerModal images={images} index={index} onChange={setIndex} />
@@ -79,7 +81,7 @@ export function ProjectsPage() {
           </div>
         </header>
         <div className="work-display">
-          <div className="work-preview scene-cut" key={active.id}><Preview project={active} /></div>
+          <div className={active === projects[0] ? 'work-preview' : 'work-preview scene-cut'} key={active.id}><Preview project={active} /></div>
           <div className="work-list">
             <div className="work-switch">
               <strong>{active.title[language]}</strong>
@@ -94,12 +96,10 @@ export function ProjectsPage() {
                     {project.title[language]}{active === project ? <Minus size={20} /> : <Plus size={20} />}
                   </a>
                 </h2>
-                {active === project && (
-                  <div className="scene-cut">
-                    <p>{project.summary[language]}</p>
-                    <CaseActions project={project} />
-                  </div>
-                )}
+                <div className="scene-cut" hidden={active !== project}>
+                  <p>{project.summary[language]}</p>
+                  <CaseActions project={project} />
+                </div>
               </article>
             ))}
           </div>

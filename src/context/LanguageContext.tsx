@@ -1,8 +1,10 @@
+import { basePath, isEnglish, localPath } from './paths'
 import React, { createContext, useCallback, useContext, useEffect, useState, useMemo } from 'react';
 import type { Language, LocalizedString } from '@/types/content';
 
 interface LanguageContextType {
   language: Language;
+  href: (path: string) => string;
   setLanguage: (lang: Language) => void;
   toggleLanguage: () => void;
   t: (item: LocalizedString | string) => string;
@@ -10,26 +12,22 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-const STORAGE_KEY = 'pedroreoli_language';
-
-export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const LanguageProvider: React.FC<{ children: React.ReactNode; initialPath?: string }> = ({ children, initialPath }) => {
   const [language, setLanguageState] = useState<Language>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved === 'pt' || saved === 'en') return saved;
-    } catch {
-      // localStorage may fail in private mode or SSR
-    }
-    return 'pt';
+    const path = initialPath ?? (typeof window === 'undefined' ? '/' : window.location.pathname)
+    return isEnglish(path) ? 'en' : 'pt'
   });
 
+  useEffect(() => {
+    const sync = () => setLanguageState(isEnglish(location.pathname) ? 'en' : 'pt')
+    window.addEventListener('popstate', sync)
+    return () => window.removeEventListener('popstate', sync)
+  }, [])
+
   const setLanguage = useCallback((lang: Language) => {
+    const path = localPath(basePath(location.pathname), lang)
+    history.replaceState(history.state, '', path + location.search + location.hash)
     setLanguageState(lang);
-    try {
-      localStorage.setItem(STORAGE_KEY, lang);
-    } catch {
-      // ignore storage errors
-    }
   }, []);
 
   const toggleLanguage = useCallback(() => {
@@ -51,6 +49,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const value = useMemo(
     () => ({
       language,
+      href: (path: string) => localPath(path, language),
       setLanguage,
       toggleLanguage,
       t,

@@ -1,3 +1,4 @@
+import { basePath, isEnglish, localPath } from './paths'
 import { flushSync } from 'react-dom';
 import React, { createContext, useContext, useEffect, useState, useCallback, useMemo } from 'react';
 import { siteContent } from '@/data/content';
@@ -36,7 +37,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode; initialPath?:
   });
 
   const pathname = useMemo(() => {
-    return new URL(currentUrl, siteContent.siteUrl).pathname;
+    return basePath(new URL(currentUrl, siteContent.siteUrl).pathname);
   }, [currentUrl]);
 
   const search = useMemo(() => {
@@ -46,7 +47,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode; initialPath?:
   const searchParams = useMemo(() => new URLSearchParams(search), [search]);
 
   const navigate = useCallback((to: string, options?: { replace?: boolean }) => {
-    const resolved = resolveAlias(to);
+    const resolved = localPath(resolveAlias(to), isEnglish(location.pathname) ? 'en' : 'pt');
     const changePage = new URL(resolved, location.origin).pathname !== location.pathname;
     const update = () => {
       if (options?.replace) window.history.replaceState(null, '', resolved);

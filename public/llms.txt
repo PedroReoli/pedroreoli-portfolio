@@ -8,3 +8,13 @@
 - [Articles and publications](https://pedroreis.vercel.app/midia-blog)
 - [Resume in Portuguese and English](https://pedroreis.vercel.app/curriculo)
 - [GitHub](https://github.com/PedroReoli)
+- [LinkedIn](https://www.linkedin.com/in/pedro-lucas-reis-a93945171/)
+- [English portfolio](https://pedroreis.vercel.app/en)
+
+## Engineering projects
+- [Autocom3 and Autocom3 Flex](https://pedroreis.vercel.app/en/projetos#autocom3) · ERP, design system and mobile development.
+- [Agents, RAG and MCP](https://pedroreis.vercel.app/en/projetos#agents) · Evaluation, tracing and orchestration.
+- RemoteDesk · Consent-based Windows remote support.
+- [Achilles CDP Agent](https://github.com/PedroReoli/Achilles-CDP-Agent) · Browser and desktop automation.
+- [Argos-Action-1.5B](https://github.com/PedroReoli/argos-action) · LoRA research prototype for computer use.
+- [FalaAtípica](https://pedroreis.vercel.app/en/projetos#falaatipica) · Assistive technology for families and speech therapists.

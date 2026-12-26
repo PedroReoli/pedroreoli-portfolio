@@ -1,6 +1,3 @@
-import { FilmSlide } from '@/components/scene/FilmSlide'
-import { sceneClips } from '@/data/content'
-
 /** Catálogo de desenvolvimento que consome os mesmos estilos/componentes reais. */
 export function DesignSystemPreview() {
   return (
@@ -18,7 +15,7 @@ export function DesignSystemPreview() {
         <a className="hero__btn-secondary" href="/#contato">Contato</a>
       </div>
       <h2>Mídia e fallback</h2>
-      <FilmSlide clip={sceneClips.clips[0]} index={0} />
+      <img src="/images/hero-bg-800.webp" width="800" alt="Pedro Reoli" />
       <p>A navbar e o rodapé desta página são os componentes reais. Navegue com Tab para conferir foco e idioma.</p>
     </section>
   )

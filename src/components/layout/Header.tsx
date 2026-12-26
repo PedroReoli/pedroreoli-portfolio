@@ -6,7 +6,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import { useRouter } from '@/context/RouterContext'
 
 export function Header() {
-  const { language, toggleLanguage } = useLanguage()
+  const { href, language, toggleLanguage } = useLanguage()
   const { pathname, navigate } = useRouter()
   const [open, setOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -53,13 +53,13 @@ export function Header() {
     <header className="site-header" ref={header}>
       <a className="skip-link" href="#main-content">{copy.skip}</a>
       <div className="site-header__inner shell">
-        <a className="brand" href="/" onClick={e => go(e, '/')} aria-label={'pr. ' + copy.homeAria}>
+        <a className="brand" href={href("/")} onClick={e => go(e, '/')} aria-label={'pr. ' + copy.homeAria}>
           <span className="brand__mark" aria-hidden="true">pr.</span>
           <span className="brand__name">Pedro Reoli</span>
         </a>
         <nav className="desktop-nav" aria-label={copy.siteLinks}>
           {links.map(item => (
-            <a key={item.path} href={item.path} onClick={e => go(e, item.path)}
+            <a key={item.path} href={href(item.path)} onClick={e => go(e, item.path)}
               aria-current={item.active ? 'page' : undefined}>{item.label[language]}</a>
           ))}
         </nav>
@@ -83,10 +83,10 @@ export function Header() {
       </div>
       <nav id="mobile-menu" className="mobile-menu shell" hidden={!open} aria-label={copy.mobileNavigation}>
         {links.map(item => (
-          <a key={item.path} href={item.path} onClick={e => go(e, item.path)}
+          <a key={item.path} href={href(item.path)} onClick={e => go(e, item.path)}
             aria-current={item.active ? 'page' : undefined}>{item.label[language]}</a>
         ))}
-        <a href={contact} onClick={e => go(e, contact)}>{copy.contact}<ArrowUpRight size={18} aria-hidden="true" /></a>
+        <a href={href(contact)} onClick={e => go(e, contact)}>{copy.contact}<ArrowUpRight size={18} aria-hidden="true" /></a>
       </nav>
     </header>
   )

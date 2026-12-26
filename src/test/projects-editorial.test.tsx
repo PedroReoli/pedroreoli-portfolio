@@ -20,7 +20,7 @@ describe('Página de Projetos', () => {
     expect(screen.getAllByRole('button', { name: 'Ver case' })).toHaveLength(1)
     expect(screen.queryByRole('navigation', { name: 'Sumário' })).toBeNull()
     expect(screen.getByRole('link', { name: /Conhecer a Autocom3/ })).toHaveAttribute('href', 'https://www.autocom3.com.br/')
-    const details = container.querySelector('.work-details')!
+    const details = container.querySelector('.scene-cut:not([hidden]) .work-details')!
     expect(details).toHaveTextContent(/dados fictícios e mascarados/i)
     expect(details.querySelector('a')).toHaveAttribute('href', 'https://www.autocom3.com.br/')
   })
@@ -47,24 +47,23 @@ describe('Página de Projetos', () => {
     fireEvent.popState(window)
     expect(screen.getByRole('button', { name: 'IA' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('link', { name: 'Argos-Action-1.5B' })).toHaveAttribute('aria-current', 'true')
-    const details = container.querySelector('.work-details')!
+    const details = container.querySelector('.scene-cut:not([hidden]) .work-details')!
     expect(details).toHaveTextContent(/132 casos inéditos.*92%.*28 casos/)
     expect(details.querySelector('a[href*="kaggle.com/code/"]')).toBeTruthy()
     expect(details.querySelector('a[href*="medium.com"]')).toBeTruthy()
     window.history.replaceState(null, '', '/projetos?tipo=ia#remotedesk')
     fireEvent(window, new HashChangeEvent('hashchange'))
     expect(screen.getByRole('link', { name: 'RemoteDesk' })).toHaveAttribute('aria-current', 'true')
-    expect(container.querySelector('.work-details')).toHaveTextContent(/consentimento local/i)
-    expect(container.querySelector('.work-details a')).toBeNull()
+    expect(container.querySelector('.scene-cut:not([hidden]) .work-details')).toHaveTextContent(/consentimento local/i)
+    expect(container.querySelector('.scene-cut:not([hidden]) .work-details a')).toBeNull()
   })
 
   it('mantém os textos em inglês e identifica links externos', () => {
-    localStorage.setItem('pedroreoli_language', 'en')
-    window.history.replaceState(null, '', '/projetos?foco=ia#achilles')
+    window.history.replaceState(null, '', '/en/projetos?foco=ia#achilles')
     const { container } = renderPage()
     expect(screen.getByRole('button', { name: 'AI' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('button', { name: 'View case' })).toBeInTheDocument()
-    const link = container.querySelector('.work-details a')
+    const link = container.querySelector('.scene-cut:not([hidden]) .work-details a')
     expect(link).toHaveAttribute('aria-label', expect.stringMatching(/Code and documentation.*opens in a new tab/i))
     expect(link).toHaveAttribute('href', 'https://github.com/PedroReoli/Achilles-CDP-Agent')
   })

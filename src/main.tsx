@@ -14,8 +14,6 @@ if (rootElement) {
       <App />
     </React.StrictMode>
   );
-  let english = false;
-  try { english = localStorage.getItem('pedroreoli_language') === 'en' } catch { /* storage disabled */ }
-  if (rootElement.hasChildNodes() && !english && !location.search) ReactDOM.hydrateRoot(rootElement, app)
+  if (rootElement.hasChildNodes() && !location.search) ReactDOM.hydrateRoot(rootElement, app)
   else ReactDOM.createRoot(rootElement).render(app)
 }

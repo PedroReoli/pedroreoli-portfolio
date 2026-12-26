@@ -1,10 +1,12 @@
+import { localPath } from '@/context/paths'
 import { renderToString } from 'react-dom/server'
 import { App } from './App'
 import { interfaceContent, siteContent as site } from '@/data/content'
 
-export function render(page: keyof typeof interfaceContent.seo) {
-  const path = site.routes[page]
-  const { title, description } = interfaceContent.seo[page].pt
+export function render(page: keyof typeof interfaceContent.seo, language: 'pt' | 'en') {
+  const base = site.routes[page]
+  const path = localPath(base, language)
+  const { title, description } = interfaceContent.seo[page][language]
   const name = page === 'home' ? site.legalName + ' | ' + title : title + ' | ' + site.legalName
   const url = site.siteUrl + path
   const image = site.siteUrl + site.defaultShareImage
@@ -21,6 +23,11 @@ export function render(page: keyof typeof interfaceContent.seo) {
     <title>{name}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
+    {page !== 'notFound' && <>
+      <link rel="alternate" hrefLang="pt-BR" href={site.siteUrl + base} />
+      <link rel="alternate" hrefLang="en" href={site.siteUrl + localPath(base, 'en')} />
+      <link rel="alternate" hrefLang="x-default" href={site.siteUrl + base} />
+    </>}
     <meta property="og:title" content={name} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -32,5 +39,5 @@ export function render(page: keyof typeof interfaceContent.seo) {
     <meta name="twitter:image" content={image} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replaceAll('<', '\\u003c') }} />
   </>)
-  return { path, head, body: renderToString(<App initialPath={path} />), fallback: site.noScript.description }
+  return { path, head, body: renderToString(<App initialPath={path} />), fallback: language === 'en' ? 'Enable JavaScript for interactive features.' : site.noScript.description }
 }

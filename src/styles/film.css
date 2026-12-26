@@ -1,6 +1,2 @@
 /* O palco tem proporção própria, sem governar altura ou visibilidade de seções. */
 .film-media { position: relative; width: 100%; aspect-ratio: 16 / 9; isolation: isolate; overflow: hidden; background: #060a0e; border-radius: var(--radius-lg); }
-.film-media__poster, .film-media__video { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.film-media__video { opacity: 0; }
-.film-media__video[data-playing="true"] { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .film-media__video { display: none; } }

@@ -6,7 +6,7 @@ import { useReveal } from '@/hooks/useReveal'
 import '@/styles/technical-production.css'
 
 export function TechnicalProductionSection() {
-  const { language } = useLanguage()
+  const { href, language } = useLanguage()
   const sectionRef = useRef<HTMLElement>(null)
   useReveal(sectionRef)
 
@@ -23,7 +23,7 @@ export function TechnicalProductionSection() {
               <p className="technical-production__category">{item.category[language]}</p>
               <h3>{item.title[language]}</h3>
               <p className="technical-production__description">{item.description[language]}</p>
-              <a href={item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener noreferrer' : undefined} className="text-link">
+              <a href={href(item.href)} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener noreferrer' : undefined} className="text-link">
                 {item.action[language]}
                 <Icon name={item.external ? 'arrow-up-right' : 'arrow-right'} size={16} />
               </a>

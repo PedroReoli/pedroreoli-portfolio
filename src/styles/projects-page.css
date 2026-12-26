@@ -41,7 +41,7 @@
   aspect-ratio: 16 / 9;
   background: #14171e;
 }
-.work-cover img { width: 100%; display: block; }
+.work-cover img { width: 100%; height: auto; display: block; }
 .work-cover span {
   position: absolute;
   inset: auto 12px 12px auto;
@@ -166,4 +166,19 @@ html:has(.work-page dialog[open], .work-details[open]) { overflow: hidden; }
  .home .project-selector button { min-width: 24px; }
  .home .project-selector a { font-size: .72rem; gap: 3px; }
  .all-stack { font-size: .78rem; }
+}
+
+@media (scripting: none) {
+  .work-page .work-display, .work-list article, .work-list article h2,
+  .work-list article [hidden], .work-list .case-actions, .work-list dialog.work-details {
+    display: block !important;
+  }
+  .work-list dialog.work-details {
+    position: static;
+    max-height: none;
+    width: 100%;
+    margin: 1rem auto 2rem;
+  }
+  .work-page [role="group"], .work-page .work-preview, .work-list .work-switch,
+  .work-list article button, .work-list .case-actions > a, .work-list h2 svg { display: none !important; }
 }

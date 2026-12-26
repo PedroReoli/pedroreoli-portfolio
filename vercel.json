@@ -12,6 +12,22 @@
     {
       "source": "/curriculo",
       "destination": "/curriculo.html"
+    },
+    {
+      "source": "/en",
+      "destination": "/en.html"
+    },
+    {
+      "source": "/en/projetos",
+      "destination": "/en/projetos.html"
+    },
+    {
+      "source": "/en/midia-blog",
+      "destination": "/en/midia-blog.html"
+    },
+    {
+      "source": "/en/curriculo",
+      "destination": "/en/curriculo.html"
     }
   ],
   "redirects": [
@@ -82,7 +98,7 @@
     },
     {
       "source": "/resume/Pedro_Lucas_Reis_Fullstack.pdf",
-      "destination": "/resume/Pedro-Lucas-Reis-FullStack-AI-Engineer-PT.pdf",
+      "destination": "/resume/Pedro-Lucas-Reis-FullStack-AI-Engineer-EN.pdf",
       "permanent": true
     }
   ],
@@ -113,5 +129,6 @@
         }
       ]
     }
-  ]
+  ],
+  "trailingSlash": false
 }

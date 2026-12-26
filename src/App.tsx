@@ -41,7 +41,7 @@ function AppRoute() {
 
 export function App({ initialPath }: { initialPath?: string } = {}) {
   return (
-    <LanguageProvider>
+    <LanguageProvider initialPath={initialPath}>
       <RouterProvider initialPath={initialPath}><AppRoute /></RouterProvider>
     </LanguageProvider>
   )

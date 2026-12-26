@@ -10,7 +10,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import { useReveal } from '@/hooks/useReveal'
 
 export function SelectedProjectsSection() {
-  const { language } = useLanguage()
+  const { href, language } = useLanguage()
   const { navigate } = useRouter()
   const sectionRef = useRef<HTMLElement>(null)
   const section = interfaceContent.selectedProjects
@@ -44,7 +44,7 @@ export function SelectedProjectsSection() {
                 : project.id === 'falaatipica' ? <img className="case-photo" loading="lazy" src={interfaceContent.purpose.media.src} alt={interfaceContent.purpose[language].imageAlt} />
                 : <ProjectDemo id={project.id} />}
               <div className="case-copy">
-                <h3><a href={'/projetos#' + project.id} onClick={openProject}>{project.title[language]}</a></h3>
+                <h3><a href={href('/projetos#' + project.id)} onClick={openProject}>{project.title[language]}</a></h3>
                 <p className="project-card__desc">{project.summary[language]}</p>
                 <CaseActions project={project} />
               </div>
@@ -57,7 +57,7 @@ export function SelectedProjectsSection() {
               <span>0{index + 1}</span>{project.title[language]}
             </button>
           ))}
-          <a href={section.morePath} onClick={openProject}>{copy.moreAction}<ArrowUpRight size={16} /></a>
+          <a href={href(section.morePath)} onClick={openProject}>{copy.moreAction}<ArrowUpRight size={16} /></a>
         </div>
       </div>
     </section>

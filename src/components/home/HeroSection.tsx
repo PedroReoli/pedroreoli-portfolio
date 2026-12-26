@@ -6,7 +6,7 @@ import { useRouter } from '@/context/RouterContext'
 import { useReveal } from '@/hooks/useReveal'
 
 export function HeroSection() {
-  const { language } = useLanguage()
+  const { href, language } = useLanguage()
   const { navigate } = useRouter()
   const ref = useRef<HTMLElement>(null)
   const portraitRef = useRef<HTMLImageElement>(null)
@@ -61,7 +61,7 @@ export function HeroSection() {
             </a>
             <a
               className="hero__btn-secondary"
-              href="/curriculo"
+              href={href("/curriculo")}
               onClick={(e) => {
                 if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
                   e.preventDefault()
