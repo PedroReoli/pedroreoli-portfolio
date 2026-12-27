@@ -27,9 +27,13 @@ try {
         const key = width+'-'+(path.slice(1)||selector.slice(1))
         const overflow = await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
         if (overflow>1) errors.add(key+' excede a largura em '+overflow+'px')
-        if (selector==='#hero' && height>=600) {
+        if (selector==='#hero') {
           const bottom = await page.locator('.hero__actions-group').evaluate(e=>e.getBoundingClientRect().bottom)
           if (bottom>height) errors.add(key+' ações abaixo da dobra')
+        }
+        if (touch && selector==='#projetos-selecionados' && width>height) {
+          const link = await section.locator('.project-selector a').boundingBox()
+          if (!link || link.y+link.height>height || link.y<50) errors.add(key+' link fora da tela')
         }
         if (touch && selector.startsWith('#') && selector!=='#hero' && !(await section.locator('.swipe-hint').first().isVisible())) errors.add(key+' sem dica')
         await page.screenshot({path:'output/visual/'+key+'.png'})

@@ -114,3 +114,30 @@ html:has(.project-modal[open]) { overflow: hidden; }
   .home .about .scene-controls { justify-self: center; }
   .home .about__shell { gap: 10px; }
 }
+
+/* Em telas curtas, título e navegação dividem a mesma linha. */
+@media (max-width: 760px) and (orientation: portrait) and (max-height: 760px) {
+  .home .about .about__shell { display: grid; grid-template-columns: minmax(0,1fr) 132px; align-items: center; }
+  .home .about__center { display: contents; }
+  .home .about .about__shell > .section-kicker { grid-area: 1/1/2/3; }
+  .home .about__heading { grid-area: 2/1; font-size: clamp(1.9rem,9.6vw,2.6rem); }
+  .home .about .scene-controls { grid-area: 2/2; }
+  .home .about .about__shell .about__summary { grid-area: 3/1/4/3; }
+  .home .about .about__shell .about__metrics { grid-area: 4/1/5/3; }
+  .home .stats-grid { gap: 10px; }
+  .home .stats-grid > div { gap: 4px; padding-top: 7px; }
+}
+@media (max-width: 359px) and (orientation: portrait) {
+  .home .about .about__summary { line-height: 1.28; }
+  .home .about .stats-grid span { line-height: 1.24; }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .home .hero .hero__shell { padding-top: 55px; min-height: 100svh; }
+  .home .hero .hero__background { left: 76%; transform: translate(-50%,-50%); }
+  .home .work-section > .shell { gap: 6px; }
+}
+@media (orientation: landscape) and (max-height: 550px) and (pointer: coarse) {
+  .home .work-section > .shell { position: relative; }
+  .home .work-section .project-selector { position: absolute; top: 8px; left: 30%; border: 0; z-index: 2; }
+  .home .work-section .project-stage { height: max(160px, calc(100svh - 162px)); }
+}
