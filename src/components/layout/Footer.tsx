@@ -4,7 +4,7 @@ import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import { interfaceContent, siteContent } from '@/data/content'
 import { useLanguage } from '@/context/LanguageContext'
 import { useReveal } from '@/hooks/useReveal'
-import { Icon } from '@/components/common/Icon'
+import { Icon } from '@/components/common/SiteIcon'
 
 export function Footer({ embedded = false }: { embedded?: boolean } = {}) {
   const { language } = useLanguage()

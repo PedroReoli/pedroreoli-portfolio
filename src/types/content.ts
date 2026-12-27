@@ -401,54 +401,6 @@ export interface InterfaceContent {
   };
 }
 
-export interface FeaturedProjectImage {
-  id: string;
-  number: string;
-  title: string;
-  category: LocalizedString;
-  year: string;
-  description: LocalizedString;
-  technologies: string[];
-  action: LocalizedString;
-  actionIcon: string;
-  visual: 'image';
-  image: string;
-  imageSrcSet: string;
-  imageAlt: LocalizedString;
-  href: string;
-  external?: boolean;
-}
-
-export interface FeaturedProjectAgentStep {
-  number: string;
-  label: LocalizedString;
-  accent?: boolean;
-}
-
-export interface FeaturedProjectAgent {
-  id: string;
-  number: string;
-  title: string;
-  category: LocalizedString;
-  year: string;
-  description: LocalizedString;
-  technologies: string[];
-  action: LocalizedString;
-  actionIcon: string;
-  visual: 'agent';
-  artwork: {
-    name: string;
-    subtitle: string;
-    kicker: LocalizedString;
-    alt: LocalizedString;
-    steps: FeaturedProjectAgentStep[];
-  };
-  href: string;
-  external: boolean;
-}
-
-export type FeaturedProject = FeaturedProjectImage | FeaturedProjectAgent;
-
 export interface ExperienceItem {
   period: LocalizedString;
   company: string;
@@ -463,7 +415,6 @@ export interface ExperienceItem {
 }
 
 export interface HomeContent {
-  featuredProjects: FeaturedProject[];
   experienceItems: ExperienceItem[];
 }
 

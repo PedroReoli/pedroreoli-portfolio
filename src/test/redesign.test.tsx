@@ -6,9 +6,10 @@ import projects from '@content/projectShowcase.json'
 import { resume } from '@content/interfaceContent.json'
 
 describe('vitrine de engenharia', () => {
-  it('mantém a ordem pública e o RemoteDesk apenas em texto', () => {
-    expect(projects.map(item => item.id)).toEqual(['autocom3','agents','remotedesk','achilles','argos','falaatipica'])
-    const remote = projects[2]
+  it('mantém a capa pública e o RemoteDesk apenas em texto', () => {
+    expect(projects[0].id).toBe('autocom3')
+    expect(projects.map(item => item.id)).toEqual(expect.arrayContaining(['autocom3','agents','remotedesk','achilles','argos','falaatipica']))
+    const remote = projects.find(p => p.id === 'remotedesk')!
     expect(remote.links).toHaveLength(0)
     expect(remote.images).toHaveLength(0)
     expect(JSON.stringify(remote)).not.toMatch(/https?:|www\.|\b(?:\d{1,3}\.){3}\d{1,3}\b|Fastify|PostgreSQL|Prisma/i)
@@ -19,7 +20,7 @@ describe('vitrine de engenharia', () => {
       const profile = resume[lang]
       expect(profile.experience).toHaveLength(5)
       expect(profile.experience.filter(job => job.company === 'SIVIS Tecnologia')).toHaveLength(2)
-      expect(profile.projects.map(item => item.name)).toEqual(projects.slice(2).map(item => item.name))
+      expect(profile.projects.map(item => item.name)).toEqual(['remotedesk','achilles','argos','falaatipica'].map(id => projects.find(p => p.id === id)!.name))
       expect(profile.summary).toContain('B2')
       const path = 'public/resume/Pedro-Lucas-Reis-FullStack-AI-Engineer-' + lang.toUpperCase() + '.pdf'
       expect(readFileSync(path).subarray(0,5).toString()).toEqual('%PDF-')

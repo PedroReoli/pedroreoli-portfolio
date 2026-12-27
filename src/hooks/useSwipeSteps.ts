@@ -6,7 +6,13 @@ type Gesture = { x: number; y: number }
 export function useSwipeSteps(index: number, count: number, select: (next: number) => void) {
   const start = useRef<Gesture | null>(null)
 
+  const moving = useRef<HTMLElement | null>(null)
+
   function cancel() {
+    if (moving.current) {
+      moving.current.style.removeProperty('--drag')
+      moving.current = null
+    }
     start.current = null
   }
 
@@ -22,11 +28,19 @@ export function useSwipeSteps(index: number, count: number, select: (next: numbe
       // As bordas pertencem aos gestos de histórico do navegador.
       if (x > 24 && x < window.innerWidth - 24) start.current = { x, y }
     },
-    onTouchMove({ touches }: TouchEvent<HTMLElement>) {
+    onTouchMove({ touches, currentTarget }: TouchEvent<HTMLElement>) {
       if (!start.current || touches.length !== 1) return cancel()
       const dx = Math.abs(touches[0].clientX - start.current.x)
       const dy = Math.abs(touches[0].clientY - start.current.y)
-      if (dy > 10 && dy >= dx) cancel()
+      if (dy > 10 && dy >= dx) return cancel()
+      if (dx < 8 || dx < dy * 1.8 || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      const node = currentTarget.matches('img') ? currentTarget : currentTarget.querySelector<HTMLElement>(
+        '.stats-grid:not([hidden]), .home-project:not([hidden]), .stack-grid, .timeline-v, .work-preview'
+      )
+      if (!node) return
+      moving.current = node
+      const delta = touches[0].clientX - start.current.x
+      node.style.setProperty('--drag', Math.max(-56, Math.min(56, delta * .36)) + 'px')
     },
     onTouchCancel: cancel,
     onTouchEnd({ changedTouches }: TouchEvent<HTMLElement>) {

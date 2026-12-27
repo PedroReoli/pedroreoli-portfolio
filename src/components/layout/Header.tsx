@@ -1,4 +1,4 @@
-import { Icon } from '@/components/common/Icon'
+import { Icon } from '@/components/common/SiteIcon'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { interfaceContent } from '@/data/content'
@@ -9,9 +9,29 @@ export function Header() {
   const { href, language, toggleLanguage } = useLanguage()
   const { pathname, navigate } = useRouter()
   const [open, setOpen] = useState(false)
+  const [position, setPosition] = useState('')
   const trigger = useRef<HTMLButtonElement>(null)
   const header = useRef<HTMLElement>(null)
   const copy = interfaceContent.header[language]
+  useEffect(() => {
+    if (pathname !== '/' || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) setPosition(entry.target.id)
+      }
+    }, { rootMargin: '-25% 0px -40% 0px' })
+    document.querySelectorAll('.home > section, footer').forEach(section => observer.observe(section))
+    return () => observer.disconnect()
+  }, [pathname])
+  const sectionNames: Record<string, string> = {
+    sobre: language === 'pt' ? 'Sobre' : 'About',
+    'projetos-selecionados': interfaceContent.selectedProjects[language].title,
+    stack: 'Stack',
+    experiencia: language === 'pt' ? 'Trajetória' : 'Journey',
+    proposito: 'FalaAtípica',
+    'producao-tecnica-academica': language === 'pt' ? 'Notas' : 'Notes',
+    contato: copy.contact,
+  }
   const contact = pathname === '/' ? '#contato' : '/#contato'
 
   useEffect(() => {
@@ -55,6 +75,7 @@ export function Header() {
       <div className="site-header__inner shell">
         <a className="brand" href={href("/")} onClick={e => go(e, '/')} aria-label={'pr. ' + copy.homeAria}>
           <span className="brand__mark" aria-hidden="true">pr.</span>
+          {pathname === '/' && sectionNames[position] && <span className="brand-section" aria-hidden="true">{sectionNames[position]}</span>}
           <span className="brand__name">Pedro Reoli</span>
         </a>
         <nav className="desktop-nav" aria-label={copy.siteLinks}>

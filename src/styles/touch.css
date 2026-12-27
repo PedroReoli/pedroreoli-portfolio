@@ -68,3 +68,49 @@ html:has(.project-modal[open]) { overflow: hidden; }
   35% { transform: translateX(-5px); }
   70% { transform: translateX(3px); }
 }
+
+.brand-section { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.stats-grid,.home-project,.stack-grid,.timeline-v,.work-preview,.project-modal__img) {
+    translate: var(--drag, 0) 0;
+    transition: translate .18s ease-out;
+  }
+  [style*="--drag:"] { transition: none; }
+}
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .home .scene-title { gap: 6px; }
+  .home .all-stack { white-space: nowrap; min-height: 44px; font-size: .86rem; }
+  .home .stack-index button { font-size: .9rem; min-height: 48px; }
+  .home .stack-grid button { font-size: .88rem; min-height: 44px; overflow-wrap: anywhere; }
+  .home .experience-dates button { font-size: clamp(.66rem, 2.95vw, .85rem); min-height: 44px; }
+  .home .timeline-v__period { font-size: .82rem; }
+  .home .project-selector button, .project-stage > .demo--portal .demo__controls { display: none; }
+  .home .project-selector a { margin-inline-start: auto; font-size: .9rem; min-height: 44px; }
+  .home .case-actions > :is(a,button) { font-size: .9rem; min-height: 44px; }
+  .project-stage > .demo--portal .portal-caption { font-size: .85rem; }
+  .home .stage-expand { min-height: 42px; }
+  button:active, .case-actions a:active { opacity: .72; }
+  .home .stats-grid span { font-size: .88rem; }
+  .home .about__summary { font-size: .96rem; }
+}
+@media (min-width: 390px) and (max-width: 760px) {
+  .brand-section { display: inline; font-size: .76rem; letter-spacing: -.02em; }
+  .site-header .site-header__actions { gap: 5px; }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .site-header .desktop-nav a { padding-inline: 9px; }
+  .home .stack-layout { grid-template-columns: minmax(160px, 28%) 1fr; gap: 22px; }
+  .stack-grid button { overflow-wrap: anywhere; }
+  .home .home-project { grid-template-columns: 1.35fr 1fr; }
+  .home .project-stage { height: clamp(320px, 42svh, 480px); }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .home .project-stage { height: max(158px, calc(100svh - 204px)); }
+  .home .timeline-year { font-size: 3rem; }
+  .home .stack-grid button { min-height: 40px; }
+}
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .home .about__metrics { order: 1; }
+  .home .about .scene-controls { justify-self: center; }
+  .home .about__shell { gap: 10px; }
+}

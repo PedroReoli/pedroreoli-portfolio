@@ -1,3 +1,4 @@
+import labels from '@content/labels.json'
 import { useSwipeSteps } from '@/hooks/useSwipeSteps'
 import { CaseActions } from '@/components/projects/CaseActions'
 import { useState, useSyncExternalStore } from 'react'
@@ -32,10 +33,11 @@ function Preview({ project }: { project: Project }) {
   if (images.length) return (
     <>
       <button className="work-cover" aria-haspopup="dialog" onClick={() => setIndex(0)}>
-        <img src="/images/autocom3-1280.webp" width="1920" height="1080" fetchPriority="high"
+        {id !== 'autocom3' ? <img src={images[0].src} alt={images[0].alt[language]} /> :
+        <img src="/images/autocom3-1280.webp"  width="1920" height="1080" fetchPriority="high"
           srcSet="/images/autocom3-480.webp 480w, /images/autocom3-800.webp 800w, /images/autocom3-1280.webp 1280w, /images/autocom3-1920.webp 1920w"
-          sizes="(max-width: 760px) 92vw, min(55vw, 760px)" alt={images[0].alt[language]} />
-        <span><Maximize2 size={16} />{language === 'pt' ? 'Abrir galeria' : 'Open gallery'} · {images.length}</span>
+          sizes="(max-width: 760px) 92vw, min(55vw, 760px)" alt={images[0].alt[language]} />}
+        <span><Maximize2 size={16} />{labels.gallery[language]} · {images.length}</span>
       </button>
       <ProjectViewerModal images={images} index={index} onChange={setIndex} />
     </>

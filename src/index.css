@@ -50,8 +50,8 @@
  .home > .hero { --portrait: min(52vw,24svh); }
 }
 @media(orientation:landscape) and (max-height:550px) {
- .home > .hero { --portrait: 40vw; }
- .hero__background { top: 50%; }
+ .home > .hero { --portrait: min(40vw,74svh); }
+ .hero__background { top: 56%; }
  .hero__shell { padding-top: 68px; }
  .hero__copy { width: 56%; }
  .hero__headline { font-size: min(6.5vw,10svh); }
@@ -67,7 +67,7 @@
  .home > .hero { --portrait: min(70vw,35svh); }
  .contact-section .resume-page__actions { gap: 5px; }
 }
-@media(max-width: 760px) and (max-height: 610px) {
+@media(max-width: 760px) and (max-height: 610px) and (orientation: portrait) {
  .home > .hero { --portrait: 28svh; }
  .hero__description { font-size: .8rem; }
 }

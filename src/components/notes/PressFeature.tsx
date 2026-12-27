@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Icon } from '@/components/common/Icon'
+import { Icon } from '@/components/common/SiteIcon'
 import { interfaceContent } from '@/data/content'
 import type { InterfaceContent, Language } from '@/types/content'
 import { notesCopy } from './notesEditorial'

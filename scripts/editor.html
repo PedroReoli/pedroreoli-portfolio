@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedro Reoli · Edição local</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101112;color:#eee;font:15px system-ui;color-scheme:dark}
+header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,nav{padding:14px 20px;border-bottom:1px solid #333}
+strong,summary{color:#ffda79}header strong{margin-right:auto}button,select,textarea,input{font:inherit;border:1px solid #484848;border-radius:8px;background:#1d1e21;padding:10px;max-width:100%}
+button,summary,select{cursor:pointer}button:hover{border-color:#ffda79}button:disabled{opacity:.35;cursor:default}#save{background:#ffd363;color:#151515;font-weight:700}
+main{display:grid;grid-template-columns:minmax(410px,42%) 1fr}aside{height:calc(100dvh - 78px);overflow:auto;padding:18px}section{min-width:0;background:#080809}
+label{display:grid;gap:6px;margin:10px 0;color:#ccc;overflow-wrap:anywhere}textarea,input{width:100%;color:white;line-height:1.45}textarea{resize:vertical}
+details{border-top:1px solid #383838;padding:8px 0 8px 10px}summary{padding:8px 0}details button{margin:6px 5px 6px 0}
+#screen{position:relative;overflow:hidden;height:calc(100dvh - 150px)}iframe{position:absolute;left:50%;transform-origin:top left;border:0}
+output{font-size:14px;max-width:46%;overflow-wrap:anywhere}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}
+@media(max-width:850px){main{display:block}aside{height:54vh}#screen{height:70vh}output{max-width:100%}}
+</style>
+<header><strong>Reoli / Edição local</strong><output id="status" aria-live="polite"></output><button id="preview">Validar e visualizar</button><button id="save">Salvar no projeto</button></header>
+<main><aside><select id="area" aria-label="Conteúdo"></select><div id="fields"></div></aside>
+<section><nav><select id="route" aria-label="Página"><option value="/">Início</option><option value="/projetos">Projetos</option><option value="/curriculo">Currículo</option><option value="/midia-blog">Mídia</option></select>
+<select id="lang" aria-label="Idioma"><option value="">PT</option><option value="/en">EN</option></select>
+<select id="size" aria-label="Tela"><option>390x844</option><option>375x667</option><option>768x1024</option><option>1366x900</option></select></nav>
+<div id="screen"><iframe title="Prévia do site"></iframe></div></section></main>
+<script type="module">
+const $ = id => document.getElementById(id)
+const frame = document.querySelector('iframe')
+const message = text => $('status').textContent = text
+const {data,revision:initial} = await (await fetch('/__content')).json()
+let revision = initial, dirty = false
+const mark = () => { dirty = true; message('Alterações pendentes') }
+window.onbeforeunload = e => { if(dirty){ e.preventDefault(); e.returnValue = true } }
+const uploads = new Set()
+const projects = data['projectShowcase.json']
+const ui = data['interfaceContent.json']
+const sections = {
+ 'Início · Hero':ui.hero, Sobre:ui.about, Projetos:projects, Trajetória:data['homeContent.json'],
+ Tecnologias:data['technologyContent.json'], Currículo:ui.resume, 'Botões e datas':data['labels.json'],
+ 'Galeria da home':data['projectsContent.json'].corporateProjectImages, 'Mídia e publicações':data['mediaContent.json'], 'Produção técnica':data['technicalProductionContent.json'],
+ 'Site e contatos':data['siteContent.json'], 'Interface completa':ui, Demonstrações:data['demos.json']
+}
+for(const name of Object.keys(sections)) $('area').add(new Option(name,name))
+function add(parent,tag,text){
+ const node=document.createElement(tag)
+ if(text!=null) node.textContent=text
+ parent.append(node)
+ return node
+}
+async function send(body){
+ const response=await fetch('/__content',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,revision})})
+ const result=await response.json()
+ if(!response.ok) throw Error(result.error)
+ return result
+}
+function upload(parent,kind,apply){
+ const pdf=kind!=='image'
+ const input=add(add(parent,'label',pdf?'Substituir PDF '+kind:'Imagem em WebP, PNG ou JPEG'),'input')
+ input.type='file'
+ input.accept=pdf?'application/pdf':'image/*'
+ input.onchange=async()=>{
+  const file=input.files[0]
+  if(!file)return
+  try{
+   if(file.size>11000000)throw Error('Use um arquivo de até 11 MB')
+   const reader=new FileReader()
+   const encoded=await new Promise((ok,fail)=>{reader.onload=()=>ok(reader.result.split(',')[1]);reader.onerror=fail;reader.readAsDataURL(file)})
+   const {url}=await send({action:'upload',kind,file:encoded})
+   uploads.add(url);apply(url);mark();message(file.name+' pronto para salvar')
+  }catch(e){message(e.message)}
+ }
+}
+const pair=()=>({pt:'',en:''})
+function render(parent,obj,key){
+ const value=obj[key]
+ if(value==null)return
+ if(typeof value!=='object'){
+  if(typeof value!=='string')return
+  const field=add(add(parent,'label',key==='pt'?'Português':key==='en'?'English':key),'textarea')
+  field.value=value
+  field.rows=Math.min(10,Math.max(1,Math.ceil(value.length/32)))
+  field.readOnly=['id','icon','source','number','srcSet'].includes(key) || obj===projects[0].images[0] && key==='src'
+  field.oninput=()=>{obj[key]=field.value;mark()}
+  if(!field.readOnly && key==='src' && /\.(png|jpe?g|webp)$/i.test(value))upload(parent,'image',url=>{obj[key]=field.value=url;if(obj.srcSet)obj.srcSet=url})
+  return
+ }
+ const box=add(parent,'details')
+ const title=value.title?.pt||value.name||value.company||value.alt?.pt
+ add(box,'summary',Array.isArray(obj)?(Number(key)+1)+' · '+(typeof title==='string'?title:'Item'):key)
+ if(obj===projects && +key>0){
+  for(const delta of [-1,1]){
+   const b=add(box,'button',delta<0?'↑ Subir':'↓ Descer')
+   const i=+key+delta
+   b.disabled=i<1||i>=projects.length
+   b.onclick=()=>{projects.splice(i,0,...projects.splice(+key,1));mark();draw(i)}
+  }
+  if(value.id!=='remotedesk'){
+   add(box,'button','Adicionar link').onclick=()=>{value.links.push({href:'',label:pair()});mark();draw(+key)}
+   add(box,'button','Adicionar imagem').onclick=()=>{value.images.push({src:'/uploads/arquivo.webp',alt:pair()});mark();draw(+key)}
+  }
+ }
+ if(key==='categories'){
+  for(const category of ['fullstack','ia']){
+   const input=add(add(box,'label',category),'input')
+   input.type='checkbox';input.checked=value.includes(category)
+   input.onchange=()=>{if(input.checked)value.push(category);else value.splice(value.indexOf(category),1);mark()}
+  }
+  return
+ }
+ if(typeof value.pt==='string'){
+  box.open=true
+  const row=add(box,'div');row.className='pair'
+  for(const lang of ['pt','en'])render(row,value,lang)
+ }else for(const child of Object.keys(value))render(box,value,child)
+}
+function draw(open){
+ const root=$('fields'), section=sections[$('area').value]
+ root.replaceChildren()
+ if(section===ui.resume){
+  for(const lang of ['PT','EN']) upload(root,lang,()=>{})
+  render(root,data['labels.json'],'updated')
+ }
+ if(section===projects)add(root,'button','Novo projeto').onclick=()=>{
+  const id=prompt('ID único em letras minúsculas, números e hífens')
+  if(!id)return
+  if(!/^[a-z0-9-]+$/.test(id)||projects.some(p=>p.id===id))return message('ID inválido ou repetido')
+  projects.push({id,name:id,title:pair(),categories:['fullstack'],stack:pair(),problem:pair(),contribution:pair(),summary:pair(),flow:pair(),images:[],links:[]})
+  mark();draw(projects.length-1)
+ }
+ for(const key of Object.keys(section))render(root,section,key)
+ if(open!=null){const box=root.querySelectorAll(':scope > details')[open];box.open=true;box.scrollIntoView()}
+}
+function resize(){
+ const [w,h]=$('size').value.split('x').map(Number)
+ frame.width=w;frame.height=h
+ frame.style.transform='scale('+Math.min(1,$('screen').clientWidth/w,$('screen').clientHeight/h)+') translateX(-50%)'
+}
+function show(){frame.src=($('lang').value+($('route').value==='/'?'':$('route').value)||'/')+'?v='+Date.now()}
+$('area').onchange=()=>draw()
+$('lang').onchange=$('route').onchange=show
+$('size').onchange=resize
+new ResizeObserver(resize).observe($('screen'))
+for(const action of ['save','preview']) $(action).onclick=async()=>{
+ try{
+  document.querySelector('aside').inert=true
+  $('save').disabled=$('preview').disabled=true
+  revision=(await send({action,data,uploads:[...uploads]})).revision
+  if(action==='save'){dirty=false;uploads.clear()}
+  message(action==='save'?'Salvo localmente':'Prévia validada')
+  show()
+ }catch(e){message(e.message)}
+ finally{document.querySelector('aside').inert=false;$('save').disabled=$('preview').disabled=false}
+}
+draw();resize();show()
+</script></html>

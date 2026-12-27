@@ -1,29 +1,38 @@
-# Pedro Reoli — Portfolio
+# Pedro Reoli | Portfólio de engenharia
 
-Portfolio autoral bilíngue construído com React, TypeScript, Vite e uma cena 3D procedural. A direção visual combina tons neutros com um único destaque teal elétrico (`#2DD4BF`).
+Portfólio em português e inglês com React, TypeScript e Vite 8. As páginas usam fundo escuro, detalhes em amarelo e retrato circular. No celular, a rolagem vertical é nativa. As setas e o gesto horizontal percorrem os itens de cada seção.
 
-## Executar localmente
+## Edição local
 
-```bash
-npm install
-npm run dev
-```
+Use Node.js 22.12 ou superior e instale as dependências com `npm ci --include=dev`.
 
-## Verificações
+1. Execute `npm run editar` e abra [a central local](http://127.0.0.1:5188/editar).
+2. Escolha a seção. Abra os grupos de campos para editar os textos e traduções.
+3. Clique em **Validar e visualizar**. Confira a página em PT e EN e alterne entre celular, tablet e desktop. O rascunho fica em memória. Use uma janela do editor por vez.
+4. Clique em **Salvar no projeto** para gravar os arquivos. Revise o diff e execute as verificações antes de enviar para a branch principal.
 
-```bash
+A central só funciona em localhost. O build público não inclui o servidor de edição. O deploy da Vercel acompanha a branch main.
+
+### Conteúdo
+
+- **Projetos** alimenta a home, a página de projetos e os dados estruturados. Para criar um case, informe um ID estável, as traduções, o foco e o fluxo com etapas separadas por ` → `. Adicione links e imagens quando houver permissão. A capa responsiva da Autocom3 é fixa. Os demais cases podem ser reordenados. Mantenha RemoteDesk somente em texto, sem links, hosts, prints ou código.
+- **Galeria da home** controla a demonstração da Autocom3. Imagens enviadas são convertidas em WebP. Revise o texto alternativo nos dois idiomas.
+- **Currículo** permite trocar os PDFs PT e EN. Atualize as datas e o resumo HTML na mesma edição. Confira manualmente a paridade dos documentos e os contatos públicos.
+- **Trajetória**, **Tecnologias**, **Mídia e publicações**, **Site e contatos** e **Botões e datas** editam os demais JSONs de conteúdo. Preserve as chaves técnicas e os identificadores.
+
+## Desenvolvimento e qualidade
+
+Use `npm run dev` para desenvolvimento. O build valida o conteúdo e gera as oito páginas, o HTML de erro e o sitemap em dist. Confira o resultado com `npm run preview`.
+
+```sh
 npm run lint
 npm test
 npm run build
-npm audit --audit-level=high
+npm run check:static
+npm run check:visual
+npm run check:performance
 ```
 
-## Arquitetura
+Para as verificações visuais, instale Chromium com `npx playwright-core install chromium` ou defina CHROME_PATH com o caminho do executável. O teste usa o build local e salva capturas em `output/visual`. Confira o enquadramento e teste os gestos em aparelhos reais antes de mudanças grandes.
 
-- `content/`: fonte de verdade em JSON para textos, links, imagens, ícones, projetos, stack e metadados.
-- `src/components/`: componentes editoriais, layout e uma única cena WebGL carregada sob demanda.
-- `src/styles/`: tokens, layout, páginas e responsividade.
-- `public/`: assets locais referenciados pelos arquivos JSON.
-- `src/test/`: contratos de conteúdo, integridade de assets e testes de renderização.
-
-O frontend respeita preferência por movimento reduzido, navegação por teclado, idiomas PT/EN e rotas dedicadas para projetos e notas.
+O teste de desempenho usa Chrome e Lighthouse 12.8.2 na home publicada. Rode após o deploy. Os três relatórios ficam em `output/lighthouse`. As metas de mediana mobile são desempenho de pelo menos 95, acessibilidade 100 e LCP de até 2,5 s. A carga da máquina influencia a medição.

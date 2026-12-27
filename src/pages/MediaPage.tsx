@@ -1,4 +1,4 @@
-import { Icon } from '@/components/common/Icon'
+import { Icon } from '@/components/common/SiteIcon'
 import { NotesSectionNav } from '@/components/notes/NotesSectionNav'
 import { PressFeature } from '@/components/notes/PressFeature'
 import { PublicationList } from '@/components/notes/PublicationList'

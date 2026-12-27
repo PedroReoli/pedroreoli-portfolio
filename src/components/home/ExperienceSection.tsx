@@ -1,3 +1,4 @@
+import labels from '@content/labels.json'
 import { useRef } from 'react'
 import { X } from 'lucide-react'
 import { homeContent, interfaceContent } from '@/data/content'
@@ -45,7 +46,7 @@ export function ExperienceSection() {
                     {item.highlights[language].map(highlight => <li key={highlight}>{highlight}</li>)}
                   </ul>
                   <button className="timeline-card__more" type="button" aria-haspopup="dialog" onClick={() => detailsRef.current?.showModal()}>
-                    {language === 'pt' ? 'Ver mais detalhes' : 'See more details'} ↗
+                    {labels.details[language]} ↗
                   </button>
                 </div>
               </article>
@@ -56,7 +57,7 @@ export function ExperienceSection() {
       <dialog className="timeline-details" ref={detailsRef} aria-labelledby="timeline-details-title">
         <div className="timeline-details__header">
           <h3 id="timeline-details-title">{selected.company}</h3>
-          <button type="button" onClick={() => detailsRef.current?.close()} aria-label={language === 'pt' ? 'Fechar detalhes' : 'Close details'}><X size={20} aria-hidden="true" /></button>
+          <button type="button" onClick={() => detailsRef.current?.close()} aria-label={labels.closeDetails[language]}><X size={20} aria-hidden="true" /></button>
         </div>
         <p>{selected.role[language]}</p>
         <ul>

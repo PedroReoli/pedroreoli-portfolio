@@ -1,3 +1,4 @@
+import showcase from '@content/projectShowcase.json'
 import { describe, it, expect } from 'vitest';
 import fs from 'fs';
 import path from 'path';
@@ -16,7 +17,7 @@ describe('Content Contract & Asset Integrity Tests', () => {
   it('loads all JSON files correctly', () => {
     expect(siteContentRaw.name).toBe('Pedro Reoli');
     expect(interfaceContentRaw.hero.id).toBe('hero');
-    expect(homeContentRaw.featuredProjects.length).toBeGreaterThan(0);
+    expect(showcase.length).toBeGreaterThan(0);
     expect(projectsContentRaw.corporateProjectImages.length).toBeGreaterThan(0);
     expect(mediaContentRaw.mediaNotes.length).toBeGreaterThan(0);
     expect(technologyContentRaw.groups.length).toBeGreaterThan(0);
@@ -60,11 +61,6 @@ describe('Content Contract & Asset Integrity Tests', () => {
 
     interfaceContentRaw.footer.contacts.forEach((contact) => {
       expect(hasIcon(contact.icon), `Contact icon "${contact.icon}"`).toBe(true);
-    });
-
-    // Home featured projects icons
-    homeContentRaw.featuredProjects.forEach((proj) => {
-      expect(hasIcon(proj.actionIcon), `Project actionIcon "${proj.actionIcon}"`).toBe(true);
     });
 
     // Projects content
@@ -127,18 +123,7 @@ describe('Content Contract & Asset Integrity Tests', () => {
       }
     });
 
-    // Featured projects images
-    homeContentRaw.featuredProjects.forEach((proj) => {
-      if (proj.visual === 'image' && 'image' in proj && proj.image) {
-        checkFile(String(proj.image));
-        if ('imageSrcSet' in proj && proj.imageSrcSet) {
-          proj.imageSrcSet.split(',').forEach((entry) => {
-            const src = entry.trim().split(' ')[0];
-            checkFile(src);
-          });
-        }
-      }
-    });
+    showcase.forEach(project => project.images.forEach(image => checkFile(image.src)))
   });
 
   it('contains complete PT and EN texts for all localized fields', () => {

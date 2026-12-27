@@ -1,4 +1,4 @@
-import { Icon } from '@/components/common/Icon'
+import { Icon } from '@/components/common/SiteIcon'
 import { interfaceContent } from '@/data/content'
 import type { Language, MediaNote } from '@/types/content'
 import { notesCopy } from './notesEditorial'

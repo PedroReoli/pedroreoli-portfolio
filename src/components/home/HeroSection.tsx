@@ -1,3 +1,4 @@
+import labels from '@content/labels.json'
 import { useRef } from 'react'
 import { ArrowDown, ArrowUpRight, FileText } from 'lucide-react'
 import { interfaceContent, siteContent } from '@/data/content'
@@ -69,10 +70,10 @@ export function HeroSection() {
                   navigate('/curriculo')
                 }
               }}
-              aria-label={language === 'pt' ? 'Ver currículo' : 'View resume'}
+              aria-label={labels.resumeLink[language]}
             >
               <FileText size={18} aria-hidden="true" />
-              {language === 'pt' ? 'Currículo' : 'Resume'}
+              {labels.resume[language]}
             </a>
           </div>
         </div>

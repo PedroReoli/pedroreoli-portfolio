@@ -41,7 +41,8 @@ export function SelectedProjectsSection() {
               className="home-project scene-cut"
               hidden={current !== index}
             >
-              {project.flow ? <div className="flow-preview">{project.flow[language].split(' → ').map((label, i) =>
+              {project.id !== 'autocom3' && project.images.length ? <img className="case-photo" loading="lazy" src={project.images[0].src} alt={project.images[0].alt[language]} />
+                : project.flow ? <div className="flow-preview">{project.flow[language].split(' → ').map((label, i) =>
                 <span key={label}><small>0{i + 1}</small>{label}</span>)}</div>
                 : project.id === 'falaatipica' ? <img className="case-photo" loading="lazy" src={interfaceContent.purpose.media.src} alt={interfaceContent.purpose[language].imageAlt} />
                 : <ProjectDemo id={project.id} />}
@@ -56,7 +57,7 @@ export function SelectedProjectsSection() {
         <div className="project-selector">
           {projects.map((project, index) => (
             <button key={project.id} aria-pressed={current === index} onClick={() => select(index)}>
-              <span>0{index + 1}</span>{project.title[language]}
+              <span>{String(index + 1).padStart(2, '0')}</span>{project.title[language]}
             </button>
           ))}
           <a href={href(section.morePath)} onClick={openProject}>{copy.moreAction}<ArrowUpRight size={16} /></a>

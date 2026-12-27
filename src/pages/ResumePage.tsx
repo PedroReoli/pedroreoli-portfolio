@@ -1,3 +1,4 @@
+import labels from '@content/labels.json'
 import { Download } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 import { SEO } from '@/components/common/SEO'
@@ -10,7 +11,7 @@ export function ResumeDownloads() {
     {['PT', 'EN'].map(code => (
       <a key={code} className={'resume-page__button' + (language.toUpperCase() === code ? ' resume-page__button--primary' : '')}
         href={'/resume/Pedro-Lucas-Reis-FullStack-AI-Engineer-' + code + '.pdf'} download>
-        <Download size={16} aria-hidden="true" />{language === 'pt' ? 'Baixar' : 'Download'} PDF {code === 'PT' ? 'PT-BR' : code}
+        <Download size={16} aria-hidden="true" />{labels.download[language]} PDF {code === 'PT' ? 'PT-BR' : code}
       </a>
     ))}
   </div>
@@ -24,11 +25,11 @@ export function ResumePage() {
     <div className="resume-page shell">
       <SEO pageKey="curriculum" />
       <header className="resume-page__intro">
-        <h1>{language === 'pt' ? 'Currículo' : 'Resume'}</h1>
+        <h1>{labels.resume[language]}</h1>
         <p className="resume-page__name">{cv.person.name}</p>
         <p>{cv.headline}</p>
         <ResumeDownloads />
-        <small>{language === 'pt' ? 'Atualizado em 20/12/2026' : 'Updated Dec 20, 2026'}</small>
+        <small>{labels.updated[language]}</small>
       </header>
       <h2>{names.summary}</h2><p>{cv.summary}</p>
       <h2>{names.skills}</h2>

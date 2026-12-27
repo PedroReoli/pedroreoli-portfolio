@@ -1,3 +1,4 @@
+import projects from '../content/projectShowcase.json' with { type: 'json' }
 import assert from 'node:assert/strict'
 import { readFile, access } from 'node:fs/promises'
 import { JSDOM } from 'jsdom'
@@ -31,7 +32,7 @@ for (const name of ['index', 'projetos', 'curriculo', 'midia-blog', 'en', 'en/pr
     assert.equal(document.querySelectorAll('.stack-grid svg path').length, 0)
   }
   if (base === '/projetos') {
-    assert.equal(document.querySelectorAll('.work-list .work-details').length, 6)
+    assert.equal(document.querySelectorAll('.work-list .work-details').length, projects.length)
     assert.equal(document.querySelectorAll('.work-list .scene-cut:not([hidden])').length, 1)
     const img = single('.work-cover img')
     assert.equal(img.srcset, single('link[as=image]').getAttribute('imagesrcset'))
@@ -46,6 +47,11 @@ for (const name of ['index', 'projetos', 'curriculo', 'midia-blog', 'en', 'en/pr
   assert.equal(single('meta[property="og:image"]').content, origin + site.defaultShareImage)
   assert.equal(document.querySelectorAll('link[as=image]').length, ['/', '/projetos'].includes(base) ? 1 : 0)
   const graph = JSON.parse(single('script[type="application/ld+json"]').textContent)['@graph']
+  if (base === '/projetos') {
+    const list = graph.pop()
+    assert.equal(list['@type'], 'ItemList')
+    assert.deepEqual(list.itemListElement.map(entry => entry.item.name), projects.map(p => p.title[prefix ? 'en' : 'pt']))
+  }
   assert.deepEqual(graph.map(node => node['@type']), ['Person', 'WebSite'])
   for (const href of ['/projetos', '/midia-blog', '/curriculo']) assert(document.querySelector('a[href="' + prefix + href + '"]'))
   for (const link of document.querySelectorAll('a[download]')) await access('dist' + link.pathname)
@@ -60,3 +66,7 @@ for (const rule of vercel.redirects.filter(rule => rule.destination.endsWith('.p
   await access('dist' + rule.destination)
 }
 await access('dist/llms.txt')
+const sitemap = await readFile('dist/sitemap.xml', 'utf8')
+const locations = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), entry => entry[1])
+const routes = ['/', ...vercel.rewrites.map(rule => rule.source)]
+assert.deepEqual(locations.sort(), routes.map(path => origin + path).sort())

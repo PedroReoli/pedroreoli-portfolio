@@ -1,3 +1,4 @@
+import projects from '@content/projectShowcase.json'
 import { localPath } from '@/context/paths'
 import { renderToString } from 'react-dom/server'
 import { App } from './App'
@@ -17,6 +18,18 @@ export function render(page: keyof typeof interfaceContent.seo, language: 'pt' |
         alternateName: site.name, url: site.siteUrl, jobTitle: site.profile.jobTitle,
         knowsAbout: site.profile.knowsAbout, sameAs: [site.social.github, site.social.linkedin, site.social.huggingface] },
       { '@type': 'WebSite', name: site.name, url: site.siteUrl, author: { '@id': site.siteUrl + '/#person' } },
+      ...(page === 'projects' ? [{
+        '@type': 'ItemList', name: title, numberOfItems: projects.length,
+        itemListElement: projects.map((project, index) => ({
+          '@type': 'ListItem', position: index + 1,
+          item: {
+            '@type': 'CreativeWork', name: project.title[language],
+            description: project.summary[language], inLanguage: language,
+            author: { '@id': site.siteUrl + '/#person' },
+            ...(project.id === 'remotedesk' ? {} : { url: url + '#' + project.id }),
+          },
+        })),
+      }] : []),
     ],
   }
   const head = renderToString(<>

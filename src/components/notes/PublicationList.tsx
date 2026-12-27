@@ -1,6 +1,7 @@
+import labels from '@content/labels.json'
 import { useRef, useState } from 'react'
 import { SceneControls } from '@/components/common/SceneControls'
-import { Icon } from '@/components/common/Icon'
+import { Icon } from '@/components/common/SiteIcon'
 import { interfaceContent } from '@/data/content'
 import type { Language, TechnicalPublication } from '@/types/content'
 
@@ -21,7 +22,7 @@ export function PublicationList({ publications, language }: PublicationListProps
 
   return (
     <>
-      <SceneControls label={language === 'pt' ? 'Navegar nas publicações' : 'Browse publications'} index={current}
+      <SceneControls label={labels.publications[language]} index={current}
         count={publications.length} select={reveal} />
       <div className="notes-publications" ref={list} onScroll={({ currentTarget }) => {
         if (currentTarget.clientWidth) select(Math.round(currentTarget.scrollLeft / currentTarget.clientWidth))

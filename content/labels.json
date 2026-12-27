@@ -1,0 +1,98 @@
+{
+  "focus": {
+    "pt": "Projetos por foco",
+    "en": "Projects by focus"
+  },
+  "fullStack": {
+    "pt": "Ver trabalho Full Stack",
+    "en": "View Full Stack work"
+  },
+  "ai": {
+    "pt": "Ver trabalho de AI Engineering",
+    "en": "View AI Engineering work"
+  },
+  "gallery": {
+    "pt": "Abrir galeria",
+    "en": "Open gallery"
+  },
+  "download": {
+    "pt": "Baixar",
+    "en": "Download"
+  },
+  "resume": {
+    "pt": "Currículo",
+    "en": "Resume"
+  },
+  "updated": {
+    "pt": "Atualizado em 20/12/2026",
+    "en": "Updated Dec 20, 2026"
+  },
+  "case": {
+    "pt": "Ver case",
+    "en": "View case"
+  },
+  "flow": {
+    "pt": "Ver fluxo",
+    "en": "View flow"
+  },
+  "close": {
+    "pt": "Fechar",
+    "en": "Close"
+  },
+  "problem": {
+    "pt": "Problema",
+    "en": "Problem"
+  },
+  "solution": {
+    "pt": "Solução",
+    "en": "Solution"
+  },
+  "result": {
+    "pt": "Resultado",
+    "en": "Result"
+  },
+  "process": {
+    "pt": "Fluxo",
+    "en": "Flow"
+  },
+  "newTab": {
+    "pt": " (abre em nova aba)",
+    "en": " (opens in a new tab)"
+  },
+  "previous": {
+    "pt": "Anterior",
+    "en": "Previous"
+  },
+  "next": {
+    "pt": "Próximo",
+    "en": "Next"
+  },
+  "publications": {
+    "pt": "Navegar nas publicações",
+    "en": "Browse publications"
+  },
+  "details": {
+    "pt": "Ver mais detalhes",
+    "en": "See more details"
+  },
+  "closeDetails": {
+    "pt": "Fechar detalhes",
+    "en": "Close details"
+  },
+  "resumeLink": {
+    "pt": "Ver currículo",
+    "en": "View resume"
+  },
+  "fullscreen": {
+    "pt": "Tela cheia",
+    "en": "Full screen"
+  },
+  "demo": {
+    "pt": "Demonstração",
+    "en": "Demo"
+  },
+  "all": {
+    "pt": "Ver todas",
+    "en": "View all"
+  }
+}

@@ -1,3 +1,4 @@
+import labels from '@content/labels.json'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Maximize2, X, Check, Layers, Download, FileText, MousePointer2, Play, Search, ZoomIn, ZoomOut } from 'lucide-react'
 import demos from '@content/demos.json'
@@ -14,13 +15,13 @@ function Stage({ children, expanded, setExpanded }: { children: ReactNode; expan
   return (
     <div className="project-stage">
       <button className="stage-expand" aria-haspopup="dialog" onClick={() => setExpanded(true)}>
-        <Maximize2 size={15}/>{language === 'pt' ? 'Tela cheia' : 'Full screen'}
+        <Maximize2 size={15}/>{labels.fullscreen[language]}
       </button>
       {expanded ? (
-        <dialog ref={dialog} className="stage-dialog" aria-label={language === 'pt' ? 'Demonstração' : 'Demo'}
+        <dialog ref={dialog} className="stage-dialog" aria-label={labels.demo[language]}
           onClose={() => setExpanded(false)}>
           <button className="stage-close" onClick={() => dialog.current?.close()}>
-            <X size={18}/>{language === 'pt' ? 'Fechar' : 'Close'}
+            <X size={18}/>{labels.close[language]}
           </button>
           {children}
         </dialog>

@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import content from '@content/technicalProductionContent.json'
-import { Icon } from '@/components/common/Icon'
+import { Icon } from '@/components/common/SiteIcon'
 import { useLanguage } from '@/context/LanguageContext'
 import { useReveal } from '@/hooks/useReveal'
 import '@/styles/technical-production.css'
