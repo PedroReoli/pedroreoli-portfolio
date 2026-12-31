@@ -29,11 +29,23 @@ const mark = () => { dirty = true; message('Alterações pendentes') }
 window.onbeforeunload = e => { if(dirty){ e.preventDefault(); e.returnValue = true } }
 const uploads = new Set()
 const projects = data['projectShowcase.json']
+function updateRoutes(){
+ const route=$('route')
+ const selected=route.value
+ route.querySelectorAll('[data-study]').forEach(option=>option.remove())
+ for(const p of projects){
+  const option=new Option(p.title.pt || p.id, '/projetos/'+p.id)
+  option.dataset.study=''
+  route.add(option)
+ }
+ route.value=selected
+}
+updateRoutes()
 const ui = data['interfaceContent.json']
 const sections = {
- 'Início · Hero':ui.hero, Sobre:ui.about, Projetos:projects, Trajetória:data['homeContent.json'],
+ 'Início · Hero':ui.hero, Sobre:ui.about, Projetos:projects, 'Estudos de caso':data['projectCases.json'], 'Como desenvolvo':ui.method, Trajetória:data['homeContent.json'],
  Tecnologias:data['technologyContent.json'], Currículo:ui.resume, 'Botões e datas':data['labels.json'],
- 'Galeria da home':data['projectsContent.json'].corporateProjectImages, 'Mídia e publicações':data['mediaContent.json'], 'Produção técnica':data['technicalProductionContent.json'],
+ 'Demonstração Autocom3':data['projectsContent.json'].corporateProjectImages, 'Mídia e publicações':data['mediaContent.json'], 'Produção técnica':data['technicalProductionContent.json'],
  'Site e contatos':data['siteContent.json'], 'Interface completa':ui, Demonstrações:data['demos.json']
 }
 for(const name of Object.keys(sections)) $('area').add(new Option(name,name))
@@ -75,7 +87,7 @@ function render(parent,obj,key){
   const field=add(add(parent,'label',key==='pt'?'Português':key==='en'?'English':key),'textarea')
   field.value=value
   field.rows=Math.min(10,Math.max(1,Math.ceil(value.length/32)))
-  field.readOnly=['id','icon','source','number','srcSet'].includes(key) || obj===projects[0].images[0] && key==='src'
+  field.readOnly=['id','icon','source','number','srcSet'].includes(key) || obj===projects.find(p=>p.id==='autocom3')?.images[0] && key==='src'
   field.oninput=()=>{obj[key]=field.value;mark()}
   if(!field.readOnly && key==='src' && /\.(png|jpe?g|webp)$/i.test(value))upload(parent,'image',url=>{obj[key]=field.value=url;if(obj.srcSet)obj.srcSet=url})
   return
@@ -83,20 +95,18 @@ function render(parent,obj,key){
  const box=add(parent,'details')
  const title=value.title?.pt||value.name||value.company||value.alt?.pt
  add(box,'summary',Array.isArray(obj)?(Number(key)+1)+' · '+(typeof title==='string'?title:'Item'):key)
- if(obj===projects && +key>0){
+ if(obj===projects){
   for(const delta of [-1,1]){
    const b=add(box,'button',delta<0?'↑ Subir':'↓ Descer')
    const i=+key+delta
-   b.disabled=i<1||i>=projects.length
+   b.disabled=i<0||i>=projects.length
    b.onclick=()=>{projects.splice(i,0,...projects.splice(+key,1));mark();draw(i)}
   }
-  if(value.id!=='remotedesk'){
-   add(box,'button','Adicionar link').onclick=()=>{value.links.push({href:'',label:pair()});mark();draw(+key)}
-   add(box,'button','Adicionar imagem').onclick=()=>{value.images.push({src:'/uploads/arquivo.webp',alt:pair()});mark();draw(+key)}
-  }
+  if(value.id!=='reoli-automator') add(box,'button','Adicionar link').onclick=()=>{value.links.push({href:'',label:pair()});mark();draw(+key)}
+  add(box,'button','Adicionar imagem').onclick=()=>{value.images.push({src:'/uploads/arquivo.webp',alt:pair()});mark();draw(+key)}
  }
  if(key==='categories'){
-  for(const category of ['fullstack','ia']){
+  for(const category of ['fullstack','ia','saas','desktop','automacao','corporativo']){
    const input=add(add(box,'label',category),'input')
    input.type='checkbox';input.checked=value.includes(category)
    input.onchange=()=>{if(input.checked)value.push(category);else value.splice(value.indexOf(category),1);mark()}
@@ -143,7 +153,7 @@ for(const action of ['save','preview']) $(action).onclick=async()=>{
   revision=(await send({action,data,uploads:[...uploads]})).revision
   if(action==='save'){dirty=false;uploads.clear()}
   message(action==='save'?'Salvo localmente':'Prévia validada')
-  show()
+  updateRoutes();show()
  }catch(e){message(e.message)}
  finally{document.querySelector('aside').inert=false;$('save').disabled=$('preview').disabled=false}
 }

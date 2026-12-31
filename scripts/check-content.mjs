@@ -12,7 +12,7 @@ test('aceita o conteúdo publicado e uma nova ficha bilíngue', () => {
 for (const [description, change] of [
   ['tradução vazia', data => { data['interfaceContent.json'].hero.en.role = ' ' }],
   ['ID repetido', data => { data['projectShowcase.json'][1].id = 'autocom3' }],
-  ['link no RemoteDesk', data => data['projectShowcase.json'].find(p => p.id === 'remotedesk').links.push({href:'https://example.org'})],
+  ['link não aprovado no RemoteDesk', data => data['projectShowcase.json'].find(p => p.id === 'remotedesk').links.push({href:'https://example.org'})],
   ['imagem ausente', data => { data['projectShowcase.json'][0].images[0].src = '/ausente.png' }],
   ['URL inválida', data => { data['projectShowcase.json'][0].links[0].href = 'exemplo' }],
 ]) {

@@ -28,6 +28,14 @@
     {
       "source": "/en/curriculo",
       "destination": "/en/curriculo.html"
+    },
+    {
+      "source": "/projetos/:id",
+      "destination": "/projetos/:id.html"
+    },
+    {
+      "source": "/en/projetos/:id",
+      "destination": "/en/projetos/:id.html"
     }
   ],
   "redirects": [
@@ -116,7 +124,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+          "value": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; media-src 'self' https://propose-sable.vercel.app https://agentown-theta.vercel.app"
         }
       ]
     },

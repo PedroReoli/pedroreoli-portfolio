@@ -1,66 +1,48 @@
-import { useSwipeSteps } from '@/hooks/useSwipeSteps'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import projects from '@content/projectShowcase.json'
-import { CaseActions } from '@/components/projects/CaseActions'
-import { ProjectDemo } from './ProjectDemo'
-import { useRouter } from '@/context/RouterContext'
+import { WorkCover, WorkTags } from '@/components/projects/WorkCover'
 import { SceneControls } from '@/components/common/SceneControls'
-import { useRef, useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
 import { interfaceContent } from '@/data/content'
 import { useLanguage } from '@/context/LanguageContext'
-import { useReveal } from '@/hooks/useReveal'
+import { useScrollSteps } from '@/hooks/useScrollSteps'
 
+const featured = projects.filter(p => p.kind)
 export function SelectedProjectsSection() {
-  const { href, language } = useLanguage()
-  const { navigate } = useRouter()
-  const sectionRef = useRef<HTMLElement>(null)
+  const { language, href } = useLanguage()
   const section = interfaceContent.selectedProjects
   const copy = section[language]
-  const [current, select] = useState(0)
-  useReveal(sectionRef)
-  const swipe = useSwipeSteps(current, projects.length, select)
-
-  function openProject(event: React.MouseEvent<HTMLAnchorElement>) {
-    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    event.preventDefault()
-    const { pathname, search, hash } = event.currentTarget
-    navigate(pathname + search + hash)
-  }
-
+  const { ref, panel, current, select, swipe } = useScrollSteps(featured.length)
+  const pt = language === 'pt'
   return (
-    <section ref={sectionRef} {...swipe} id={section.id} className="work-section section-dark">
-      <div className="shell">
-        <div className="scene-title" data-reveal>
+    <section ref={ref} {...swipe} id={section.id} data-scroll-steps="" className="spotlight" data-product={featured[current].id}>
+      <div ref={panel} className="shell">
+        <div className="spot-head">
           <h2>{copy.title}<em>.</em></h2>
-          <SceneControls label={copy.navigation} index={current} count={projects.length} select={select} />
+          <SceneControls label={copy.navigation} index={current} count={featured.length} select={select}/>
         </div>
-        <ul className="home-projects" aria-label={copy.eyebrow}>
-          {projects.map((project, index) => (
-            <li
-              key={project.id}
-              className="home-project scene-cut"
-              hidden={current !== index}
-            >
-              {project.id !== 'autocom3' && project.images.length ? <img className="case-photo" loading="lazy" src={project.images[0].src} alt={project.images[0].alt[language]} />
-                : project.flow ? <div className="flow-preview">{project.flow[language].split(' → ').map((label, i) =>
-                <span key={label}><small>0{i + 1}</small>{label}</span>)}</div>
-                : project.id === 'falaatipica' ? <img className="case-photo" loading="lazy" src={interfaceContent.purpose.media.src} alt={interfaceContent.purpose[language].imageAlt} />
-                : <ProjectDemo id={project.id} />}
-              <div className="case-copy">
-                <h3><a href={href('/projetos#' + project.id)} onClick={openProject}>{project.title[language]}</a></h3>
-                <p className="project-card__desc">{project.summary[language]}</p>
-                <CaseActions project={project} />
+        <ul aria-label={copy.eyebrow}>
+          {featured.map((project, index) => {
+            const path = href('/projetos/' + project.id)
+            const link = project.links[0]
+            return <li key={project.id} hidden={index !== current} className="spot-slide">
+              <a href={path} className="spot-media" tabIndex={-1} aria-hidden="true"><WorkCover project={project}/></a>
+              <div className="spot-copy">
+                <div className="product-type">{project.kind?.[language]}</div>
+                <h3><a href={path}>{project.title[language]}</a></h3>
+                <p>{project.summary[language]}</p>
+                <WorkTags project={project}/>
+                <div className="product-ctas">
+                  <a href={path}>{pt ? 'Ver case' : 'View case'} <ArrowUpRight size={18}/></a>
+                  {link && <a href={link.href} target="_blank" rel="noreferrer">{link.label[language]} ↗</a>}
+                </div>
               </div>
             </li>
-          ))}
+          })}
         </ul>
-        <div className="project-selector">
-          {projects.map((project, index) => (
-            <button key={project.id} aria-pressed={current === index} onClick={() => select(index)}>
-              <span>{String(index + 1).padStart(2, '0')}</span>{project.title[language]}
-            </button>
-          ))}
-          <a href={href(section.morePath)} onClick={openProject}>{copy.moreAction}<ArrowUpRight size={16} /></a>
+        <div className="spot-foot">
+          <div className="spot-track">{featured.map((p,i) => <button key={p.id} onClick={() => select(i)} aria-pressed={current === i}>{p.name}</button>)}</div>
+          <div className="project-selector"><a href={href('/projetos')}>{pt ? 'Todos os projetos' : 'All projects'} ↗</a></div>
+          <a className="skip-work" href="#sobre">{pt ? 'Pular' : 'Skip'} <ArrowDown size={15}/></a>
         </div>
       </div>
     </section>

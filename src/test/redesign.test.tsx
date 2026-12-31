@@ -6,13 +6,13 @@ import projects from '@content/projectShowcase.json'
 import { resume } from '@content/interfaceContent.json'
 
 describe('vitrine de engenharia', () => {
-  it('mantém a capa pública e o RemoteDesk apenas em texto', () => {
-    expect(projects[0].id).toBe('autocom3')
+  it('mantém os cases anteriores e só inclui destinos públicos do RemoteDesk', () => {
+    expect(projects.filter(p => p.kind).map(p => p.id)).toEqual(['propose','agentown','remotedesk','reoli-academy','reoli-automator'])
     expect(projects.map(item => item.id)).toEqual(expect.arrayContaining(['autocom3','agents','remotedesk','achilles','argos','falaatipica']))
     const remote = projects.find(p => p.id === 'remotedesk')!
-    expect(remote.links).toHaveLength(0)
-    expect(remote.images).toHaveLength(0)
-    expect(JSON.stringify(remote)).not.toMatch(/https?:|www\.|\b(?:\d{1,3}\.){3}\d{1,3}\b|Fastify|PostgreSQL|Prisma/i)
+    expect(remote.links.map(link => link.href)).toEqual(['https://remotedesk-amber.vercel.app/','https://desk.reolicodeapi.com/docs/'])
+    expect(remote.images.length).toBeGreaterThan(0)
+    expect(JSON.stringify(projects.filter(p => p.kind))).not.toMatch(/github\.com|localhost|reolicodeapi\.com\/(agentown|download)/i)
   })
 
   it('oferece os dois currículos com cinco vínculos e a mesma seleção de projetos', () => {

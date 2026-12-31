@@ -52,11 +52,12 @@ it.each(['#sobre', '#stack', '#experiencia', '#projetos-selecionados'])(
 )
 
 it('preserva o zoom da prévia e os gestos dentro de diálogos', () => {
-  const section = renderPhone().querySelector('.work-section')!
-  const panel = section.querySelector('.demo__panel')!
+  const section = renderPhone().querySelector('.spotlight')!
+  const panel = section.querySelector('.product-frame')!
   panel.setAttribute('data-mode', 'zoom')
   swipe(panel, -100, 0)
-  swipe(section.querySelector('dialog')!, -100, 0)
+  const dialog = section.appendChild(document.createElement('dialog'))
+  swipe(dialog, -100, 0)
   expect(section.querySelector('.scene-controls span')).toHaveTextContent(/^01/)
 })
 

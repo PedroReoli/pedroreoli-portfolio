@@ -1,5 +1,432 @@
 [
   {
+    "id": "propose",
+    "name": "Propose",
+    "title": {
+      "pt": "Propose",
+      "en": "Propose"
+    },
+    "kind": {
+      "pt": "SaaS B2B",
+      "en": "SaaS B2B"
+    },
+    "status": {
+      "pt": "Beta fechada",
+      "en": "Closed beta"
+    },
+    "categories": [
+      "fullstack",
+      "ia",
+      "saas"
+    ],
+    "summary": {
+      "pt": "Da ideia ao aceite. Um editor visual para criar propostas, negociar por link e acompanhar cada resposta.",
+      "en": "From idea to sign-off. A visual editor for building proposals, negotiating by link and tracking each response."
+    },
+    "stack": {
+      "pt": "React · NestJS · PostgreSQL · MCP · TypeScript · Docker · Prisma · TipTap",
+      "en": "React · NestJS · PostgreSQL · MCP · TypeScript · Docker · Prisma · TipTap"
+    },
+    "problem": {
+      "pt": "A cada contraproposta, era preciso recalcular o orçamento, gerar outro PDF e descobrir qual versão o cliente tinha recebido.",
+      "en": "Each counteroffer meant recalculating the quote, exporting another PDF and tracking down the version the client had received."
+    },
+    "contribution": {
+      "pt": "Projetei o editor, a API e a infraestrutura. O mesmo documento alimenta a apresentação responsiva, o orçamento e a exportação. Agentes autorizados também podem preparar rascunhos via MCP.",
+      "en": "I designed the editor, API and infrastructure. A single document powers the responsive presentation, quote and exports. Authorized agents can also prepare drafts through MCP."
+    },
+    "links": [
+      {
+        "href": "https://propose-sable.vercel.app/demonstracao",
+        "label": {
+          "pt": "Experimentar",
+          "en": "Try the demo"
+        }
+      },
+      {
+        "href": "https://propose-sable.vercel.app/",
+        "label": {
+          "pt": "Visitar Propose",
+          "en": "Visit Propose"
+        }
+      }
+    ],
+    "images": [
+      {
+        "src": "/images/work/propose/cover.webp",
+        "alt": {
+          "pt": "Editor da demonstração pública com paleta índigo e proposta editável",
+          "en": "Public demo editor with the indigo palette and an editable proposal"
+        }
+      },
+      {
+        "src": "/images/work/propose/presentation.webp",
+        "alt": {
+          "pt": "Proposta de exemplo em modo de apresentação",
+          "en": "Sample proposal in presentation mode"
+        }
+      },
+      {
+        "src": "/images/work/propose/design.webp",
+        "alt": {
+          "pt": "Ferramentas de desenho e composição do Propose em ação",
+          "en": "Propose design and layout tools in action"
+        }
+      },
+      {
+        "src": "/images/work/propose/estimate.webp",
+        "alt": {
+          "pt": "Simulação de desconto com recálculo do orçamento",
+          "en": "Sample discount applied to a dynamically recalculated quote"
+        }
+      },
+      {
+        "src": "/images/work/propose/mobile.webp",
+        "alt": {
+          "pt": "Apresentação de proposta no celular",
+          "en": "Proposal presentation on a phone"
+        }
+      }
+    ]
+  },
+  {
+    "id": "agentown",
+    "name": "Agentown",
+    "title": {
+      "pt": "Agentown",
+      "en": "Agentown"
+    },
+    "kind": {
+      "pt": "IA / Game development",
+      "en": "AI / Game development"
+    },
+    "status": {
+      "pt": "Disponível para instalação",
+      "en": "Available to install"
+    },
+    "categories": [
+      "fullstack",
+      "ia",
+      "automacao"
+    ],
+    "summary": {
+      "pt": "Uma cidade em pixel art onde agentes de IA trabalham juntos. Explore em 2D ou 3D, delegue tarefas e acompanhe a equipe via MCP.",
+      "en": "A pixel art city where AI agents work together. Explore in 2D or 3D, assign tasks and coordinate the team through MCP."
+    },
+    "stack": {
+      "pt": "React · WebGL · Node.js · MCP · Canvas · TypeScript · SQLite · Docker · PWA",
+      "en": "React · WebGL · Node.js · MCP · Canvas · TypeScript · SQLite · Docker · PWA"
+    },
+    "problem": {
+      "pt": "Com agentes em ferramentas diferentes, eu precisava alternar entre clientes para descobrir quem estava disponível e o que já havia sido decidido.",
+      "en": "With agents spread across tools, I had to switch clients to see who was available and what had been decided."
+    },
+    "contribution": {
+      "pt": "Criei um mundo que cresce com a equipe. Cada agente mantém sua identidade entre sessões. Um servidor MCP próprio conecta tarefas, mensagens e permissões na infraestrutura de quem instala o produto.",
+      "en": "I built a world that grows with the team. Each agent keeps its identity across sessions. A custom MCP server connects tasks, messages and permissions on the user’s own infrastructure."
+    },
+    "links": [
+      {
+        "href": "https://agentown-theta.vercel.app/",
+        "label": {
+          "pt": "Conhecer Agentown",
+          "en": "Visit Agentown"
+        }
+      }
+    ],
+    "images": [
+      {
+        "src": "/images/work/agentown/cover.webp",
+        "alt": {
+          "pt": "Agentes em pixel art na recepção de um escritório virtual",
+          "en": "Pixel art agents inside a virtual office lobby"
+        }
+      },
+      {
+        "src": "/images/work/agentown/city.webp",
+        "alt": {
+          "pt": "Ilha em 2D e painel da equipe de demonstração",
+          "en": "2D island with the sample team panel"
+        }
+      },
+      {
+        "src": "/images/work/agentown/skyline.webp",
+        "alt": {
+          "pt": "Vista aérea da cidade em 3D no vídeo oficial",
+          "en": "Aerial view of the 3D city from the official video"
+        }
+      },
+      {
+        "src": "/images/work/agentown/walk.webp",
+        "alt": {
+          "pt": "Passeio pelas ruas da cidade em 3D com um animal de estimação",
+          "en": "Walking the streets of the 3D city with a pet"
+        }
+      },
+      {
+        "src": "/images/work/agentown/characters.webp",
+        "alt": {
+          "pt": "Personagens da equipe do vídeo de demonstração",
+          "en": "Team characters from the demo video"
+        }
+      },
+      {
+        "src": "/images/work/agentown/mobile.webp",
+        "alt": {
+          "pt": "Controles móveis de exploração no píer da ilha",
+          "en": "Mobile exploration controls at the island pier"
+        }
+      }
+    ]
+  },
+  {
+    "id": "remotedesk",
+    "name": "RemoteDesk",
+    "title": {
+      "pt": "RemoteDesk",
+      "en": "RemoteDesk"
+    },
+    "kind": {
+      "pt": "Desktop / Windows",
+      "en": "Desktop / Windows"
+    },
+    "status": {
+      "pt": "Em validação",
+      "en": "In validation"
+    },
+    "categories": [
+      "fullstack",
+      "ia",
+      "desktop",
+      "saas"
+    ],
+    "summary": {
+      "pt": "Assistência remota para Windows. Quem recebe o suporte escolhe o monitor e as ações permitidas a técnicos e agentes de IA.",
+      "en": "Remote assistance for Windows. The person receiving support chooses which screen technicians and AI agents can see and what they can do."
+    },
+    "stack": {
+      "pt": "Rust · Tauri · React · MCP · Fastify · TypeScript · PostgreSQL · Docker · Prisma",
+      "en": "Rust · Tauri · React · MCP · Fastify · TypeScript · PostgreSQL · Docker · Prisma"
+    },
+    "problem": {
+      "pt": "Compartilhar uma tela para receber ajuda pode revelar janelas particulares e dar ao operador mais controle do que a tarefa exige.",
+      "en": "Sharing a desktop for support can expose private windows and grant more control than a task requires."
+    },
+    "contribution": {
+      "pt": "Desenvolvi o cliente nativo, a API e a infraestrutura de comunicação da Domus. O usuário delimita a sessão no próprio computador e pode interromper o controle a qualquer momento.",
+      "en": "I built the native client, API and communications infrastructure for Domus. Users set session boundaries on their own computer and can interrupt control at any time."
+    },
+    "links": [
+      {
+        "href": "https://remotedesk-amber.vercel.app/",
+        "label": {
+          "pt": "Explorar plataforma",
+          "en": "Explore platform"
+        }
+      },
+      {
+        "href": "https://desk.reolicodeapi.com/docs/",
+        "label": {
+          "pt": "Documentação da API",
+          "en": "API documentation"
+        }
+      }
+    ],
+    "images": [
+      {
+        "src": "/images/work/remotedesk/cover.webp",
+        "alt": {
+          "pt": "Aplicativo em ambiente de teste com permissões de convite para assistência remota",
+          "en": "Desktop app in a test environment showing invitation permissions for remote support"
+        }
+      },
+      {
+        "src": "/images/work/remotedesk/agents.webp",
+        "alt": {
+          "pt": "Perfis de permissão e duração da sessão de agente em ambiente de teste",
+          "en": "Permission profiles and agent session duration in the test environment"
+        }
+      },
+      {
+        "src": "/images/work/remotedesk/consent.webp",
+        "alt": {
+          "pt": "Demonstração pública simulando uma solicitação de acesso a um único monitor",
+          "en": "Public demo simulating an access request for a single monitor"
+        }
+      }
+    ]
+  },
+  {
+    "id": "reoli-academy",
+    "name": "Reoli Academy",
+    "title": {
+      "pt": "Reoli Academy",
+      "en": "Reoli Academy"
+    },
+    "kind": {
+      "pt": "EdTech / SaaS",
+      "en": "EdTech / SaaS"
+    },
+    "status": {
+      "pt": "Em produção",
+      "en": "In production"
+    },
+    "categories": [
+      "fullstack",
+      "ia",
+      "saas"
+    ],
+    "summary": {
+      "pt": "Aprendizagem de IA com trilhas por profissão, laboratórios interativos e uma operação educacional integrada a agentes via MCP.",
+      "en": "AI training with career-specific paths, interactive labs and academic operations connected to agents through MCP."
+    },
+    "stack": {
+      "pt": "Next.js · Three.js · Node.js · MCP · React · TypeScript · Express · SQLite · Docker",
+      "en": "Next.js · Three.js · Node.js · MCP · React · TypeScript · Express · SQLite · Docker"
+    },
+    "problem": {
+      "pt": "Quem aprende uma ferramenta de IA ainda precisa descobrir onde aplicá-la no trabalho e como avaliar o resultado.",
+      "en": "People learning an AI tool still have to work out where to use it on the job and how to assess the output."
+    },
+    "contribution": {
+      "pt": "Desenhei a jornada do aluno e construí os laboratórios, o painel de gestão e a infraestrutura. Exercícios com dados fictícios permitem testar processos e corrigir erros antes de aplicar o que se aprendeu.",
+      "en": "I designed the learning journey and built the labs, management dashboard and infrastructure. Exercises with fictional data give learners room to test workflows and correct mistakes before using them at work."
+    },
+    "links": [
+      {
+        "href": "https://reoli-academy.vercel.app/",
+        "label": {
+          "pt": "Conhecer Academy",
+          "en": "Visit Academy"
+        }
+      },
+      {
+        "href": "https://reoli-academy.vercel.app/#portal",
+        "label": {
+          "pt": "Ver plataforma",
+          "en": "See the platform"
+        }
+      }
+    ],
+    "images": [
+      {
+        "src": "/images/work/reoli-academy/cover.webp",
+        "alt": {
+          "pt": "Portal educacional com mascote e atalho para iniciar a aula",
+          "en": "Learning portal with the mascot and shortcut to start a lesson"
+        }
+      },
+      {
+        "src": "/images/work/reoli-academy/path.webp",
+        "alt": {
+          "pt": "Mapa de estudos da primeira semana com uma conta de demonstração",
+          "en": "Week one study map using a demo account"
+        }
+      },
+      {
+        "src": "/images/work/reoli-academy/lab.webp",
+        "alt": {
+          "pt": "Laboratório de remarcação de horário com um exercício de exemplo",
+          "en": "Rescheduling lab with a sample exercise"
+        }
+      },
+      {
+        "src": "/images/work/reoli-academy/achievements.webp",
+        "alt": {
+          "pt": "Coleção de conquistas da conta de teste",
+          "en": "Achievement collection for a test account"
+        }
+      },
+      {
+        "src": "/images/work/reoli-academy/library.webp",
+        "alt": {
+          "pt": "Biblioteca de materiais de exemplo e prompts",
+          "en": "Library of sample materials and prompts"
+        }
+      },
+      {
+        "src": "/images/work/reoli-academy/mobile.webp",
+        "alt": {
+          "pt": "Mapa de aprendizagem da Academy no celular",
+          "en": "Academy learning map on a phone"
+        }
+      }
+    ]
+  },
+  {
+    "id": "reoli-automator",
+    "name": "Reoli Automator",
+    "title": {
+      "pt": "Reoli Automator",
+      "en": "Reoli Automator"
+    },
+    "kind": {
+      "pt": "Automação / Desktop",
+      "en": "Automation / Desktop"
+    },
+    "status": {
+      "pt": "Em desenvolvimento",
+      "en": "In development"
+    },
+    "categories": [
+      "fullstack",
+      "ia",
+      "desktop",
+      "automacao"
+    ],
+    "summary": {
+      "pt": "Intelligent Career Automation Platform. Um aplicativo local que classifica oportunidades e organiza contatos, campanhas e candidaturas em tempo real.",
+      "en": "Intelligent Career Automation Platform. A local app that ranks opportunities and tracks contacts, campaigns and applications in real time."
+    },
+    "stack": {
+      "pt": "Python · FastAPI · Playwright · React · SQLite · WebSockets · TypeScript · AsyncIO",
+      "en": "Python · FastAPI · Playwright · React · SQLite · WebSockets · TypeScript · AsyncIO"
+    },
+    "problem": {
+      "pt": "Ao procurar vagas em vários portais, eu reencontrava os mesmos anúncios e perdia o histórico de cada contato.",
+      "en": "While searching across job boards, I kept seeing duplicate listings and losing track of earlier conversations."
+    },
+    "contribution": {
+      "pt": "Construí um aplicativo desktop com painel web local. O orquestrador distribui a coleta entre tarefas assíncronas, elimina duplicatas e atualiza o CRM sem bloquear a interface.",
+      "en": "I built a desktop app with a local web dashboard. An orchestrator distributes collection across asynchronous tasks, removes duplicates and updates the CRM without blocking the interface."
+    },
+    "links": [],
+    "images": [
+      {
+        "src": "/images/work/reoli-automator/cover.webp",
+        "alt": {
+          "pt": "Radar de recrutamento com uma oportunidade e contatos fictícios",
+          "en": "Recruiter radar with a fictional opportunity and sample contacts"
+        }
+      },
+      {
+        "src": "/images/work/reoli-automator/crm.webp",
+        "alt": {
+          "pt": "CRM com etapas de relacionamento e contatos fictícios",
+          "en": "CRM relationship stages using fictional contacts"
+        }
+      },
+      {
+        "src": "/images/work/reoli-automator/cadence.webp",
+        "alt": {
+          "pt": "Opções de cadência e revisão de lote em ambiente simulado",
+          "en": "Pacing options and batch review in a simulated environment"
+        }
+      },
+      {
+        "src": "/images/work/reoli-automator/kanban.webp",
+        "alt": {
+          "pt": "Quadro de acompanhamento com perfis fictícios",
+          "en": "Tracking board with fictional profiles"
+        }
+      }
+    ],
+    "flow": {
+      "pt": "Coleta → Normalização → Jev → CRM",
+      "en": "Collection → Normalization → Jev → CRM"
+    }
+  },
+  {
     "id": "autocom3",
     "name": "Autocom3 + Autocom3 Flex",
     "title": {
@@ -7,7 +434,8 @@
       "en": "Autocom3 + Autocom3 Flex"
     },
     "categories": [
-      "fullstack"
+      "fullstack",
+      "corporativo"
     ],
     "stack": {
       "pt": "Next.js · React · TypeScript · TanStack Query · NestJS · C# · AWS · Tauri · React Native · Expo",
@@ -167,40 +595,6 @@
     "flow": {
       "pt": "Consulta → recuperação de contexto → agente → validação JSON → ferramenta → rastreamento e avaliação.",
       "en": "Query → context retrieval → agent → JSON validation → tool → tracing and evaluation."
-    }
-  },
-  {
-    "id": "remotedesk",
-    "name": "RemoteDesk",
-    "title": {
-      "pt": "RemoteDesk",
-      "en": "RemoteDesk"
-    },
-    "categories": [
-      "fullstack",
-      "ia"
-    ],
-    "stack": {
-      "pt": "Rust · Tauri · React · TypeScript · MCP",
-      "en": "Rust · Tauri · React · TypeScript · MCP"
-    },
-    "problem": {
-      "pt": "O suporte remoto no Windows exigia consentimento local e limites de execução.",
-      "en": "Windows remote support needed local consent and execution boundaries."
-    },
-    "contribution": {
-      "pt": "Separei a decisão do agente da execução em um runtime determinístico. A sessão exige código de uso único e aprovação local. Usei OAuth e integração contínua no Windows.",
-      "en": "I separated agent decisions from execution in a deterministic runtime. Each session requires a single-use code and local approval. I used OAuth and Windows continuous integration."
-    },
-    "summary": {
-      "pt": "44 ferramentas MCP com execução controlada no Windows.",
-      "en": "44 MCP tools with controlled execution on Windows."
-    },
-    "links": [],
-    "images": [],
-    "flow": {
-      "pt": "Pedido de suporte → código de uso único → consentimento local → sessão → encerramento.",
-      "en": "Support request → single-use code → local consent → session → disconnect."
     }
   },
   {

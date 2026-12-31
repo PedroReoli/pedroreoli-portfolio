@@ -7,10 +7,12 @@ import site from '../content/siteContent.json' with { type: 'json' }
 import vercel from '../vercel.json' with { type: 'json' }
 
 const origin = site.siteUrl
-for (const name of ['index', 'projetos', 'curriculo', 'midia-blog', 'en', 'en/projetos', 'en/curriculo', 'en/midia-blog', '404']) {
+const cases = projects.flatMap(project => ['projetos/', 'en/projetos/'].map(prefix => prefix + project.id))
+for (const name of ['index', 'projetos', 'curriculo', 'midia-blog', 'en', 'en/projetos', 'en/curriculo', 'en/midia-blog', '404', ...cases]) {
   const path = name === 'index' ? '/' : '/' + name
   const prefix = name.startsWith('en') ? '/en' : ''
   const base = path.slice(prefix.length) || '/'
+  const project = projects.find(p => base === '/projetos/' + p.id)
   const html = await readFile('dist/' + name + '.html', 'utf8')
   const { document } = new JSDOM(html, { url: origin + path }).window
   const single = selector => {
@@ -32,9 +34,9 @@ for (const name of ['index', 'projetos', 'curriculo', 'midia-blog', 'en', 'en/pr
     assert.equal(document.querySelectorAll('.stack-grid svg path').length, 0)
   }
   if (base === '/projetos') {
-    assert.equal(document.querySelectorAll('.work-list .work-details').length, projects.length)
-    assert.equal(document.querySelectorAll('.work-list .scene-cut:not([hidden])').length, 1)
-    const img = single('.work-cover img')
+    assert.equal(document.querySelectorAll('.catalog-list article').length, projects.length)
+    for (const p of projects) single('article#' + p.id + ' h2 a[href="' + prefix + '/projetos/' + p.id + '"]')
+    const img = single('.catalog-list article:first-child .product-display img')
     assert.equal(img.srcset, single('link[as=image]').getAttribute('imagesrcset'))
     assert.equal(img.getAttribute('fetchpriority'), 'high')
     for (const source of img.srcset.split(', ')) await access('dist' + source.split(' ')[0])
@@ -44,13 +46,23 @@ for (const name of ['index', 'projetos', 'curriculo', 'midia-blog', 'en', 'en/pr
   assert(single('noscript').textContent)
   assert.equal(single('link[rel=canonical]').href, origin + path)
   assert.equal(single('meta[property="og:url"]').content, origin + path)
-  assert.equal(single('meta[property="og:image"]').content, origin + site.defaultShareImage)
-  assert.equal(document.querySelectorAll('link[as=image]').length, ['/', '/projetos'].includes(base) ? 1 : 0)
+  assert.equal(single('meta[property="og:image"]').content, origin + (project?.kind ? '/images/share/' + project.id + '.jpg' : site.defaultShareImage))
+  assert.equal(document.querySelectorAll('link[as=image]').length, ['/', '/midia-blog','/projetos','/projetos/autocom3'].includes(base) || project?.kind ? 1 : 0)
   const graph = JSON.parse(single('script[type="application/ld+json"]').textContent)['@graph']
   if (base === '/projetos') {
     const list = graph.pop()
     assert.equal(list['@type'], 'ItemList')
     assert.deepEqual(list.itemListElement.map(entry => entry.item.name), projects.map(p => p.title[prefix ? 'en' : 'pt']))
+  }
+  if (project) {
+    assert(single('main h1').textContent.includes(project.title[prefix ? 'en' : 'pt']))
+    assert(!document.querySelector('.case-loading'))
+    assert.equal(graph.pop()['@type'], 'BreadcrumbList')
+    assert.equal(graph.pop().url, origin + path)
+    if (project.kind) {
+      const meta = await sharp('dist/images/share/' + project.id + '.jpg').metadata()
+      assert.deepEqual([meta.width, meta.height], [1200, 630])
+    }
   }
   assert.deepEqual(graph.map(node => node['@type']), ['Person', 'WebSite'])
   for (const href of ['/projetos', '/midia-blog', '/curriculo']) assert(document.querySelector('a[href="' + prefix + href + '"]'))
@@ -59,7 +71,7 @@ for (const name of ['index', 'projetos', 'curriculo', 'midia-blog', 'en', 'en/pr
 }
 const { width, height } = await sharp('dist' + site.defaultShareImage).metadata()
 assert.deepEqual([width, height], [1200, 630])
-assert.deepEqual(vercel.rewrites.map(rule => rule.source).sort(), ['/curriculo', '/en', '/en/curriculo', '/en/midia-blog', '/en/projetos', '/midia-blog', '/projetos'])
+assert.deepEqual(vercel.rewrites.map(rule => rule.source).sort(), ['/curriculo', '/en', '/en/curriculo', '/en/midia-blog', '/en/projetos', '/midia-blog', '/projetos','/projetos/:id','/en/projetos/:id'].sort())
 assert.equal(vercel.trailingSlash, false)
 assert.match(vercel.redirects.find(rule => rule.source === '/resume/Pedro_Lucas_Reis_Fullstack.pdf').destination, /-EN.pdf$/)
 for (const rule of vercel.redirects.filter(rule => rule.destination.endsWith('.pdf'))) {
@@ -68,5 +80,5 @@ for (const rule of vercel.redirects.filter(rule => rule.destination.endsWith('.p
 await access('dist/llms.txt')
 const sitemap = await readFile('dist/sitemap.xml', 'utf8')
 const locations = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), entry => entry[1])
-const routes = ['/', ...vercel.rewrites.map(rule => rule.source)]
+const routes = ['/', ...vercel.rewrites.map(rule => rule.source).filter(path => !path.includes(':')), ...cases.map(name => '/' + name)]
 assert.deepEqual(locations.sort(), routes.map(path => origin + path).sort())

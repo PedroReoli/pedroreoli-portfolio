@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import '@fontsource-variable/instrument-sans/standard.css';
+import '@fontsource-variable/instrument-sans/index.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import '@fontsource/instrument-serif/latin-ext-400-italic.css';
 import { App } from './App';

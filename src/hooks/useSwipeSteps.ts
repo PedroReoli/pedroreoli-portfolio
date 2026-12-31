@@ -35,7 +35,7 @@ export function useSwipeSteps(index: number, count: number, select: (next: numbe
       if (dy > 10 && dy >= dx) return cancel()
       if (dx < 8 || dx < dy * 1.8 || matchMedia('(prefers-reduced-motion: reduce)').matches) return
       const node = currentTarget.matches('img') ? currentTarget : currentTarget.querySelector<HTMLElement>(
-        '.stats-grid:not([hidden]), .home-project:not([hidden]), .stack-grid, .timeline-v, .work-preview'
+        '.stats-grid:not([hidden]), .spot-slide:not([hidden]), .stack-grid, .timeline-v, .work-preview'
       )
       if (!node) return
       moving.current = node

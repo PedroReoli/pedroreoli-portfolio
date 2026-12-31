@@ -12,9 +12,13 @@
 - [English portfolio](https://pedroreis.vercel.app/en)
 
 ## Engineering projects
-- [Autocom3 and Autocom3 Flex](https://pedroreis.vercel.app/en/projetos#autocom3) · ERP, design system and mobile development.
-- [Agents, RAG and MCP](https://pedroreis.vercel.app/en/projetos#agents) · Evaluation, tracing and orchestration.
-- RemoteDesk · Consent-based Windows remote support.
+- [Autocom3 and Autocom3 Flex](https://pedroreis.vercel.app/en/projetos/autocom3) · ERP, design system and mobile development.
+- [Agents, RAG and MCP](https://pedroreis.vercel.app/en/projetos/agents) · Evaluation, tracing and orchestration.
+- [Propose](https://pedroreis.vercel.app/en/projetos/propose) · Visual proposals and negotiation, closed beta.
+- [Agentown](https://pedroreis.vercel.app/en/projetos/agentown) · Self-hosted virtual city for AI agents.
+- [RemoteDesk](https://pedroreis.vercel.app/en/projetos/remotedesk) · Consent-based Windows remote support, under validation.
+- [Reoli Academy](https://pedroreis.vercel.app/en/projetos/reoli-academy) · AI education, interactive labs and MCP.
+- [Reoli Automator](https://pedroreis.vercel.app/en/projetos/reoli-automator) · Local-first career automation.
 - [Achilles CDP Agent](https://github.com/PedroReoli/Achilles-CDP-Agent) · Browser and desktop automation.
 - [Argos-Action-1.5B](https://github.com/PedroReoli/argos-action) · LoRA research prototype for computer use.
-- [FalaAtípica](https://pedroreis.vercel.app/en/projetos#falaatipica) · Assistive technology for families and speech therapists.
+- [FalaAtípica](https://pedroreis.vercel.app/en/projetos/falaatipica) · Assistive technology for families and speech therapists.

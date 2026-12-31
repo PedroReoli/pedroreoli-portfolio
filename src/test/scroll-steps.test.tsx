@@ -3,6 +3,7 @@ import { expect, it, vi } from 'vitest'
 import { renderHome } from './home-fixture'
 
 it.each([
+  ['#projetos-selecionados', '.spot-track button', '.spot-slide'],
   ['#stack', '.stack-index button', '.stack-grid > article'],
   ['#experiencia', '[data-experience-date]', '.timeline-v__item'],
 ])('sincroniza a rolagem e os controles de %s nos dois sentidos', (id, selector, items) => {

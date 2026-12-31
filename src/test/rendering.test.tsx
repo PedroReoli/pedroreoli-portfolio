@@ -51,9 +51,9 @@ describe('Application Rendering & Integration Tests', () => {
 
     // Selected Projects Section
     const selectedProjects = within(screen.getByRole('list', { name: 'Trabalhos selecionados' }));
-    expect(selectedProjects.getByText('Autocom3 + Autocom3 Flex', { selector: 'h3 a' })).toBeInTheDocument();
-    expect(selectedProjects.getByText('Achilles CDP Agent', { selector: 'h3 a' })).toBeInTheDocument();
-    expect(selectedProjects.getByText('Argos-Action-1.5B', { selector: 'h3 a' })).toBeInTheDocument();
+    expect(selectedProjects.getByText('Propose', { selector: 'h3 a' })).toBeInTheDocument();
+    expect(selectedProjects.getByText('Agentown', { selector: 'h3 a' })).toBeInTheDocument();
+    expect(selectedProjects.getByText('RemoteDesk', { selector: 'h3 a' })).toBeInTheDocument();
 
     // Stack Section
     expect(screen.getByText('MINHA')).toBeInTheDocument();
@@ -84,7 +84,7 @@ describe('Application Rendering & Integration Tests', () => {
     render(<App />);
 
     // Initially in Portuguese
-    expect(screen.getByText('Desde 2022, desenvolvo produtos web', { exact: false })).toBeInTheDocument();
+    expect(screen.getByText('Crio plataformas SaaS', { exact: false })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('pt-BR');
 
     // Click language switch button (desktop or mobile)
@@ -92,7 +92,7 @@ describe('Application Rendering & Integration Tests', () => {
     fireEvent.click(langButtons[0]);
 
     // Now in English
-    expect(screen.getByText('Building web products since 2022', { exact: false })).toBeInTheDocument();
+    expect(screen.getByText('I build SaaS platforms', { exact: false })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Technical and Academic Work' })).toBeInTheDocument();
     expect(screen.getByText('Who I am')).toBeInTheDocument();
     expect(screen.getByText('years of experience')).toBeInTheDocument();

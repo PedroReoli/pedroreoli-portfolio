@@ -1,3 +1,4 @@
+import projects from '../content/projectShowcase.json' with { type: 'json' }
 import { chromium } from 'playwright-core'
 import { mkdir } from 'node:fs/promises'
 import assert from 'node:assert/strict'
@@ -6,7 +7,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 const errors = new Set()
 await mkdir('output/visual', { recursive: true })
 try {
-  for (const [width,height] of [[320,568],[375,667],[390,560],[412,823],[768,1024],[667,375],[844,390],[1366,900]]) {
+  for (const [width,height] of [[320,568],[375,667],[390,560],[412,823],[768,1024],[667,375],[844,390],[1366,768],[1440,900],[1920,1080]]) {
     const touch = width < 1000
     const page = await browser.newPage({viewport:{width,height},isMobile:touch,hasTouch:touch,reducedMotion:'reduce'})
     page.on('pageerror', e => errors.add(e.message))
@@ -16,15 +17,16 @@ try {
       const path = url.pathname
       return route.fulfill({path:'dist'+(path==='/'?'/index.html':path.includes('.')?path:path+'.html')})
     })
-    for (const path of ['/', '/projetos', '/curriculo', '/midia-blog', '/en']) {
+    const cases = [320,412,768,1366].includes(width) ? projects.map(p => '/projetos/' + p.id) : []
+    for (const path of ['/', '/projetos', '/curriculo', '/midia-blog', '/en', ...cases]) {
       await page.goto('https://portfolio.test'+path)
       await page.evaluate(()=>document.fonts.ready)
-      const sections = path==='/' ? ['#hero','#sobre','#projetos-selecionados','#stack','#experiencia'] : ['h1']
+      const sections = path==='/' ? ['#hero','#sobre','#projetos-selecionados','#stack','#experiencia','#metodo'] : ['h1']
       for (const selector of sections) {
         const section = page.locator(selector).first()
         if (selector.startsWith('#')) await section.evaluate(e=>e.scrollIntoView({behavior:'instant'}))
         await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))))
-        const key = width+'-'+(path.slice(1)||selector.slice(1))
+        const key = width+'-'+(path.slice(1).replaceAll('/','-')||selector.slice(1))
         const overflow = await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
         if (overflow>1) errors.add(key+' excede a largura em '+overflow+'px')
         if (selector==='#hero') {
@@ -35,7 +37,7 @@ try {
           const link = await section.locator('.project-selector a').boundingBox()
           if (!link || link.y+link.height>height || link.y<50) errors.add(key+' link fora da tela')
         }
-        if (touch && selector.startsWith('#') && selector!=='#hero' && !(await section.locator('.swipe-hint').first().isVisible())) errors.add(key+' sem dica')
+        if (touch && selector.startsWith('#') && !['#hero','#metodo'].includes(selector) && !(await section.locator('.swipe-hint').first().isVisible())) errors.add(key+' sem dica')
         await page.screenshot({path:'output/visual/'+key+'.png'})
       }
     }

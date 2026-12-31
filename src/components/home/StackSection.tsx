@@ -1,6 +1,7 @@
 import labels from '@content/labels.json'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { X } from 'lucide-react'
+import { ArrowUpRight, X } from 'lucide-react'
+import projects from '@content/projectShowcase.json'
 import { technologyContent, interfaceContent } from '@/data/content'
 import { useLanguage } from '@/context/LanguageContext'
 import { useScrollSteps } from '@/hooks/useScrollSteps'
@@ -10,6 +11,41 @@ import { SceneControls } from '@/components/common/SceneControls'
 
 const Icon = lazy(() => import('@/components/common/Icon').then(module => ({ default: module.Icon })))
 const placeholder = <svg width="26" height="26" aria-hidden="true" />
+
+// Relaciona nomes compostos da vitrine às tecnologias do catálogo.
+const related: Record<string, string[]> = {
+  'Design System': ['autocom3'],
+  'AWS Lambda': ['autocom3'],
+  'API Gateway': ['autocom3'],
+  'Tailwind': ['propose', 'agentown', 'remotedesk'],
+  'Playwright': ['propose', 'reoli-academy', 'achilles'],
+  'Node.js': ['propose', 'remotedesk'],
+  'PyTorch · PEFT': ['argos'],
+  'Python': ['argos'],
+  'Embeddings · Reranking': ['agents'],
+  'Bancos vetoriais e em grafo': ['agents'],
+  'LLMs · Saídas estruturadas': ['agents'],
+  'Defesa contra prompt injection': ['agents', 'argos'],
+  'Evals · Jev': ['reoli-automator'],
+  'APIs REST · Webhooks': ['propose', 'agentown', 'reoli-academy'],
+}
+
+function TechnologyCases({ name }: { name: string }) {
+  const { href, language } = useLanguage()
+  const keywords = name.split(/ · | \/ /)
+  const cases = projects.filter(project => related[name]?.includes(project.id) ||
+    project.stack.pt.split(' · ').some(keyword => keywords.includes(keyword)))
+  if (!cases.length) return null
+  const label = language === 'pt' ? 'Projetos relacionados' : 'Related projects'
+  return <div className="technology-cases">
+    <strong>{label}</strong>
+    <nav aria-label={label}>
+      {cases.map(project => <a key={project.id} href={href('/projetos/' + project.id)}>
+        {project.title[language]} <ArrowUpRight aria-hidden="true" size={15}/>
+      </a>)}
+    </nav>
+  </div>
+}
 
 export function StackSection() {
   const { language } = useLanguage()
@@ -91,6 +127,7 @@ export function StackSection() {
         </div>
         <strong>{tool?.where?.[language]}</strong>
         <p>{tool?.usage?.[language]}</p>
+        {tool && <TechnologyCases name={tool.name} />}
       </dialog>
     </section>
   )

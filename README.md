@@ -1,6 +1,6 @@
 # Pedro Reoli | Portfólio de engenharia
 
-Portfólio em português e inglês com React, TypeScript e Vite 8. As páginas usam fundo escuro, detalhes em amarelo e retrato circular. No celular, a rolagem vertical é nativa. As setas e o gesto horizontal percorrem os itens de cada seção.
+Portfólio em português e inglês com React, TypeScript e Vite 8. A abertura usa um monograma em SVG com animação carregada sob demanda. A vitrine acompanha a rolagem quando o painel cabe na tela. No celular, a rolagem vertical é nativa. As setas e o gesto horizontal percorrem os itens de cada seção.
 
 ## Edição local
 
@@ -15,14 +15,15 @@ A central só funciona em localhost. O build público não inclui o servidor de 
 
 ### Conteúdo
 
-- **Projetos** alimenta a home, a página de projetos e os dados estruturados. Para criar um case, informe um ID estável, as traduções, o foco e o fluxo com etapas separadas por ` → `. Adicione links e imagens quando houver permissão. A capa responsiva da Autocom3 é fixa. Os demais cases podem ser reordenados. Mantenha RemoteDesk somente em texto, sem links, hosts, prints ou código.
-- **Galeria da home** controla a demonstração da Autocom3. Imagens enviadas são convertidas em WebP. Revise o texto alternativo nos dois idiomas.
+- **Projetos** alimenta a home, a página de projetos e os dados estruturados. Para criar um case, informe um ID estável, as traduções, o foco e o fluxo com etapas separadas por ` → `. Adicione links e imagens quando houver permissão. O campo `kind` identifica os cinco destaques. As setas do editor alteram a ordem. Os demais projetos também ganham páginas em `/projetos/{id}` e `/en/projetos/{id}`. Use só links públicos permitidos em [content.mjs](scripts/content.mjs) e capturas sem dados pessoais.
+- **Estudos de caso** controla os textos, indicadores e componentes dos diagramas dos cinco produtos principais. Confira a versão de referência ao atualizar os indicadores. O menu de prévia permite abrir cada projeto. Vídeos e legendas vêm das páginas oficiais do Propose e Agentown após interação.
+- **Demonstração Autocom3** controla a demonstração da Autocom3. Imagens enviadas são convertidas em WebP. Revise o texto alternativo nos dois idiomas.
 - **Currículo** permite trocar os PDFs PT e EN. Atualize as datas e o resumo HTML na mesma edição. Confira manualmente a paridade dos documentos e os contatos públicos.
 - **Trajetória**, **Tecnologias**, **Mídia e publicações**, **Site e contatos** e **Botões e datas** editam os demais JSONs de conteúdo. Preserve as chaves técnicas e os identificadores.
 
 ## Desenvolvimento e qualidade
 
-Use `npm run dev` para desenvolvimento. O build valida o conteúdo e gera as oito páginas, o HTML de erro e o sitemap em dist. Confira o resultado com `npm run preview`.
+Use `npm run dev` para desenvolvimento. O build valida o conteúdo e gera as páginas em português e inglês, inclusive os cases, o HTML de erro, as capas de compartilhamento e o sitemap em dist. Confira o resultado com `npm run preview`.
 
 ```sh
 npm run lint

@@ -6,6 +6,7 @@ import { AboutSection } from '@/components/home/AboutSection'
 import { SelectedProjectsSection } from '@/components/home/SelectedProjectsSection'
 import { StackSection } from '@/components/home/StackSection'
 import { PurposeSection } from '@/components/home/PurposeSection'
+import { MethodSection } from '@/components/home/MethodSection'
 import { ExperienceSection } from '@/components/home/ExperienceSection'
 import { TechnicalProductionSection } from '@/components/home/TechnicalProductionSection'
 
@@ -15,14 +16,15 @@ export function HomePage() {
     <div className="home">
       <SEO pageKey="home" />
       <HeroSection />
+      <SelectedProjectsSection />
       <nav className="focus-links shell" aria-label={labels.focus[language]}>
         <a href={href("/projetos?foco=fullstack")}>{labels.fullStack[language]} ↗</a>
         <a href={href("/projetos?foco=ia")}>{labels.ai[language]} ↗</a>
       </nav>
       <AboutSection />
-      <SelectedProjectsSection />
       <StackSection />
       <ExperienceSection />
+      <MethodSection />
       <PurposeSection />
       <TechnicalProductionSection />
     </div>

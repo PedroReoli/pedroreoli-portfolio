@@ -12,6 +12,7 @@
 @import './styles/compact.css';
 @import './styles/archive.css';
 @import './styles/touch.css';
+@import './styles/work.css';
 
 .header-social { display: grid; place-items: center; width: 32px; height: 36px; }
 .header-social:hover,.focus-links a:hover { color: var(--accent); }

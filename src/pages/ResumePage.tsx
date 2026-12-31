@@ -1,5 +1,6 @@
 import labels from '@content/labels.json'
-import { Download } from 'lucide-react'
+import { ArrowUpRight, Download } from 'lucide-react'
+import projects from '@content/projectShowcase.json'
 import { useLanguage } from '@/context/LanguageContext'
 import { SEO } from '@/components/common/SEO'
 import { resume } from '@content/interfaceContent.json'
@@ -18,7 +19,7 @@ export function ResumeDownloads() {
 }
 
 export function ResumePage() {
-  const { language } = useLanguage()
+  const { language, href } = useLanguage()
   const cv = resume[language]
   const names = cv.config.section_names
   return (
@@ -40,7 +41,22 @@ export function ResumePage() {
         <ul>{job.bullets.map(text => <li key={text}>{text}</li>)}</ul>
       </article>)}
       <h2>{names.projects}</h2>
-      {cv.projects.map(item => <article key={item.name}><h3>{item.name}</h3><p>{item.description}</p></article>)}
+      {cv.projects.map(item => {
+        const project = projects.find(p => p.name === item.name)
+        return <article key={item.name}>
+          <h3>{item.name}</h3><p>{item.description}</p>
+          {project && <a className="resume-case" href={href('/projetos/' + project.id)}>
+            {language === 'pt' ? 'Ver case' : 'View case'} <span className="sr-action">{item.name}</span>
+            <ArrowUpRight aria-hidden="true" size={16}/>
+          </a>}
+        </article>
+      })}
+      <nav className="resume-more" aria-label={language === 'pt' ? 'Outros projetos' : 'More projects'}>
+        {projects.filter(p => (p.kind || p.id === 'autocom3') && !cv.projects.some(item => item.name === p.name))
+          .map(project => <a className="resume-case" key={project.id} href={href('/projetos/' + project.id)}>
+            {project.title[language]} <ArrowUpRight aria-hidden="true" size={16}/>
+          </a>)}
+      </nav>
       <h2>{names.education}</h2>
       {cv.education.map(item => <p key={item.degree}>{item.degree} · {item.institution} · {item.dates}</p>)}
       <h2>{names.languages}</h2>

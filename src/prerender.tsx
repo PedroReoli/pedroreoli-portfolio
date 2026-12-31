@@ -4,13 +4,14 @@ import { renderToString } from 'react-dom/server'
 import { App } from './App'
 import { interfaceContent, siteContent as site } from '@/data/content'
 
-export function render(page: keyof typeof interfaceContent.seo, language: 'pt' | 'en') {
-  const base = site.routes[page]
+export function render(page: keyof typeof interfaceContent.seo, language: 'pt' | 'en', id?: string) {
+  const project = projects.find(p => p.id === id)
+  const base = site.routes[page] + (project ? '/' + project.id : '')
   const path = localPath(base, language)
-  const { title, description } = interfaceContent.seo[page][language]
+  const { title, description } = project ? {title: project.title[language], description: project.summary[language]} : interfaceContent.seo[page][language]
   const name = page === 'home' ? site.legalName + ' | ' + title : title + ' | ' + site.legalName
   const url = site.siteUrl + path
-  const image = site.siteUrl + site.defaultShareImage
+  const image = site.siteUrl + (project?.kind ? '/images/share/' + project.id + '.jpg' : site.defaultShareImage)
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -18,7 +19,16 @@ export function render(page: keyof typeof interfaceContent.seo, language: 'pt' |
         alternateName: site.name, url: site.siteUrl, jobTitle: site.profile.jobTitle,
         knowsAbout: site.profile.knowsAbout, sameAs: [site.social.github, site.social.linkedin, site.social.huggingface] },
       { '@type': 'WebSite', name: site.name, url: site.siteUrl, author: { '@id': site.siteUrl + '/#person' } },
-      ...(page === 'projects' ? [{
+      ...(project ? [{
+        '@type': project.kind ? 'SoftwareApplication' : 'CreativeWork',
+        name: title, description, image, url, inLanguage: language,
+        author: { '@id': site.siteUrl + '/#person' },
+      }, {
+        '@type': 'BreadcrumbList',
+        itemListElement: [site.siteUrl + localPath('/projetos', language), url].map((item, i) => ({
+          '@type': 'ListItem', position: i+1, item, name: i ? title : interfaceContent.projectsPage[language].title,
+        })),
+      }] : page === 'projects' ? [{
         '@type': 'ItemList', name: title, numberOfItems: projects.length,
         itemListElement: projects.map((project, index) => ({
           '@type': 'ListItem', position: index + 1,
@@ -26,7 +36,7 @@ export function render(page: keyof typeof interfaceContent.seo, language: 'pt' |
             '@type': 'CreativeWork', name: project.title[language],
             description: project.summary[language], inLanguage: language,
             author: { '@id': site.siteUrl + '/#person' },
-            ...(project.id === 'remotedesk' ? {} : { url: url + '#' + project.id }),
+            url: url + '/' + project.id,
           },
         })),
       }] : []),
@@ -52,5 +62,7 @@ export function render(page: keyof typeof interfaceContent.seo, language: 'pt' |
     <meta name="twitter:image" content={image} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replaceAll('<', '\\u003c') }} />
   </>)
-  return { path, head, body: renderToString(<App initialPath={path} />), fallback: language === 'en' ? 'Enable JavaScript for interactive features.' : site.noScript.description }
+  const body = renderToString(<App initialPath={path} />)
+  if (/<!--\$[!?]/.test(body)) throw Error('Incomplete render for ' + path)
+  return { path, head, body, fallback: language === 'en' ? 'Enable JavaScript for interactive features.' : site.noScript.description }
 }

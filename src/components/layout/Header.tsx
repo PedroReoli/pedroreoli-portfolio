@@ -1,3 +1,4 @@
+import { monogram } from '@/components/common/monogram'
 import { Icon } from '@/components/common/SiteIcon'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
@@ -28,6 +29,7 @@ export function Header() {
     'projetos-selecionados': interfaceContent.selectedProjects[language].title,
     stack: 'Stack',
     experiencia: language === 'pt' ? 'Trajetória' : 'Journey',
+    metodo: language === 'pt' ? 'Método' : 'Method',
     proposito: 'FalaAtípica',
     'producao-tecnica-academica': language === 'pt' ? 'Notas' : 'Notes',
     contato: copy.contact,
@@ -66,7 +68,7 @@ export function Header() {
   }
   const links = interfaceContent.header.navigation.map(item => ({
     ...item,
-    active: pathname === item.path || (item.path === '/midia-blog' && pathname === '/notas'),
+    active: pathname === item.path || (item.path === '/projetos' && pathname.startsWith('/projetos/')) || (item.path === '/midia-blog' && pathname === '/notas'),
   }))
 
   return (
@@ -74,7 +76,9 @@ export function Header() {
       <a className="skip-link" href="#main-content">{copy.skip}</a>
       <div className="site-header__inner shell">
         <a className="brand" href={href("/")} onClick={e => go(e, '/')} aria-label={'pr. ' + copy.homeAria}>
-          <span className="brand__mark" aria-hidden="true">pr.</span>
+          <svg className="brand__mark" width="40" height="32" viewBox="0 12 100 80" aria-hidden="true">
+            <path fill="currentColor" transform="translate(6 -2) skewX(-6)" fillRule="evenodd" d={monogram} />
+          </svg>
           {pathname === '/' && sectionNames[position] && <span className="brand-section" aria-hidden="true">{sectionNames[position]}</span>}
           <span className="brand__name">Pedro Reoli</span>
         </a>

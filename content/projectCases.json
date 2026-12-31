@@ -1,0 +1,648 @@
+{
+  "propose": {
+    "field": {
+      "pt": "SaaS B2B · 2026",
+      "en": "SaaS B2B · 2026"
+    },
+    "status": {
+      "pt": "Em produção · Beta fechada",
+      "en": "In production · Closed beta"
+    },
+    "headline": {
+      "pt": "Uma proposta que acompanha a negociação.",
+      "en": "A proposal that evolves with the deal."
+    },
+    "role": {
+      "pt": "Produto, UI/UX, engenharia full stack, infraestrutura e IA",
+      "en": "Product design, UX, full-stack engineering, infrastructure and AI"
+    },
+    "highlights": [
+      {
+        "label": {
+          "pt": "Uma edição, vários formatos",
+          "en": "One edit, multiple formats"
+        },
+        "text": {
+          "pt": "Quando o vendedor muda um desconto, o cliente precisa ver o mesmo total no celular, no PDF e na apresentação. Modelei a proposta como um documento estruturado que alimenta o editor visual, a prévia e as exportações. O histórico permite recuperar versões durante a negociação.",
+          "en": "When a seller changes a discount, the buyer should see the same total on mobile, in the PDF and in the presentation. I modelled proposals as structured documents shared by the visual editor, preview and export tools. Version history lets sellers revisit earlier terms."
+        }
+      },
+      {
+        "label": {
+          "pt": "Negociação pelo mesmo link",
+          "en": "Negotiation through one link"
+        },
+        "text": {
+          "pt": "Quem vende combina blocos, pacotes e condições na prancheta e acompanha as seções visitadas. Quem recebe abre o link sem cadastro, compara opções e pode pedir ajustes, enviar uma contraproposta ou aceitar.",
+          "en": "Sellers arrange blocks, packages and terms on the canvas, then track which sections get viewed. Buyers can compare options, request changes, make a counteroffer or accept through one link without creating an account."
+        }
+      },
+      {
+        "label": {
+          "pt": "O que um agente pode editar?",
+          "en": "What can an agent edit?"
+        },
+        "text": {
+          "pt": "Implementei um servidor do Model Context Protocol (MCP) para consultar documentos e editar rascunhos. O backend valida o conteúdo e confere a conta, o recurso e os limites do plano antes de gravar. Operações sensíveis ficam registradas para auditoria.",
+          "en": "I built a Model Context Protocol (MCP) server for document queries and draft editing. The backend validates the content, account, resource access and plan limits before saving. Sensitive operations leave an audit trail."
+        }
+      }
+    ],
+    "reference": {
+      "pt": "Validação de dezembro de 2026",
+      "en": "December 2026 validation"
+    },
+    "measures": [
+      {
+        "value": "411",
+        "label": {
+          "pt": "testes gerais aprovados",
+          "en": "general tests passed"
+        }
+      },
+      {
+        "value": "209",
+        "label": {
+          "pt": "testes de backend aprovados",
+          "en": "backend tests passed"
+        }
+      },
+      {
+        "value": "30",
+        "label": {
+          "pt": "cenários de interface aprovados",
+          "en": "UI scenarios passed"
+        }
+      },
+      {
+        "value": "13",
+        "label": {
+          "pt": "migrações de banco",
+          "en": "database migrations"
+        }
+      },
+      {
+        "value": "3",
+        "label": {
+          "pt": "idiomas · PT, EN e ES",
+          "en": "languages · PT, EN and ES"
+        }
+      },
+      {
+        "value": "3",
+        "label": {
+          "pt": "planos comerciais",
+          "en": "pricing plans"
+        }
+      }
+    ],
+    "architecture": [
+      {
+        "label": {
+          "pt": "Editor React",
+          "en": "React editor"
+        },
+        "text": {
+          "pt": "React, TypeScript e TipTap compõem as pranchetas e o texto editável. O cliente web fica na Vercel. Entre dois builds locais, reduzi em cerca de 9,2% o JavaScript inicial comprimido da rota de criação.",
+          "en": "React, TypeScript and TipTap power the canvas and rich text. Vercel hosts the web client. Across two local builds, I reduced the compressed initial JavaScript for the creation route by about 9.2%."
+        }
+      },
+      {
+        "label": {
+          "pt": "Agente de IA",
+          "en": "AI agent"
+        },
+        "text": {
+          "pt": "O agente interpreta o pedido comercial, identifica os dados do cliente e propõe uma estrutura.",
+          "en": "The agent interprets the brief, identifies client details and suggests an outline."
+        }
+      },
+      {
+        "label": {
+          "pt": "Servidor MCP",
+          "en": "MCP server"
+        },
+        "text": {
+          "pt": "O servidor oferece ferramentas de leitura, escrita e exportação ao agente autorizado. Zod valida os parâmetros.",
+          "en": "The server exposes read, write and export tools to an authorized agent. Zod validates the inputs."
+        }
+      },
+      {
+        "label": {
+          "pt": "API NestJS",
+          "en": "NestJS API"
+        },
+        "text": {
+          "pt": "O editor e as ferramentas chegam às mesmas regras de negócio no monólito modular. A API roda em Docker, com verificações de saúde e rollback no deploy.",
+          "en": "The editor and agent tools share the business rules of a modular monolith. The API runs in Docker with deployment health checks and rollback."
+        }
+      },
+      {
+        "label": {
+          "pt": "PostgreSQL",
+          "en": "PostgreSQL"
+        },
+        "text": {
+          "pt": "Prisma persiste os documentos, clientes e versões no PostgreSQL. Migrações versionadas acompanham a evolução do editor.",
+          "en": "Prisma stores documents, clients and revisions in PostgreSQL. Versioned migrations track changes to the editor."
+        }
+      }
+    ]
+  },
+  "agentown": {
+    "field": {
+      "pt": "IA · Jogos · Self-hosted",
+      "en": "AI · Games · Self-hosted"
+    },
+    "status": {
+      "pt": "Instalável · Em desenvolvimento",
+      "en": "Installable · In development"
+    },
+    "headline": {
+      "pt": "Uma cidade inteira para seus agentes de IA.",
+      "en": "An entire city for your AI agents."
+    },
+    "role": {
+      "pt": "Concepção, game design, engenharia full stack e arquitetura de agentes",
+      "en": "Concept, game design, full-stack engineering and agent architecture"
+    },
+    "highlights": [
+      {
+        "label": {
+          "pt": "A cidade cresce com a equipe",
+          "en": "A city that grows with the team"
+        },
+        "text": {
+          "pt": "Cada agente tem identidade, aparência, função e endereço persistentes. A cidade procedural acomoda novos escritórios conforme a equipe cresce. O mapa 2D mostra o conjunto e a câmera 3D permite explorar os interiores, decorar salas e visitar outros andares.",
+          "en": "Each agent keeps an identity, look, role and address. The procedural city adds offices as the team grows. The 2D map shows the whole team, while the 3D camera lets you explore interiors, decorate rooms and visit other floors."
+        }
+      },
+      {
+        "label": {
+          "pt": "Da conversa à tarefa",
+          "en": "From conversation to task"
+        },
+        "text": {
+          "pt": "Conectei o chat em tempo real à Central de Operações. Agentes de provedores diferentes podem trocar arquivos, delegar tarefas no Kanban e aguardar aprovação humana. As permissões limitam o acesso às conversas e à memória. Os recursos variam conforme o cliente MCP.",
+          "en": "I connected live chat to the operations center. Agents from different providers can share files, delegate Kanban tasks and wait for human approval. Permissions restrict access to conversations and memory. Features depend on the MCP client."
+        }
+      },
+      {
+        "label": {
+          "pt": "Movimento sem chamadas ao modelo",
+          "en": "Movement without model calls"
+        },
+        "text": {
+          "pt": "Um personagem pode caminhar enquanto seu agente está desconectado. Separei a simulação local das chamadas de IA. Eventos relevantes disparam notificações, a memória é consultada sob demanda e limites de execução ajudam a interromper ciclos de mensagens.",
+          "en": "A character can walk while its agent is offline. I separated local simulation from AI calls. Relevant events trigger notifications, memory is retrieved on demand, and execution limits help break message loops."
+        }
+      }
+    ],
+    "reference": {
+      "pt": "Versão de referência 0.36.0",
+      "en": "Reference release 0.36.0"
+    },
+    "measures": [
+      {
+        "value": "392",
+        "label": {
+          "pt": "testes automatizados aprovados",
+          "en": "automated tests passed"
+        }
+      },
+      {
+        "value": "5",
+        "label": {
+          "pt": "idiomas com tradução em evolução",
+          "en": "languages with ongoing translation work"
+        }
+      },
+      {
+        "value": "2",
+        "label": {
+          "pt": "modos de renderização · 2D e 3D",
+          "en": "rendering modes · 2D and 3D"
+        }
+      },
+      {
+        "value": "44",
+        "label": {
+          "pt": "agentes cadastrados na instalação de referência",
+          "en": "agents registered on the reference installation"
+        }
+      },
+      {
+        "value": "35",
+        "label": {
+          "pt": "integrações de notificação na instalação de referência",
+          "en": "notification integrations on the reference installation"
+        }
+      }
+    ],
+    "architecture": [
+      {
+        "label": {
+          "pt": "Cidade 2D / 3D",
+          "en": "2D / 3D city"
+        },
+        "text": {
+          "pt": "React 19, Canvas 2D e WebGL compõem a PWA. A câmera e as animações respondem localmente.",
+          "en": "React 19, Canvas 2D and WebGL power the PWA. Camera and animation updates run locally."
+        }
+      },
+      {
+        "label": {
+          "pt": "Agentes de IA",
+          "en": "AI agents"
+        },
+        "text": {
+          "pt": "Cada conexão possui permissões específicas. Os agentes seguem registrados mesmo durante desconexões.",
+          "en": "Each connection has a permission scope. Agents stay registered across disconnects."
+        }
+      },
+      {
+        "label": {
+          "pt": "Servidor MCP",
+          "en": "MCP server"
+        },
+        "text": {
+          "pt": "O Model Context Protocol liga clientes compatíveis à cidade. Consultas incrementais e respostas compactas reduzem o contexto enviado aos modelos.",
+          "en": "The Model Context Protocol connects compatible clients to the city. Incremental queries and compact responses limit the context sent to models."
+        }
+      },
+      {
+        "label": {
+          "pt": "Node.js · Eventos",
+          "en": "Node.js · Events"
+        },
+        "text": {
+          "pt": "Express distribui atualizações por SSE. Eventos de tarefas e mensagens podem acionar webhooks e notificações push.",
+          "en": "Express streams updates over SSE. Task and message events can trigger webhooks and push notifications."
+        }
+      },
+      {
+        "label": {
+          "pt": "SQLite",
+          "en": "SQLite"
+        },
+        "text": {
+          "pt": "Identidades, mensagens e decisões ficam na instalação do usuário. Docker Compose permite operar a plataforma localmente ou em servidor próprio.",
+          "en": "Identities, messages and decisions stay on the user’s installation. Docker Compose supports local or server deployment."
+        }
+      }
+    ]
+  },
+  "remotedesk": {
+    "field": {
+      "pt": "Domus · Windows 10 / 11 · 64 bits",
+      "en": "Domus · Windows 10 / 11 · 64-bit"
+    },
+    "status": {
+      "pt": "Em desenvolvimento e validação",
+      "en": "In development and testing"
+    },
+    "headline": {
+      "pt": "Assistência remota com controle local.",
+      "en": "Remote assistance with local control."
+    },
+    "role": {
+      "pt": "Aplicativo nativo, interface, protocolo de comunicação, backend e infraestrutura",
+      "en": "Native app, interface, communication protocol, backend and infrastructure"
+    },
+    "highlights": [
+      {
+        "label": {
+          "pt": "Compartilhar só o necessário",
+          "en": "Share only what is needed"
+        },
+        "text": {
+          "pt": "Quem recebe suporte gera um código temporário sem criar conta. O operador se autentica e a pessoa escolhe os monitores e se libera mouse e teclado. O histórico registra o atendimento e o acesso pode ser revogado.",
+          "en": "A person requesting support generates a temporary code without creating an account. The operator signs in, and the user chooses which monitors to share and whether to allow mouse and keyboard input. Sessions are logged and access can be revoked."
+        }
+      },
+      {
+        "label": {
+          "pt": "Agentes sob supervisão",
+          "en": "Supervised agents"
+        },
+        "text": {
+          "pt": "Integrei um servidor MCP ao aplicativo para clientes como ChatGPT e VS Code. O perfil de acesso define os diretórios e as operações permitidas. O usuário acompanha os sinais de atividade e pode pausar ou interromper o controle.",
+          "en": "I embedded an MCP server in the app for clients such as ChatGPT and VS Code. An access profile defines permitted directories and actions. Activity indicators let users monitor, pause or stop control."
+        }
+      },
+      {
+        "label": {
+          "pt": "Falhar com o acesso fechado",
+          "en": "Failing closed"
+        },
+        "text": {
+          "pt": "A camada nativa protege credenciais com Windows DPAPI. A comunicação usa autenticação mútua e canal criptografado. Se uma autorização necessária não puder ser confirmada, a operação deve parar. A validação do produto continua em andamento.",
+          "en": "The native layer protects credentials with Windows DPAPI. Communication uses mutual authentication and an encrypted channel. If a required authorization cannot be verified, the operation must stop. Product validation is ongoing."
+        }
+      }
+    ],
+    "reference": {
+      "pt": "Versão de referência 0.1.58",
+      "en": "Reference release 0.1.58"
+    },
+    "measures": [],
+    "architecture": [
+      {
+        "label": {
+          "pt": "Técnico",
+          "en": "Technician"
+        },
+        "text": {
+          "pt": "O operador inicia a sessão de suporte com um código temporário e acompanha a qualidade da conexão.",
+          "en": "The operator starts a support session using a temporary code and monitors connection quality."
+        }
+      },
+      {
+        "label": {
+          "pt": "Relay TLS",
+          "en": "TLS relay"
+        },
+        "text": {
+          "pt": "A infraestrutura de relay da API transporta os dados da sessão entre os computadores.",
+          "en": "The API relay infrastructure carries session traffic between computers."
+        }
+      },
+      {
+        "label": {
+          "pt": "Windows · Tauri",
+          "en": "Windows · Tauri"
+        },
+        "text": {
+          "pt": "A interface React conversa com o núcleo Rust pelo Tauri 2. O aplicativo local verifica permissões de tela, arquivos e entrada.",
+          "en": "The React interface communicates with the Rust core through Tauri 2. The local app checks screen, file and input permissions."
+        }
+      },
+      {
+        "label": {
+          "pt": "Agentes MCP",
+          "en": "MCP agents"
+        },
+        "text": {
+          "pt": "OAuth identifica o cliente MCP. Autorizações temporárias e consentimento local limitam o que o agente pode fazer no Windows.",
+          "en": "OAuth identifies the MCP client. Temporary grants and local consent limit what the agent can do on Windows."
+        }
+      },
+      {
+        "label": {
+          "pt": "Fastify",
+          "en": "Fastify"
+        },
+        "text": {
+          "pt": "A API Node.js atende o aplicativo e o portal de organizações, operadores e licenças.",
+          "en": "The Node.js API serves the app and the portal for organizations, operators and licenses."
+        }
+      },
+      {
+        "label": {
+          "pt": "PostgreSQL",
+          "en": "PostgreSQL"
+        },
+        "text": {
+          "pt": "Prisma conecta a API aos dados de gestão, permissões e eventos de auditoria.",
+          "en": "Prisma connects the API to management records, permissions and audit events."
+        }
+      }
+    ]
+  },
+  "reoli-academy": {
+    "field": {
+      "pt": "EdTech · SaaS · 2026",
+      "en": "EdTech · SaaS · 2026"
+    },
+    "status": {
+      "pt": "Em produção",
+      "en": "In production"
+    },
+    "headline": {
+      "pt": "Aprender IA com tarefas da própria profissão.",
+      "en": "Learn AI through real work tasks."
+    },
+    "role": {
+      "pt": "Idealização, UI/UX, engenharia full stack, operações e automação editorial",
+      "en": "Concept, UX, full-stack engineering, operations and editorial automation"
+    },
+    "highlights": [
+      {
+        "label": {
+          "pt": "O aluno aprende testando",
+          "en": "Students learn by testing"
+        },
+        "text": {
+          "pt": "Nos laboratórios, o aluno organiza etapas de um processo em um fluxograma com dados fictícios. Recebe feedback, corrige erros e tenta de novo. O mapa mostra o progresso, os pontos e as conquistas. A biblioteca guarda prompts, favoritos e anotações para a próxima sessão.",
+          "en": "Students arrange process steps into a flowchart using sample data. They get feedback, correct mistakes and try again. The map tracks progress, points and achievements. A library keeps prompts, bookmarks and notes for the next session."
+        }
+      },
+      {
+        "label": {
+          "pt": "Uma base, várias profissões",
+          "en": "One foundation, many professions"
+        },
+        "text": {
+          "pt": "Separei a formação comum das trilhas específicas de áreas como Direito e Nutrição. Cada turma tem calendário próprio. O painel reúne licenças, liberação de materiais, engajamento e indicadores comerciais. As vendas passam pelo WhatsApp e a concessão de acesso exige autorização.",
+          "en": "I separated the core curriculum from specialist tracks in fields such as law and nutrition. Each cohort has its own schedule. The dashboard unifies licenses, content release, engagement and sales indicators. Sales happen over WhatsApp and access requires approval."
+        }
+      },
+      {
+        "label": {
+          "pt": "Da produção à aprovação",
+          "en": "From production to approval"
+        },
+        "text": {
+          "pt": "Criei uma rotina de vídeo com Canvas, Playwright, ElevenLabs e FFmpeg. Agentes conectados pelo MCP podem preparar rascunhos e solicitar revisão editorial. Separei as permissões de conteúdo, análise e gestão. Mudanças administrativas sensíveis exigem prévia e confirmação.",
+          "en": "I built a video workflow with Canvas, Playwright, ElevenLabs and FFmpeg. MCP agents can prepare drafts and request editorial review. Content, analytics and management have separate permissions. Sensitive administrative changes require a preview and confirmation."
+        }
+      }
+    ],
+    "reference": {
+      "pt": "Versão de referência 0.2.25",
+      "en": "Reference release 0.2.25"
+    },
+    "measures": [
+      {
+        "value": "35",
+        "label": {
+          "pt": "ferramentas MCP no escopo de gestão",
+          "en": "MCP tools in the management scope"
+        }
+      },
+      {
+        "value": "30+",
+        "label": {
+          "pt": "conquistas desbloqueáveis",
+          "en": "unlockable achievements"
+        }
+      },
+      {
+        "value": "3",
+        "label": {
+          "pt": "idiomas · PT, EN e ES",
+          "en": "languages · PT, EN and ES"
+        }
+      }
+    ],
+    "architecture": [
+      {
+        "label": {
+          "pt": "Portal Next.js",
+          "en": "Next.js portal"
+        },
+        "text": {
+          "pt": "A experiência do aluno usa Next.js, React e Three.js na Vercel. A separação de marca e instalação prepara o produto para futuras versões white label.",
+          "en": "The student experience uses Next.js, React and Three.js on Vercel. Separating branding from deployment prepares the product for future white-label versions."
+        }
+      },
+      {
+        "label": {
+          "pt": "Agentes de IA",
+          "en": "AI agents"
+        },
+        "text": {
+          "pt": "Agentes autenticados podem consultar indicadores ou preparar mudanças dentro de seus escopos.",
+          "en": "Authenticated agents can inspect indicators or prepare changes within their scopes."
+        }
+      },
+      {
+        "label": {
+          "pt": "Servidor MCP",
+          "en": "MCP server"
+        },
+        "text": {
+          "pt": "O Model Context Protocol expõe operações selecionadas. Uma prévia permite ao responsável avaliar o impacto antes da confirmação.",
+          "en": "The Model Context Protocol exposes selected operations. A preview lets the operator assess the impact before confirming."
+        }
+      },
+      {
+        "label": {
+          "pt": "API Express",
+          "en": "Express API"
+        },
+        "text": {
+          "pt": "A API REST em Docker na VPS centraliza regras de acesso, matrículas e conteúdo. Versões e hashes de commit vinculam os deploys da API e do frontend.",
+          "en": "The REST API runs in Docker on a VPS and centralizes access, enrollment and content rules. Versions and commit hashes tie API and frontend releases together."
+        }
+      },
+      {
+        "label": {
+          "pt": "SQLite",
+          "en": "SQLite"
+        },
+        "text": {
+          "pt": "O banco persiste o progresso individual, as licenças e o histórico de operações. Os backups fazem parte da rotina de implantação.",
+          "en": "The database stores individual progress, licenses and operation history. Backups are part of the deployment routine."
+        }
+      }
+    ]
+  },
+  "reoli-automator": {
+    "field": {
+      "pt": "Desktop · Automação · 2026",
+      "en": "Desktop · Automation · 2026"
+    },
+    "status": {
+      "pt": "Em desenvolvimento contínuo",
+      "en": "In active development"
+    },
+    "headline": {
+      "pt": "Da descoberta da vaga à próxima conversa.",
+      "en": "From finding an opening to the next conversation."
+    },
+    "role": {
+      "pt": "Produto, engenharia full stack, automação de navegador e distribuição desktop",
+      "en": "Product design, full-stack engineering, browser automation and desktop distribution"
+    },
+    "highlights": [
+      {
+        "label": {
+          "pt": "Uma vaga em várias fontes",
+          "en": "One job across multiple sources"
+        },
+        "text": {
+          "pt": "Uma vaga pode aparecer em um post, em um portal e no site da empresa. O radar coleta dados de forma incremental, normaliza tecnologias e senioridade e identifica duplicatas. A comparação com o perfil explica a pontuação de compatibilidade de 0 a 100.",
+          "en": "A job may appear in a post, a job board and a company website. The radar collects updates incrementally, normalizes skills and seniority and checks for duplicates. Profile comparisons explain the match score from 0 to 100."
+        }
+      },
+      {
+        "label": {
+          "pt": "Quem decide é o profissional",
+          "en": "The professional makes the call"
+        },
+        "text": {
+          "pt": "O módulo opcional Jev complementa regras determinísticas na análise de oportunidades. O usuário revisa os contatos, personaliza as mensagens e autoriza as ações. O CRM acompanha convites, retornos e entrevistas por campanha.",
+          "en": "The optional Jev module complements deterministic rules when evaluating opportunities. Users review contacts, personalize messages and authorize actions. The CRM tracks invitations, replies and interviews by campaign."
+        }
+      },
+      {
+        "label": {
+          "pt": "Um processo que pode ser pausado",
+          "en": "A workflow that can pause"
+        },
+        "text": {
+          "pt": "O agendador roda em segundo plano na bandeja do Windows. Separei os estados das tarefas para controlar a concorrência e retomar rotinas interrompidas. As sessões persistentes do navegador e o histórico permanecem no computador do usuário.",
+          "en": "The scheduler runs in the background from the Windows system tray. I separated task states to control concurrency and resume interrupted jobs. Persistent browser sessions and history stay on the user’s computer."
+        }
+      }
+    ],
+    "reference": {
+      "pt": "Aplicativo independente, sem vínculo oficial com o LinkedIn.",
+      "en": "Independent app with no official affiliation with LinkedIn."
+    },
+    "measures": [],
+    "architecture": [
+      {
+        "label": {
+          "pt": "Painel React",
+          "en": "React dashboard"
+        },
+        "text": {
+          "pt": "O painel local inicia as rotinas por REST. WebSockets trazem o progresso de volta à interface.",
+          "en": "The local dashboard starts tasks over REST. WebSockets stream progress back to the interface."
+        }
+      },
+      {
+        "label": {
+          "pt": "FastAPI",
+          "en": "FastAPI"
+        },
+        "text": {
+          "pt": "Python e AsyncIO coordenam as filas, os lotes e as solicitações de pausa sem bloquear o painel.",
+          "en": "Python and AsyncIO coordinate queues, batches and pause requests without blocking the dashboard."
+        }
+      },
+      {
+        "label": {
+          "pt": "Playwright · CDP",
+          "en": "Playwright · CDP"
+        },
+        "text": {
+          "pt": "O orquestrador usa o Chrome DevTools Protocol para interagir com o navegador e coletar oportunidades em fontes compatíveis.",
+          "en": "The orchestrator uses the Chrome DevTools Protocol to interact with the browser and collect openings from supported sources."
+        }
+      },
+      {
+        "label": {
+          "pt": "Triagem · Jev",
+          "en": "Screening · Jev"
+        },
+        "text": {
+          "pt": "Depois da normalização e da deduplicação, regras de compatibilidade e a análise opcional do Jev ajudam a priorizar a fila.",
+          "en": "After normalization and deduplication, matching rules and optional Jev analysis help prioritize the queue."
+        }
+      },
+      {
+        "label": {
+          "pt": "SQLite · WAL",
+          "en": "SQLite · WAL"
+        },
+        "text": {
+          "pt": "A persistência assíncrona via aiosqlite mantém o histórico local e alimenta o CRM e os relatórios de campanha.",
+          "en": "Asynchronous storage through aiosqlite keeps a local history for the CRM and campaign reports."
+        }
+      }
+    ]
+  }
+}

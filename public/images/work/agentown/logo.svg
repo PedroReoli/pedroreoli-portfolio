@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="256" height="256" shape-rendering="crispEdges">
+  <title>Agentown</title>
+  <path fill="#091933" d="M13 0h6v2h2v5h-2v2h5v2h2v2h4v2h2v13h-2v2h-4v2H6v-2H2v-2H0V15h2v-2h4v-2h2V9h5V7h-2V2h2z"/>
+  <path fill="#ff9254" d="M13 2h6v5h-6z"/>
+  <path fill="#ffe483" d="M13 2h5v3h-5z"/>
+  <path fill="#fff7ce" d="M13 2h2v2h-2z"/>
+  <path fill="#91eafa" d="M15 7h2v4h-2z"/>
+  <path fill="#3878bf" d="M2 15h4v13H2zm24 0h4v13h-4z"/>
+  <path fill="#96cdff" d="M2 15h4v2H2zm24 0h4v2h-4z"/>
+  <path fill="#ffe491" d="M3 19h2v2H3zm24 0h2v2h-2zM3 23h2v2H3zm24 0h2v2h-2z"/>
+  <path fill="#279dae" d="M8 11h16v2h2v15h-2v2H8v-2H6V13h2z"/>
+  <path fill="#64efd0" d="M8 11h16v15h-2v2H8v-2H6V13h2z"/>
+  <path fill="#c5fff0" d="M8 11h16v2H8zm-2 2h2v11H6z"/>
+  <path fill="#091933" d="M10 15h12v2h2v7h-2v2H10v-2H8v-7h2z"/>
+  <path fill="#91fff1" d="M12 18h2v4h-2zm6 0h2v4h-2z"/>
+  <path fill="#fff" d="M12 18h2v2h-2zm6 0h2v2h-2z"/>
+</svg>

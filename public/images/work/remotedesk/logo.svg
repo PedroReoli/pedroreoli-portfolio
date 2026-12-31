@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Domus RemoteDesk</title>
+  <defs>
+    <linearGradient id="rim" x1="12" y1="14" x2="95" y2="102" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#69f4da"/>
+      <stop offset=".52" stop-color="#14c5cc"/>
+      <stop offset="1" stop-color="#2479d4"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="22" y1="23" x2="84" y2="81" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#193e60"/>
+      <stop offset="1" stop-color="#0b1d36"/>
+    </linearGradient>
+    <linearGradient id="pointer" x1="62" y1="55" x2="112" y2="113" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f2ff9e"/>
+      <stop offset="1" stop-color="#b1e440"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#rim)" d="M23 10h78a18 18 0 0 1 18 18v46a18 18 0 0 1-18 18H71l3 9h10a6 6 0 0 1 0 12H39a6 6 0 0 1 0-12h10l3-9H23A18 18 0 0 1 5 74V28a18 18 0 0 1 18-18Z"/>
+  <rect fill="url(#glass)" x="16" y="21" width="92" height="60" rx="9"/>
+  <path fill="none" stroke="#6eeedc" stroke-linecap="round" stroke-linejoin="round" stroke-width="8" d="M32 53V37h16M33 38l17 17"/>
+  <path fill="url(#pointer)" stroke="#0b1d36" stroke-linejoin="round" stroke-width="5" d="M58 51l62 24-23 9 21 21-13 13-21-21-9 23Z"/>
+</svg>

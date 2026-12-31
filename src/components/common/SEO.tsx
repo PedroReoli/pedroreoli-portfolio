@@ -3,15 +3,18 @@ import { useEffect } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { siteContent, interfaceContent } from '@/data/content';
 
+import type { Work } from '@/components/projects/WorkCover'
+
 interface SEOProps {
+  project?: Work
   pageKey: 'home' | 'projects' | 'media' | 'curriculum' | 'notFound';
 }
 
-export const SEO: React.FC<SEOProps> = ({ pageKey }) => {
+export const SEO: React.FC<SEOProps> = ({ pageKey, project }) => {
   const { language } = useLanguage();
 
   useEffect(() => {
-    const pageSeo = interfaceContent.seo[pageKey][language];
+    const pageSeo = project ? { title: project.title[language], description: project.summary[language] } : interfaceContent.seo[pageKey][language];
     const pageTitle = pageKey === 'home'
       ? `${siteContent.legalName} | ${pageSeo.title}`
       : `${pageSeo.title} | ${siteContent.legalName}`;
@@ -40,8 +43,10 @@ export const SEO: React.FC<SEOProps> = ({ pageKey }) => {
     setMeta('twitter:title', pageTitle);
     setMeta('twitter:description', pageSeo.description);
 
-    const canonicalPath = siteContent.routes[pageKey];
-    setMeta('og:image', siteContent.siteUrl + siteContent.defaultShareImage, true);
+    const canonicalPath = siteContent.routes[pageKey] + (project ? '/' + project.id : '');
+    const image = siteContent.siteUrl + (project?.kind ? '/images/share/' + project.id + '.jpg' : siteContent.defaultShareImage);
+    setMeta('og:image', image, true);
+    setMeta('twitter:image', image);
     const fullUrl = siteContent.siteUrl + localPath(canonicalPath, language);
     document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]').forEach(link => {
       link.href = siteContent.siteUrl + localPath(canonicalPath, link.hreflang === 'en' ? 'en' : 'pt')
@@ -56,7 +61,7 @@ export const SEO: React.FC<SEOProps> = ({ pageKey }) => {
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', fullUrl);
-  }, [pageKey, language]);
+  }, [pageKey, language, project]);
 
   return null;
 };

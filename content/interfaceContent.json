@@ -5,14 +5,15 @@
   },
   "homeStructure": {
     "intro": [
-      "hero",
-      "about"
+      "hero"
     ],
     "sections": [
       "selectedProjects",
+      "about",
       "stack",
-      "purpose",
       "experience",
+      "method",
+      "purpose",
       "technicalProduction"
     ],
     "footer": "contact",
@@ -23,29 +24,34 @@
         "steps": 1
       },
       {
-        "id": "sobre",
-        "background": "#F4F0E7",
-        "steps": 1
-      },
-      {
         "id": "projetos-selecionados",
         "background": "#04070e",
-        "steps": 3
+        "steps": 5
+      },
+      {
+        "id": "sobre",
+        "background": "#F4F0E7",
+        "steps": 2
       },
       {
         "id": "stack",
         "background": "#F4F0E7",
+        "steps": 4
+      },
+      {
+        "id": "experiencia",
+        "background": "#04070e",
+        "steps": 5
+      },
+      {
+        "id": "metodo",
+        "background": "#090a0c",
         "steps": 1
       },
       {
         "id": "proposito",
         "background": "#04070e",
         "steps": 1
-      },
-      {
-        "id": "experiencia",
-        "background": "#04070e",
-        "steps": 5
       },
       {
         "id": "producao-tecnica-academica",
@@ -129,8 +135,8 @@
     "pt": {
       "eyebrow": "Portfólio",
       "role": "Full Stack Developer & AI Engineer",
-      "statement": "Desde 2022, desenvolvo produtos web. Hoje também integro agentes de IA.",
-      "availability": "Disponível remoto · Full Stack e IA",
+      "statement": "Crio plataformas SaaS, aplicativos desktop e agentes de IA. Cuido do produto da interface à infraestrutura.",
+      "availability": "Disponível para trabalho remoto",
       "scroll": "Desça para explorar",
       "action": "Ver projetos",
       "actionShort": "Projetos"
@@ -138,8 +144,8 @@
     "en": {
       "eyebrow": "Portfolio",
       "role": "Full Stack Developer & AI Engineer",
-      "statement": "Building web products since 2022. Today I also integrate AI agents.",
-      "availability": "Open to remote · Full Stack & AI",
+      "statement": "I build SaaS platforms, desktop apps and AI agents, from interface design to production infrastructure.",
+      "availability": "Available for remote work",
       "scroll": "Scroll to explore",
       "action": "See the work",
       "actionShort": "Work"
@@ -166,7 +172,7 @@
       "portraitRole": "Engenheiro de software",
       "areas": "Full Stack / Arquitetura / IA",
       "title": "Quem eu sou",
-      "summary": "React e Design Systems para criar telas mais rápido.\nAPIs com Node.js e C#, dados em PostgreSQL e AWS.\nAgentes com RAG, MCP e avaliações de prompts.\nProjetos autorais de automação e tecnologia assistiva.",
+      "summary": "Sou engenheiro de software e desenvolvo produtos desde 2022.\nNa Autocom3, criei um sistema de design para acelerar entregas. Hoje também construo agentes de IA com supervisão humana.",
       "statsLabel": "Destaques da carreira"
     },
     "en": {
@@ -176,7 +182,7 @@
       "portraitRole": "Software engineer",
       "areas": "Full Stack / Architecture / AI",
       "title": "Who I am",
-      "summary": "React and design systems for faster UI delivery.\nNode.js and C# APIs, PostgreSQL and AWS.\nAgents with RAG, MCP and prompt evaluations.\nPersonal projects in automation and assistive technology.",
+      "summary": "I’ve been building software products since 2022.\nAt Autocom3, I built a design system to speed up delivery. I also build AI agents that keep people in control.",
       "statsLabel": "Career highlights"
     },
     "stats": [
@@ -999,5 +1005,79 @@
         }
       ]
     }
+  },
+  "method": {
+    "title": {
+      "pt": "Como desenvolvo",
+      "en": "How I build"
+    },
+    "steps": [
+      {
+        "project": "falaatipica",
+        "title": {
+          "pt": "Descoberta",
+          "en": "Discovery"
+        },
+        "text": {
+          "pt": "Comecei com uma pergunta. Como pedir algo usando imagens em vez de palavras?",
+          "en": "I started with an everyday need. How can someone make a request using pictures?"
+        }
+      },
+      {
+        "project": "reoli-automator",
+        "title": {
+          "pt": "Arquitetura",
+          "en": "Architecture"
+        },
+        "text": {
+          "pt": "Separei o painel das rotinas em segundo plano para o usuário poder pausar uma execução.",
+          "en": "I separated the dashboard from background jobs so users can pause an active run."
+        }
+      },
+      {
+        "project": "propose",
+        "title": {
+          "pt": "Experiência",
+          "en": "User experience"
+        },
+        "text": {
+          "pt": "Desenhei o editor para quem cria a proposta e a apresentação para quem decide pelo celular.",
+          "en": "I designed the editor for sellers and the mobile presentation for buyers."
+        }
+      },
+      {
+        "project": "agentown",
+        "title": {
+          "pt": "Engenharia",
+          "en": "Engineering"
+        },
+        "text": {
+          "pt": "O jogo anima os personagens localmente. Só eventos relevantes acionam os agentes.",
+          "en": "The game animates characters locally. Only relevant events trigger agents."
+        }
+      },
+      {
+        "project": "remotedesk",
+        "title": {
+          "pt": "Validação",
+          "en": "Validation"
+        },
+        "text": {
+          "pt": "Testo se o aplicativo respeita os limites de acesso definidos pela pessoa no computador.",
+          "en": "I test whether the app enforces the access limits set by the person at the computer."
+        }
+      },
+      {
+        "project": "reoli-academy",
+        "title": {
+          "pt": "Operação",
+          "en": "Operations"
+        },
+        "text": {
+          "pt": "Sincronizo as versões da interface e da API para poder reverter uma publicação.",
+          "en": "I keep the interface and API versions in sync so I can roll back a release."
+        }
+      }
+    ]
   }
 }

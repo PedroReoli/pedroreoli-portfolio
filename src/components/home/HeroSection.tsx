@@ -5,6 +5,8 @@ import { interfaceContent, siteContent } from '@/data/content'
 import { useLanguage } from '@/context/LanguageContext'
 import { useRouter } from '@/context/RouterContext'
 import { useReveal } from '@/hooks/useReveal'
+import { HeroMonogram } from './HeroMonogram'
+import '@/styles/hero-scene.css'
 
 export function HeroSection() {
   const { href, language } = useLanguage()
@@ -17,42 +19,25 @@ export function HeroSection() {
 
   return (
     <section ref={ref} id={hero.id} className="hero">
-      <div className="hero__background" aria-hidden="true">
-        <div className="hero__orbit" />
-        <picture className="film-media">
-          <source
-            type="image/webp"
-            srcSet="/images/hero-bg-480.webp 480w, /images/hero-bg-640.webp 640w, /images/hero-bg-800.webp 800w, /images/hero-bg-1200.webp 1200w, /images/hero-bg-1672.webp 1672w"
-            sizes="(max-width: 760px) 100vw, min(93vw, 1320px)"
-          />
-          <img
-            ref={portraitRef}
-            src="/images/hero-bg.png"
-            alt=""
-            className="hero__background-image"
-            width="1672"
-            height="941"
-            decoding="async"
-            fetchPriority="high"
-            loading="eager"
-          />
-        </picture>
-      </div>
-
+      <HeroMonogram />
       <div className="shell hero__shell">
         <div className="hero__copy">
-          <p className="hero__eyebrow">{copy.availability}</p>
+          <div className="hero-signature">
+            <picture className="film-media">
+              <source type="image/webp" sizes="110px"
+                srcSet="/images/hero-bg-120.webp 120w, /images/hero-bg-240.webp 240w, /images/hero-bg-480.webp 480w" />
+              <img ref={portraitRef} src="/images/hero-bg-240.webp" alt="" width="240" height="135"
+                decoding="async" fetchPriority="high" />
+            </picture>
+            <div>
+              <p className="hero-name">{siteContent.legalName}</p>
+              <p className="hero__eyebrow">{copy.availability}</p>
+            </div>
+          </div>
           <h1 className="hero__headline" aria-label={hero.name.accessible}>
-            {[hero.name.firstLine, hero.name.secondLine].map((word, line) => (
-              <span key={word} aria-hidden="true">
-                {Array.from(word.replaceAll(' ', '\u00a0')).map((letter, index) => (
-                  <b key={index} style={{ animationDelay: (line * 5 + index) * 35 + 'ms' }}>{letter}</b>
-                ))}
-                {line === 1 && <b className="hero__dot">.</b>}
-              </span>
-            ))}
+            <span aria-hidden="true">{hero.name.firstLine}</span>{' '}
+            <em aria-hidden="true">{hero.name.secondLine}</em><span className="hero__dot" aria-hidden="true">.</span>
           </h1>
-          <p className="hero-name">{siteContent.legalName}</p>
           <p className="hero-role">{copy.role}</p>
           <p className="hero__description">
             {copy.statement}
@@ -78,7 +63,7 @@ export function HeroSection() {
           </div>
         </div>
         <div className="hero__rail">
-          <a className="hero__scroll-indicator" data-reveal href="#sobre">
+          <a className="hero__scroll-indicator" data-reveal href={hero.actionHref}>
             <ArrowDown size={16} aria-hidden="true" />{copy.scroll}
           </a>
           <p className="hero-stack">{hero.stack}</p>
