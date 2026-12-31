@@ -53,7 +53,7 @@ try {
         await page.screenshot({path:'output/visual/'+key+'.png'})
       }
     }
-    if (width === 1366) await verifyPortrait(page)
+    if (width === 1366 || width === 412) await verifyPortrait(page)
     await page.close()
     console.log(width,height,[...errors])
   }
@@ -73,5 +73,21 @@ async function verifyPortrait(page) {
   await page.waitForTimeout(600)
   assert.deepEqual(await portrait.boundingBox(), bounds)
   assert.equal(await page.locator('#hero [data-caught], #hero[data-caught]').count(), 0)
-  assert.equal(await page.locator('.hero__background').evaluate(el => el.getAnimations({subtree: true}).length), 0)
+  assert.equal(await portrait.evaluate(el => el.getAnimations().length), 0)
+
+  // A vitrine sobe sobre a capa. O retrato em si permanece estático.
+  const projects = page.locator('.spotlight')
+  const initial = await projects.boundingBox()
+  const scroll = async top => page.evaluate(async y => {
+    window.scrollTo({ top: y, behavior: 'instant' })
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+  }, top)
+  await scroll(initial.y * .45)
+  const rise = initial.y - (await projects.boundingBox()).y
+  assert.ok(rise > 0 && bounds.y - (await portrait.boundingBox()).y < rise * .5, 'Parallax na entrada de Projetos')
+  await scroll(0)
+  assert.ok(Math.abs((await portrait.boundingBox()).y - bounds.y) < 1, 'A capa retorna ao ponto inicial')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await scroll(initial.y * .45)
+  assert.ok(Math.abs(bounds.y - (await portrait.boundingBox()).y - await page.evaluate(() => scrollY)) < 1)
 }
