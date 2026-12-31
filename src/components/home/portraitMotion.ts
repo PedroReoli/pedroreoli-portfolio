@@ -1,95 +1,25 @@
-type Point = { x: number; y: number }
-type Brush = CanvasRenderingContext2D
+import { ease, expressions, look } from './portraitFace'
+import { adjustGlasses, catchPointer } from './portraitHand'
 
-// Coordenadas da foto aprovada, no espaço de 960 × 960. A pálpebra fica fixa.
-const eyes = [
-  { x: 358, y: 337, lid: new Path2D('M328 346 Q350 320 385 339 Q364 351 328 346') },
-  { x: 508, y: 320, lid: new Path2D('M477 330 Q500 303 536 322 Q513 334 477 330') },
-]
-
-function gaze(ctx: Brush, picture: HTMLImageElement, target: Point) {
-  const dx = target.x - 433, dy = target.y - 329
-  const distance = Math.hypot(dx, dy, 220)
-  const ratio = picture.naturalWidth / 960
-  for (const eye of eyes) {
-    ctx.save()
-    ctx.clip(eye.lid)
-    const gradient = ctx.createRadialGradient(eye.x, eye.y + 7, 1, eye.x, eye.y + 7, 32)
-    gradient.addColorStop(0, '#e8c5ad')
-    gradient.addColorStop(.64, '#b28c79')
-    gradient.addColorStop(1, '#603831')
-    ctx.fillStyle = gradient
-    ctx.fillRect(eye.x - 32, eye.y - 16, 64, 32)
-    ctx.translate(eye.x + 11 * dx / distance, eye.y + 5 * dy / distance)
-    ctx.beginPath()
-    ctx.arc(0, 0, 14, 0, 2 * Math.PI)
-    ctx.clip()
-    ctx.drawImage(picture, (eye.x - 15) * ratio, (eye.y - 15) * ratio, 30 * ratio, 30 * ratio, -15, -15, 30, 30)
-    ctx.restore()
-  }
-}
-
-const silhouette = new Path2D(`M136 237 Q121 222 159 195 L235 133 Q252 117 319 116
-L403 79 Q418 69 445 80 L631 193 Q681 218 663 297 L653 332 L684 524
-Q695 573 768 633 L1254 1090 V1254 H905 L673 859 L501 686
-Q355 594 312 493 L136 299 Q111 268 136 237 Z
-M197 238 Q239 225 278 201 L363 202 Q344 218 316 309 Q278 274 197 238 Z`)
-const arrow = new Path2D('M0 0 L2 45 L13 34 L23 54 L33 49 L23 30 L40 29 Z')
-const ease = (value: number) => {
-  const t = Math.max(0, Math.min(1, value))
-  return t * t * (3 - 2 * t)
-}
-const mix = (a: Point, b: Point, t: number) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t })
-
-function catchPointer(ctx: Brush, picture: HTMLImageElement, hand: HTMLImageElement, contact: Point, pointer: Point, ms: number) {
-  const rest = { x: 882, y: 816 }
-  const pull = ease((ms - 240) / 285)
-  const flick = ease((ms - 610) / 155)
-  const flight = ease((ms - 710) / 330)
-  const grip = { x: contact.x + 33, y: contact.y + 32 }
-  const pinch = mix(mix(grip, { x: 630, y: 555 }, pull), { x: 568, y: 398 }, flick)
-  const fingers = mix(mix(rest, pinch, ease(ms / 240)), rest, ease((ms - 800) / 385))
-  const caught = ms >= 240 && ms < 1040
-  if (caught) {
-    const tip = mix({ x: pinch.x - 33, y: pinch.y - 32 }, pointer, flight)
-    tip.y -= 156 * Math.sin(Math.PI * flight)
-    gaze(ctx, picture, tip)
-    ctx.save()
-    ctx.translate(tip.x, tip.y)
-    ctx.rotate(-.38 * pull * (1 - flight))
-    ctx.scale(1 - flight * .28, 1 - flight * .28)
-    ctx.strokeStyle = '#120e09'
-    ctx.lineWidth = 5
-    ctx.lineJoin = 'round'
-    ctx.stroke(arrow)
-    ctx.fillStyle = 'white'
-    ctx.fill(arrow)
-    ctx.restore()
-  } else gaze(ctx, picture, pointer)
-  // O cotovelo guia a rotação. A ponta dos dedos é o pivô do lançamento.
-  ctx.save()
-  ctx.translate(fingers.x, fingers.y)
-  ctx.rotate(Math.atan2(955 - fingers.y, 926 - fingers.x) - .86)
-  const scale = .55 + .06 * pull
-  ctx.scale(scale, scale)
-  ctx.translate(-146, -238)
-  ctx.clip(silhouette, 'evenodd')
-  ctx.drawImage(hand, 0, 0, 1254, 1254)
-  ctx.restore()
-  return caught
-}
+type Gesture = 'catch' | 'glasses' | 'wink' | 'blink' | 'nod' | 'idle'
+const duration = { catch: 1430, glasses: 860, wink: 730, blink: 202, nod: 550, idle: 1400 }
+const center = { x: 433, y: 329 }
+const neutral = { x: 0, y: 0 }
 
 export function followPointer(canvas: HTMLCanvasElement, picture: HTMLImageElement) {
-  const ctx = canvas.getContext('2d')
-  const hero = canvas.closest<HTMLElement>('.hero')
-  if (!ctx || !hero) return
+  const context = canvas.getContext('2d')
+  const section = canvas.closest<HTMLElement>('.hero')
+  if (!context || !section) return
+  const ctx = context, hero = section
   const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
-  const hand = new Image()
-  let ready = false, painted = false
-  let start = 0, frame = 0, timeout = 0, cooldown = 0
-  let armed = true
-  let pointer = { x: 433, y: 329 }, contact = pointer
+  const hand = new Image(), expression = new Image()
+  let face: ReturnType<typeof expressions> | undefined
+  let ready = false, visible = false, visited = false, armed = true, repeat = false
+  let start = 0, frame = 0, timeout = 0, cooldown = 0, idle = 0, settle = 0
+  let gesture: Gesture | undefined
+  let pointer = center, contact = center, direction = neutral, target = neutral
   const enter = performance.now() + 1700
+  const active = () => visible && !document.hidden && motion.matches
   const restore = () => {
     ctx.clearRect(0, 0, 960, 960)
     ctx.drawImage(picture, 0, 0, 960, 960)
@@ -97,75 +27,154 @@ export function followPointer(canvas: HTMLCanvasElement, picture: HTMLImageEleme
   const reset = () => {
     cancelAnimationFrame(frame)
     clearTimeout(timeout)
-    frame = start = 0
-    hero.removeAttribute('data-caught')
-    if (painted) restore()
-    painted = false
-  }
-  const draw = (now: number) => {
+    clearTimeout(settle)
+    clearTimeout(idle)
     frame = 0
-    painted = true
-    if (!start) {
-      gaze(ctx, picture, pointer)
-      return
-    }
+    gesture = undefined
+    target = direction = neutral
+    hero.removeAttribute('data-caught')
+    canvas.style.removeProperty('rotate')
+    canvas.style.removeProperty('scale')
     restore()
-    if (now - start >= 1185) {
-      gaze(ctx, picture, pointer)
-      hero.removeAttribute('data-caught')
-      clearTimeout(timeout)
-      start = 0
-      return
-    }
-    hero.toggleAttribute('data-caught', catchPointer(ctx, picture, hand, contact, pointer, now - start))
-    frame = requestAnimationFrame(draw)
   }
-  const move = (event: PointerEvent) => {
-    if (event.pointerType !== 'mouse' || event.buttons || !motion.matches || !(event.target instanceof Element)
-      || !hero.contains(event.target) || event.target.closest('button,a,dialog,input')) {
-      if (frame || start || painted) reset()
+  function wake() {
+    if (!frame && active()) frame = requestAnimationFrame(draw)
+  }
+  function play(next: Gesture) {
+    if (!active()) return
+    clearTimeout(timeout)
+    start = performance.now()
+    gesture = next
+    if (next === 'catch') {
+      armed = false
+      contact = pointer
+      cooldown = start + 3500
+      timeout = window.setTimeout(reset, 1600)
+    }
+    wake()
+  }
+  function scheduleIdle() {
+    clearTimeout(idle)
+    if (!active()) return
+    idle = window.setTimeout(() => {
+      if (!gesture && face) play(Math.random() < .28 ? 'idle' : 'blink')
+      scheduleIdle()
+    }, 4300 + Math.random() * 4500)
+  }
+  function draw(now: number) {
+    frame = 0
+    if (!active()) return
+    const ms = Math.max(0, now - start)
+    if (gesture && ms >= duration[gesture]) {
+      if (gesture === 'catch') repeat = !repeat
+      gesture = undefined
+      clearTimeout(timeout)
+    }
+    const catching = gesture === 'catch'
+    const wink = gesture === 'wink'
+    const glance = gesture === 'idle'
+    const smile = catching ? ease((ms - 390) / 230) - ease((ms - 1020) / 390)
+      : wink ? Math.sin(Math.PI * ms / duration.wink) : 0
+    const blinkTime = glance ? ms - 800 : wink ? (ms - 95) / 1.6 : ms
+    const blink = wink || glance || gesture === 'blink'
+      ? ease(blinkTime / 72) - ease((blinkTime - 98) / 103) : 0
+    const aim = glance ? { x: -.45 * Math.sin(ms * Math.PI / duration.idle), y: .16 }
+      : catching ? { x: .46 * smile, y: .52 * smile } : target
+    const moving = Math.hypot(aim.x - direction.x, aim.y - direction.y) > .012
+    direction = moving ? { x: direction.x + (aim.x - direction.x) * .24, y: direction.y + (aim.y - direction.y) * .24 } : aim
+    const breath = glance ? Math.sin(ms / duration.idle * Math.PI) * .006 : 0
+    const nod = gesture === 'nod' ? Math.sin(ms / duration.nod * Math.PI) : 0
+    canvas.style.rotate = (direction.x * 1.45 - smile * 1.3 + nod * 1.5) + 'deg'
+    canvas.style.scale = String(1 + breath - .018 * nod - .013 * Math.max(0, -direction.y))
+    restore()
+    look(ctx, picture, direction)
+    if (face) {
+      face.left(ctx, blink)
+      face.right(ctx, wink ? 0 : blink)
+      face.smile(ctx, smile)
+      face.brow(ctx, catching ? ease(ms / 200) - ease((ms - 420) / 300) : smile)
+    }
+    if (gesture === 'glasses') adjustGlasses(ctx, hand, ms)
+    const caught = catching && catchPointer(ctx, hand, contact, pointer, ms, repeat)
+    hero.toggleAttribute('data-caught', caught)
+    if (gesture || moving) wake()
+  }
+  function locate(event: MouseEvent) {
+    const rect = canvas.getBoundingClientRect()
+    return { x: (event.clientX - rect.left) * 960 / rect.width, y: (event.clientY - rect.top) * 960 / rect.height }
+  }
+  function move(event: PointerEvent) {
+    if (!active() || event.pointerType !== 'mouse' || event.buttons) return
+    if (!(event.target instanceof Element) || !hero.contains(event.target) || event.target.closest('button,a,dialog,input')) {
+      if (gesture === 'catch' || gesture === 'glasses') reset()
+      if (target !== neutral) { target = neutral; wake() }
       armed = true
       return
     }
-    const rect = canvas.getBoundingClientRect()
-    if (!rect.width) return
-    pointer = { x: (event.clientX - rect.left) * 960 / rect.width, y: (event.clientY - rect.top) * 960 / rect.height }
+    pointer = locate(event)
+    const dx = pointer.x - center.x, dy = pointer.y - center.y
     const distance = Math.hypot(pointer.x - 439, pointer.y - 379)
     if (distance > 285) {
-      if (start) reset()
+      if (gesture === 'catch') reset()
       armed = true
     }
+    const length = Math.hypot(dx, dy, 420)
+    target = { x: dx / length, y: dy / length }
     const now = performance.now()
-    if (start && now - start < 240) contact = pointer
-    if (!start && armed && ready && distance < 165 && now > enter && now > cooldown) {
-      start = now
-      contact = pointer
-      armed = false
-      cooldown = now + 3400
-      timeout = window.setTimeout(reset, 1350)
+    if (gesture === 'catch' && now - start < 370) contact = pointer
+    if (armed && ready && now > enter && now > cooldown && gesture !== 'glasses') {
+      if (Math.hypot(pointer.x - 573, pointer.y - 303) < 36) {
+        play('glasses')
+        cooldown = now + 1500
+      } else if (distance < 162) play('catch')
     }
-    if (!frame) frame = requestAnimationFrame(draw)
+    clearTimeout(settle)
+    settle = window.setTimeout(() => { target = neutral; wake() }, 1500)
+    scheduleIdle()
+    wake()
   }
   ctx.save()
   ctx.scale(canvas.width / 960, canvas.height / 960)
   const configure = () => {
     reset()
-    if (motion.matches && !hand.src) {
+    if (!active()) return
+    if (!hand.src) {
       hand.src = '/images/hand.webp'
-      hand.decode().then(() => { ready = true }).catch(() => { /* O olhar funciona sem a mão. */ })
+      hand.decode().then(() => { ready = true }).catch(() => {})
+      expression.src = '/images/expression.webp'
+      expression.decode().then(() => { face = expressions(expression) }).catch(() => {})
     }
+    if (visited && performance.now() > enter) play('nod')
+    visited = true
+    scheduleIdle()
   }
-  configure()
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    configure()
+  })
+  observer.observe(canvas)
   const events = new AbortController()
   const options = { signal: events.signal, passive: true }
   motion.addEventListener('change', configure, options)
   window.addEventListener('pointermove', move, options)
-  for (const type of ['blur', 'scroll', 'resize', 'pointerdown', 'pointercancel', 'keydown', 'pagehide']) {
+  hero.addEventListener('click', event => {
+    if (!active() || !face || !event.detail || (event.target as Element).closest('a,button')) return
+    const p = locate(event)
+    if (Math.hypot(p.x - 458, p.y - 357) < 248) play('wink')
+  }, options)
+  window.addEventListener('scroll', () => {
+    if (!active()) return
+    if (gesture === 'catch' || gesture === 'glasses') reset()
+    target = { x: 0, y: Math.min(.72, scrollY / 320) }
+    wake()
+  }, options)
+  for (const type of ['blur', 'resize', 'pointerdown', 'pointercancel', 'keydown', 'pagehide']) {
     window.addEventListener(type, reset, options)
   }
-  document.addEventListener('visibilitychange', reset, options)
+  document.addEventListener('visibilitychange', configure, options)
   document.documentElement.addEventListener('pointerleave', reset, options)
   return () => {
+    observer.disconnect()
     events.abort()
     reset()
     ctx.restore()

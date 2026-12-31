@@ -32,7 +32,7 @@ export function HeroMonogram() {
       const image = await loadPortrait(layer)
       if (!image || cancelled) return
       setPhoto(true)
-      if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return
+      if (typeof IntersectionObserver === 'undefined' || !matchMedia('(hover: hover) and (pointer: fine)').matches) return
       try {
         const { followPointer } = await import('./portraitMotion')
         if (!cancelled) stop = followPointer(layer, image)
