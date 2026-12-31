@@ -56,7 +56,7 @@ function launch(ctx: Brush, tip: Point, flight: number, tilt: number) {
 const rest = { x: 904, y: 864 }
 export function adjustGlasses(ctx: Brush, hand: HTMLImageElement, ms: number) {
   const reach = ease(ms / 325) - ease((ms - 505) / 355)
-  drawHand(ctx, hand, mix(rest, { x: 567, y: 306 - 12 * ease((ms - 325) / 160) }, reach), .64, .47)
+  drawHand(ctx, hand, mix(rest, { x: 561, y: 303 - 14 * ease((ms - 325) / 160) }, reach), .64, .47)
 }
 
 export function catchPointer(ctx: Brush, hand: HTMLImageElement, contact: Point, pointer: Point, ms: number, repeat: boolean) {

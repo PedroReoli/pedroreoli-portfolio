@@ -14,6 +14,7 @@ export function followPointer(canvas: HTMLCanvasElement, picture: HTMLImageEleme
   const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
   const hand = new Image(), expression = new Image()
   let face: ReturnType<typeof expressions> | undefined
+  let fullFrame = false
   let ready = false, visible = false, visited = false, armed = true, repeat = false
   let start = 0, frame = 0, timeout = 0, cooldown = 0, idle = 0, settle = 0
   let gesture: Gesture | undefined
@@ -86,7 +87,13 @@ export function followPointer(canvas: HTMLCanvasElement, picture: HTMLImageEleme
     const nod = gesture === 'nod' ? Math.sin(ms / duration.nod * Math.PI) : 0
     canvas.style.rotate = (direction.x * 1.45 - smile * 1.3 + nod * 1.5) + 'deg'
     canvas.style.scale = String(1 + breath - .018 * nod - .013 * Math.max(0, -direction.y))
-    restore()
+    // No acompanhamento normal, atualiza somente a área dos olhos.
+    if (gesture || fullFrame) restore()
+    else {
+      const ratio = picture.naturalWidth / 960
+      ctx.drawImage(picture, 320 * ratio, 300 * ratio, 230 * ratio, 60 * ratio, 320, 300, 230, 60)
+    }
+    fullFrame = Boolean(gesture)
     look(ctx, picture, direction)
     if (face) {
       face.left(ctx, blink)
@@ -158,19 +165,22 @@ export function followPointer(canvas: HTMLCanvasElement, picture: HTMLImageEleme
   motion.addEventListener('change', configure, options)
   window.addEventListener('pointermove', move, options)
   hero.addEventListener('click', event => {
-    if (!active() || !face || !event.detail || (event.target as Element).closest('a,button')) return
+    if (!active() || !face || !event.detail || !(event.target instanceof Element) || event.target.closest('a,button')) return
+    scheduleIdle()
     const p = locate(event)
     if (Math.hypot(p.x - 458, p.y - 357) < 248) play('wink')
   }, options)
   window.addEventListener('scroll', () => {
     if (!active()) return
     if (gesture === 'catch' || gesture === 'glasses') reset()
+    scheduleIdle()
     target = { x: 0, y: Math.min(.72, scrollY / 320) }
     wake()
   }, options)
   for (const type of ['blur', 'resize', 'pointerdown', 'pointercancel', 'keydown', 'pagehide']) {
     window.addEventListener(type, reset, options)
   }
+  window.addEventListener('focus', scheduleIdle, options)
   document.addEventListener('visibilitychange', configure, options)
   document.documentElement.addEventListener('pointerleave', reset, options)
   return () => {
