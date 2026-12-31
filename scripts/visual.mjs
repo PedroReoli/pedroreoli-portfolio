@@ -21,6 +21,13 @@ try {
     for (const path of ['/', '/projetos', '/curriculo', '/midia-blog', '/en', ...cases]) {
       await page.goto('https://portfolio.test'+path)
       await page.evaluate(()=>document.fonts.ready)
+      if (path === '/' || path === '/en') {
+        const gap = await page.evaluate(() => {
+          const last = document.querySelector('#metodo li:last-child').getBoundingClientRect()
+          return document.querySelector('#proposito').getBoundingClientRect().top - last.bottom
+        })
+        if (gap < -1) errors.add(width + path + ' método invade a seção seguinte')
+      }
       const sections = path==='/' ? ['#hero','#sobre','#projetos-selecionados','#stack','#experiencia','#metodo'] : ['h1']
       for (const selector of sections) {
         const section = page.locator(selector).first()
