@@ -30,6 +30,10 @@ try {
         const overflow = await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
         if (overflow>1) errors.add(key+' excede a largura em '+overflow+'px')
         if (selector==='#hero') {
+          const portrait = page.locator('[data-portrait] .hero-portrait')
+          await portrait.waitFor({ state: 'visible', timeout: 5000 })
+          const photo = await portrait.evaluate(el => [el.width, getComputedStyle(el).animationName, getComputedStyle(el).opacity])
+          assert.deepEqual(photo, [width < 761 ? 480 : 960, 'none', '1'])
           const bottom = await page.locator('.hero__actions-group').evaluate(e=>e.getBoundingClientRect().bottom)
           if (bottom>height) errors.add(key+' ações abaixo da dobra')
         }
