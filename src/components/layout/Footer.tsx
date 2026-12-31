@@ -4,10 +4,12 @@ import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import { interfaceContent, siteContent } from '@/data/content'
 import { useLanguage } from '@/context/LanguageContext'
 import { useReveal } from '@/hooks/useReveal'
+import labels from '@content/labels.json'
 import { Icon } from '@/components/common/SiteIcon'
+import '@/styles/footer.css'
 
 export function Footer({ embedded = false }: { embedded?: boolean } = {}) {
-  const { language } = useLanguage()
+  const { language, href } = useLanguage()
   const ref = useRef<HTMLElement>(null)
   const footer = interfaceContent.footer
   const copy = footer[language]
@@ -22,14 +24,22 @@ export function Footer({ embedded = false }: { embedded?: boolean } = {}) {
           <p>{siteContent.profile.address.locality} / {siteContent.profile.address.country}</p>
         </div>
 
-        <div className="contact-section__main" data-reveal data-reveal-delay="55">
-          <p className="contact-section__prompt">{copy.prompt}</p>
-          <a className="contact-section__headline" href={footer.ctaHref}>
-            <span>{copy.ctaFirst}</span>
-            <em>{copy.ctaSecond}</em>
-            <ArrowUpRight aria-hidden="true" />
-          </a>
-          <p className="contact-section__description">{copy.description}</p>
+        <div className="contact-intro">
+          <div className="contact-section__main" data-reveal data-reveal-delay="55">
+            <p className="contact-section__prompt">{copy.prompt}</p>
+            <a className="contact-section__headline" href={footer.ctaHref}>
+              <span>{copy.ctaFirst}</span>
+              <em>{copy.ctaSecond}</em>
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+            <p className="contact-section__description">{copy.description}</p>
+          </div>
+          <div className="contact-resume" data-reveal data-reveal-delay="95">
+            <a href={href('/curriculo')}>
+              {labels.resumeLink[language]} <ArrowUpRight aria-hidden="true" size={20} />
+            </a>
+            <ResumeDownloads />
+          </div>
         </div>
 
         <nav className="contact-grid" aria-label={copy.linksLabel}>
@@ -53,7 +63,6 @@ export function Footer({ embedded = false }: { embedded?: boolean } = {}) {
             </a>
           ))}
         </nav>
-        <ResumeDownloads />
 
         <div className="contact-section__bottom" data-reveal data-reveal-delay="110">
           <p>© {new Date().getFullYear()} {siteContent.legalName}</p>

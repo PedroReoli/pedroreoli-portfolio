@@ -1,4 +1,7 @@
 import { describe, it, expect } from 'vitest'
+import { render } from '@testing-library/react'
+import { LanguageProvider } from '@/context/LanguageContext'
+import { Footer } from '@/components/layout/Footer'
 import { homeContent } from '../data/content'
 import { renderHome, sectionIds } from './home-fixture'
 
@@ -26,4 +29,14 @@ describe('Home: leitura em fluxo normal substitui painéis sincronizados', () =>
     expect(container.querySelectorAll('.contact-grid a')).toHaveLength(3)
     expect(container.querySelectorAll('footer a[download]')).toHaveLength(2)
   })
+})
+
+
+it.each(['', '/en'])('agrupa no rodapé a leitura e os dois PDFs em %s', prefix => {
+  const { container } = render(<LanguageProvider initialPath={prefix + '/'}><Footer /></LanguageProvider>)
+  const resume = container.querySelector('.contact-resume')!
+  expect(resume.querySelector('a')).toHaveAttribute('href', prefix + '/curriculo')
+  const downloads = Array.from(resume.querySelectorAll('a[download]'))
+  expect(downloads.map(link => link.getAttribute('href')?.split('-').at(-1))).toEqual(['PT.pdf', 'EN.pdf'])
+  expect(downloads[prefix ? 1 : 0]).toHaveClass('resume-page__button--primary')
 })
