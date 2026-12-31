@@ -10,10 +10,10 @@ function loadPortrait(canvas: HTMLCanvasElement) {
     const side = image.naturalHeight
     canvas.width = canvas.height = side
     const context = canvas.getContext('2d')
-    if (!context) return false
+    if (!context) return null
     context.drawImage(image, 0, 0)
-    return true
-  }).catch(() => false)
+    return image
+  }).catch(() => null)
 }
 
 export function HeroMonogram() {
@@ -25,11 +25,22 @@ export function HeroMonogram() {
     const layer = canvas.current
     if (!layer || !window.CanvasRenderingContext2D) return
     let cancelled = false
+    let stop: (() => void) | undefined
     const timer = window.setTimeout(async () => {
       const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-      if (!connection?.saveData && await loadPortrait(layer) && !cancelled) setPhoto(true)
+      if (connection?.saveData) return
+      const image = await loadPortrait(layer)
+      if (!image || cancelled) return
+      setPhoto(true)
+      if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return
+      try {
+        const { followPointer } = await import('./portraitMotion')
+        if (!cancelled) stop = followPointer(layer, image)
+      } catch {
+        // O retrato continua visível se a camada interativa não estiver disponível.
+      }
     }, 180)
-    return () => { cancelled = true; clearTimeout(timer) }
+    return () => { cancelled = true; clearTimeout(timer); stop?.() }
   }, [])
 
   useEffect(() => {

@@ -153,3 +153,7 @@
   .home .hero .hero-signature > div { flex: 0 1 auto; }
   .home .hero .hero-signature .hero__eyebrow { font-size: .7rem; }
 }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero[data-caught], .hero[data-caught] * { cursor: none; }
+  body:has(.hero[data-caught]) .context-cursor { visibility: hidden; }
+}
