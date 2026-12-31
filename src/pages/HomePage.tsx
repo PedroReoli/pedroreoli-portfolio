@@ -1,3 +1,4 @@
+import '@/styles/home-flow.css'
 import labels from '@content/labels.json'
 import { useLanguage } from '@/context/LanguageContext'
 import { SEO } from '@/components/common/SEO'
