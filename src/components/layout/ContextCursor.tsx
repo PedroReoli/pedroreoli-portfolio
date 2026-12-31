@@ -9,18 +9,10 @@ export function ContextCursor() {
     if (!ring) return
     const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
     let magnet: HTMLElement | null = null
-    let portrait: HTMLElement | null = null
-    const clearLight = () => {
-      portrait?.style.removeProperty('--light-x')
-      portrait?.style.removeProperty('--light-y')
-    }
     const reset = () => {
-      clearLight()
       ring.hidden = true
       magnet?.style.removeProperty('translate')
-      portrait?.style.removeProperty('--px')
-      portrait?.style.removeProperty('--py')
-      magnet = portrait = null
+      magnet = null
     }
     const move = (event: PointerEvent) => {
       if (!enabled.matches || event.pointerType !== 'mouse' || !(event.target instanceof Element)) return
@@ -36,19 +28,6 @@ export function ContextCursor() {
       if (magnet) {
         const box = magnet.getBoundingClientRect()
         magnet.style.translate = `${(x - box.left - box.width / 2) * .08}px ${(y - box.top - box.height / 2) * .12}px`
-      }
-      const hero = target.closest<HTMLElement>('.hero')
-      if (portrait !== hero) {
-        clearLight()
-        portrait?.style.removeProperty('--px')
-        portrait?.style.removeProperty('--py')
-        portrait = hero
-      }
-      if (hero) {
-        hero.style.setProperty('--light-x', x + 'px')
-        hero.style.setProperty('--light-y', (y - hero.getBoundingClientRect().top) + 'px')
-        hero.style.setProperty('--px', (x / innerWidth - .5) * 15 + 'px')
-        hero.style.setProperty('--py', (y / innerHeight - .5) * 10 + 'px')
       }
     }
     const configure = () => {

@@ -11,12 +11,10 @@
   mask-image: radial-gradient(ellipse 45% 58% at 74% 49%, black, transparent);
   pointer-events: none;
 }
-.hero .hero-sculpture,.hero .hero-dust { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero .hero-sculpture { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero .hero-sculpture { overflow: visible; }
-.hero .hero-dust { mask-image: radial-gradient(black 57%,transparent 72%); }
 .hero .hero-signature { display: flex; align-items: center; gap: 14px; text-align: left; }
-.hero .hero-signature .film-media { width: 54px; aspect-ratio: 1; border-radius: 50%; background: #ffbe00; }
-.hero .hero-signature img { width: 100%; height: 100%; object-fit: cover; }
+.hero .hero-signature .hero-badge { width: 54px; aspect-ratio: 1; border-radius: 50%; background: #090a0c url('/favicon.svg') center / 86% no-repeat; box-shadow: inset 0 0 0 1px #ffcb3059; }
 .hero .hero-signature .hero-name { font-weight: 600; font-size: 1rem; line-height: 1.3; margin: 0; color: var(--paper); }
 .hero .hero-signature .hero__eyebrow { font-size: .84rem; gap: 9px; color: #cacaca; margin-top: 3px; }
 .hero .hero-signature .hero__eyebrow::before { background: var(--accent); box-shadow: 0 0 10px #ffd40059; }
@@ -37,7 +35,7 @@
     background: radial-gradient(ellipse 65% 30% at 50% 25%, #312511 0%, transparent 100%), #090a0c;
   }
   .hero .hero-signature { justify-content: center; gap: 10px; }
-  .hero .hero-signature .film-media { width: 42px; }
+  .hero .hero-signature .hero-badge { width: 42px; }
   .hero .hero-signature .hero-name { font-size: .9rem; }
   .hero .hero-signature .hero__eyebrow { font-size: .78rem; }
   .hero .hero-stack { font-family: var(--font-sans); font-size: .78rem; }
@@ -63,7 +61,7 @@
   .home .hero .hero__background { width: min(40vw, 72svh); height: auto; aspect-ratio: 1; top: 56%; }
   .home .hero .hero__copy { text-align: left; width: 56%; }
   .home .hero .hero-signature { justify-content: start; }
-  .home .hero .hero-signature .film-media { width: 35px; }
+  .home .hero .hero-signature .hero-badge { width: 35px; }
   .home .hero .hero-signature .hero-name { font-size: .8rem; }
   .home .hero .hero-signature .hero__eyebrow { font-size: .72rem; margin: 0; }
   .home .hero .hero__description { font-size: .8rem; margin: 1.8svh 0; }
@@ -96,64 +94,21 @@
 @media(orientation:landscape) and (max-height:550px) {
   .home .hero .hero__headline { margin-block: 1.2svh; font-size: min(8vw,11svh); }
 }
-.hero-mark { transform-origin: 0 0; }
 .portrait-sun, .hero-portrait {
+  height: auto;
   position: absolute;
   inset: 12% 13% auto;
   width: 74%;
   aspect-ratio: 1;
   pointer-events: none;
   border-radius: 50%;
-  opacity: 0;
 }
 .portrait-sun {
   inset: 17% 16% auto;
   width: 68%;
   background: radial-gradient(circle at 33% 25%, #ffdf58, #ffbf00 57%, #ed8e00);
 }
-[data-portrait] .portrait-sun { opacity: 1; }
-[data-portrait] .hero-mark { opacity: 0; }
-[data-portrait] .hero-portrait { opacity: 1; }
-@media(prefers-reduced-motion:no-preference) {
-  [data-portrait] .portrait-sun {
-    animation: sun-rise .55s .96s ease-out backwards;
-    translate: calc(var(--px, 0px) * -.5) calc(var(--py, 0px) * -.5);
-    transition: translate .55s ease-out;
-  }
-  @keyframes sun-rise {
-    from { opacity: 0; transform: scale(.65); }
-    to { opacity: 1; transform: scale(1); }
-  }
-  [data-portrait] .hero-mark { animation: logo-exit .45s .82s ease-in backwards; }
-  [data-portrait] .hero-portrait {
-    animation: portrait-turn .62s 1.05s cubic-bezier(.17,.87,.26,1.08) backwards;
-    translate: var(--px, 0px) var(--py, 0px);
-    transition: translate .4s ease-out;
-  }
-  @keyframes logo-exit {
-    from { transform: scale(1); opacity: 1; }
-    to { transform: rotate(-16deg) scale(.6); opacity: 0; }
-  }
-  @keyframes portrait-turn {
-    from { opacity: 0; transform: perspective(900px) rotateY(-75deg) scale(.7); }
-    to { opacity: 1; transform: perspective(900px) rotateY(0deg); }
-  }
-}
-
-/* A foto e a assinatura trocam de lugar sem duplicar o retrato. */
-.hero [data-portrait] + .hero__shell .hero-signature .film-media {
-  background: #090a0c url('/favicon.svg') center / 86% no-repeat;
-  box-shadow: inset 0 0 0 1px #ffcb3059;
-}
-.hero [data-portrait] + .hero__shell .hero-signature img { opacity: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .hero [data-portrait] + .hero__shell .hero-signature img { transition: opacity .35s 1.12s; }
-}
 @media (max-width: 360px) and (orientation: portrait) {
   .home .hero .hero-signature > div { flex: 0 1 auto; }
   .home .hero .hero-signature .hero__eyebrow { font-size: .7rem; }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hero[data-caught], .hero[data-caught] * { cursor: none; }
-  body:has(.hero[data-caught]) .context-cursor { visibility: hidden; }
 }

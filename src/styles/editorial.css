@@ -45,7 +45,6 @@
   ::view-transition-old(root) { animation: leave-page .26s ease-in both; }
   ::view-transition-new(root) { animation: enter-page .46s cubic-bezier(.2,.75,.2,1) both; }
   @supports (animation-timeline: view()) {
-    .hero__background { animation: portrait-depth linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
     .site-header::after {
       content: ''; position: fixed; inset: 0 0 auto; height: 2px; background: var(--accent);
       transform-origin: left; animation: progress linear both; animation-timeline: scroll(root);
@@ -53,21 +52,10 @@
   }
 }
 @keyframes progress { from { scale: 0 1; } to { scale: 1; } }
-@keyframes portrait-depth { to { scale: 1.12; opacity: .2; } }
 @keyframes enter-page { from { opacity: 0; transform: translateY(24px); } }
 @keyframes leave-page { to { opacity: 0; transform: translateY(-12px); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hero::before {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    content: '';
-    pointer-events: none;
-    background: radial-gradient(340px at var(--light-x, -400px) var(--light-y, -400px), #ffc90012, transparent);
-  }
 }
 .app-footer .contact-section {
   background: radial-gradient(ellipse at 80% 70%,#202128,transparent 66%),#0a0b0e;

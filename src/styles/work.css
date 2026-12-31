@@ -47,7 +47,7 @@
   @supports (timeline-scope: --products) and (animation-timeline: view()) {
     .home { timeline-scope: --products; }
     .spotlight { view-timeline: --products; }
-    .home > .hero:not(:has(:focus-visible)) > :is(.hero__shell,.hero__background) {
+    .home > .hero:not(:has(:focus-visible)) > .hero__shell {
       animation: cover-recede linear both;
       animation-timeline: --products;
       animation-range: entry 0% entry 100%;
@@ -57,10 +57,9 @@
       animation-timeline: --products;
       animation-range: entry 60% entry 100%;
     }
-    .hero__background { --recede: 94svh; }
     @keyframes cover-recede {
       from { translate: 0 0; opacity: 1; }
-      to { translate: 0 var(--recede,81svh); opacity: .12; }
+      to { translate: 0 81svh; opacity: .12; }
     }
     @keyframes surface-rise {
       from { border-radius: clamp(24px,4vw,64px) clamp(24px,4vw,64px) 0 0; }

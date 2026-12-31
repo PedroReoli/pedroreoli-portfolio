@@ -5,7 +5,6 @@ import { interfaceContent, siteContent } from '@/data/content'
 import { useLanguage } from '@/context/LanguageContext'
 import { useRouter } from '@/context/RouterContext'
 import { useReveal } from '@/hooks/useReveal'
-import { HeroMonogram } from './HeroMonogram'
 import '@/styles/hero-scene.css'
 
 export function HeroSection() {
@@ -19,16 +18,39 @@ export function HeroSection() {
 
   return (
     <section ref={ref} id={hero.id} className="hero">
-      <HeroMonogram />
+      <div className="hero__background">
+        <svg className="hero-sculpture" aria-hidden="true" viewBox="-70 -70 140 140" focusable="false">
+          <defs>
+            <linearGradient id="wire">
+              <stop stopColor="#e6b13c" stopOpacity=".02" /><stop offset=".56" stopColor="#ffe79e" stopOpacity=".7" />
+              <stop offset="1" stopColor="#fed660" stopOpacity=".12" />
+            </linearGradient>
+          </defs>
+          <g fill="none" strokeWidth=".18" stroke="url(#wire)">
+            <circle r="55" strokeDasharray=".24 1" />
+            <circle r="60" strokeOpacity=".35" />
+            <ellipse rx="75" ry="37" transform="rotate(-36)" />
+            <ellipse rx="75" ry="34" transform="rotate(-36)" strokeOpacity=".4" />
+            <ellipse rx="44" ry="72" transform="rotate(-46)" />
+            <path d="M-63 -41h3m-1.5 -1.5v3M59 41h3m-1.5 -1.5v3" stroke="#ffe698" />
+          </g>
+          <g fill="#ffda54">
+            <circle cx="0" cy="-55" r=".7" /><circle cx="-55" cy="0" r=".5" />
+            <circle cx="55" cy="0" r=".5" /><circle cx="0" cy="55" r=".7" />
+          </g>
+        </svg>
+        <div className="portrait-sun" aria-hidden="true" />
+        <picture>
+          <source type="image/webp" sizes="(max-width: 760px) min(60vw, 289px), min(37vw, 58svh, 548px)"
+            srcSet="/images/pedro-render-480.webp 480w, /images/pedro-render-960.webp 960w" />
+          <img ref={portraitRef} className="hero-portrait" src="/images/pedro-render-480.webp"
+            alt="Pedro Reoli" width="960" height="960" fetchPriority="high" />
+        </picture>
+      </div>
       <div className="shell hero__shell">
         <div className="hero__copy">
           <div className="hero-signature">
-            <picture className="film-media">
-              <source type="image/webp" sizes="110px"
-                srcSet="/images/hero-bg-120.webp 120w, /images/hero-bg-240.webp 240w, /images/hero-bg-480.webp 480w" />
-              <img ref={portraitRef} src="/images/hero-bg-240.webp" alt="" width="240" height="135"
-                decoding="async" fetchPriority="high" />
-            </picture>
+            <span className="hero-badge" aria-hidden="true" />
             <div>
               <p className="hero-name">{siteContent.legalName}</p>
               <p className="hero__eyebrow">{copy.availability}</p>

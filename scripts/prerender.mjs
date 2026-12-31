@@ -23,7 +23,7 @@ for (const {key, project} of routes) {
     const { path, head, body, fallback } = await render(key, language, project?.id)
     if (key !== 'notFound') pages.push(head.match(/rel="canonical" href="([^"]+)/)[1])
     const preload = key === 'home'
-      ? '<link rel="preload" as="image" type="image/webp" imagesrcset="/images/hero-bg-120.webp 120w, /images/hero-bg-240.webp 240w, /images/hero-bg-480.webp 480w" imagesizes="110px" fetchpriority="high">'
+      ? '<link rel="preload" as="image" type="image/webp" imagesrcset="/images/pedro-render-480.webp 480w, /images/pedro-render-960.webp 960w" imagesizes="(max-width: 760px) min(60vw, 289px), min(37vw, 58svh, 548px)" fetchpriority="high">'
       : body.match(/<link rel="preload" as="image"[^>]*imageSrcSet[^>]*>/i)?.[0] ?? ''
     const chunk = project && manifest['src/pages/' + (project.kind ? 'ProjectCasePage' : 'ArchiveCase') + '.tsx']
     const styles = chunk?.css?.map(file => '<link rel="stylesheet" href="/' + file + '">').join('') ?? ''
