@@ -17,8 +17,8 @@
             "en": "Production applications"
           },
           "usage": {
-            "pt": "Interfaces para portais corporativos, dashboards e produtos SaaS.",
-            "en": "Interfaces for enterprise portals, dashboards and SaaS products."
+            "pt": "Usei React para criar o editor de propostas do Propose, o portal do aluno da Reoli Academy e a interface da cidade do Agentown.",
+            "en": "I built the Propose editor, the Reoli Academy student portal and the Agentown city interface with React."
           }
         },
         {
@@ -31,8 +31,8 @@
             "en": "Production applications"
           },
           "usage": {
-            "pt": "Contratos tipados entre interfaces, componentes e APIs.",
-            "en": "Typed contracts across interfaces, components and APIs."
+            "pt": "Defino os dados que cada componente recebe e os contratos entre a interface e a API. No Propose, isso inclui a estrutura de uma proposta editável.",
+            "en": "I define component props and the contracts between the interface and the API. In Propose, that includes the structure of an editable proposal."
           }
         },
         {
@@ -45,8 +45,8 @@
             "en": "Production applications"
           },
           "usage": {
-            "pt": "Portal Unificado com mais de 120 páginas e aplicações com SSR e SSG.",
-            "en": "Unified portal with more than 120 pages and applications using SSR and SSG."
+            "pt": "Trabalhei em um portal com mais de 120 páginas. Também usei Next.js na Reoli Academy para conectar as trilhas de estudo ao painel do aluno.",
+            "en": "I worked on a portal with over 120 pages. I also used Next.js in Reoli Academy to connect learning paths to the student dashboard."
           }
         },
         {
@@ -87,8 +87,8 @@
             "en": "Production applications"
           },
           "usage": {
-            "pt": "Biblioteca de mais de 500 componentes em React e TypeScript.",
-            "en": "Library of more than 500 React and TypeScript components."
+            "pt": "Trabalhei em uma biblioteca com mais de 500 componentes em React e TypeScript, compartilhados entre as telas de um portal corporativo.",
+            "en": "I worked on a library of over 500 React and TypeScript components shared across an enterprise portal."
           }
         },
         {
@@ -101,8 +101,8 @@
             "en": "Production applications"
           },
           "usage": {
-            "pt": "Cache e carregamento de dados no Portal Unificado.",
-            "en": "Caching and data loading in the unified portal."
+            "pt": "Usei o TanStack Query para carregar dados da API e controlar o cache nas telas do portal corporativo.",
+            "en": "I used TanStack Query to fetch API data and manage caching across the enterprise portal."
           }
         },
         {
@@ -138,8 +138,8 @@
             "en": "Production applications"
           },
           "usage": {
-            "pt": "APIs e serviços em NestJS, Fastify e Express para SaaS e portais.",
-            "en": "APIs and services using NestJS, Fastify and Express for SaaS products and portals."
+            "pt": "Usei Node.js com NestJS no Propose, Fastify no RemoteDesk e Express no Agentown e na Reoli Academy.",
+            "en": "I used Node.js with NestJS for Propose, Fastify for RemoteDesk and Express for Agentown and Reoli Academy."
           }
         },
         {
@@ -152,8 +152,8 @@
             "en": "Production applications"
           },
           "usage": {
-            "pt": "Microsserviços corporativos modulares com DTOs tipados, Swagger integrado, controle de acesso por função.",
-            "en": "Enterprise modular microservices with typed DTOs, integrated Swagger, role-based access control."
+            "pt": "No Propose, organizei a API em módulos para separar propostas, clientes e permissões. Também trabalhei em microsserviços com DTOs tipados e documentação Swagger.",
+            "en": "In Propose, I split the API into modules for proposals, clients and permissions. I also worked on microservices with typed DTOs and Swagger documentation."
           }
         },
         {
@@ -180,8 +180,8 @@
             "en": "Argos-Action · Achilles"
           },
           "usage": {
-            "pt": "Fine-tuning LoRA, avaliação de modelos e automação de navegador e desktop.",
-            "en": "LoRA fine-tuning, model evaluation, and browser and desktop automation."
+            "pt": "No Argos, usei Python para treinar o adaptador LoRA e avaliar o modelo. No Reoli Automator, coordeno tarefas assíncronas de navegador com FastAPI e AsyncIO.",
+            "en": "In Argos, I used Python to train the LoRA adapter and evaluate the model. In Reoli Automator, I coordinate asynchronous browser tasks with FastAPI and AsyncIO."
           }
         },
         {
@@ -315,8 +315,8 @@
             "en": "Production applications · Achilles"
           },
           "usage": {
-            "pt": "Testes E2E de fluxos de mapeamento e administração, além de automação controlada de navegador.",
-            "en": "End-to-end tests for mapping and administration flows, plus controlled browser automation."
+            "pt": "Automatizei testes de ponta a ponta no Propose e na Reoli Academy. No Reoli Automator, uso o Playwright para controlar o navegador com autorização do usuário.",
+            "en": "I automated end-to-end tests for Propose and Reoli Academy. In Reoli Automator, I use Playwright to control the browser with the user’s permission."
           }
         },
         {
@@ -395,8 +395,8 @@
             "en": "Production applications · Argos-Action"
           },
           "usage": {
-            "pt": "Orquestração de agentes e integração de modelos com ferramentas por MCP e function calling.",
-            "en": "Agent orchestration and model integration with tools through MCP and function calling."
+            "pt": "Criei servidores MCP para que agentes autorizados possam editar rascunhos no Propose e administrar turmas na Reoli Academy. No Agentown, uso o protocolo para coordenar equipes de agentes.",
+            "en": "I built MCP servers so authorized agents can edit drafts in Propose and manage cohorts in Reoli Academy. In Agentown, I use the protocol to coordinate teams of agents."
           }
         },
         {
@@ -423,8 +423,8 @@
             "en": "Argos-Action"
           },
           "usage": {
-            "pt": "Fine-tuning leve de Qwen2.5-1.5B-Instruct e publicação do adaptador para pesquisa.",
-            "en": "Lightweight fine-tuning of Qwen2.5-1.5B-Instruct and release of the research adapter."
+            "pt": "Ajustei o Qwen2.5-1.5B-Instruct com LoRA para propor ações na interface. Publiquei o adaptador como parte do protótipo de pesquisa Argos-Action-1.5B.",
+            "en": "I fine-tuned Qwen2.5-1.5B-Instruct with LoRA to propose UI actions. I published the adapter as part of the Argos-Action-1.5B research prototype."
           }
         },
         {
