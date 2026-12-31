@@ -45,10 +45,47 @@ try {
         await page.screenshot({path:'output/visual/'+key+'.png'})
       }
     }
+    if (width === 1366) await verifyPortrait(page)
     await page.close()
     console.log(width,height,[...errors])
   }
   assert.deepEqual([...errors],[])
 } finally {
   await browser.close()
+}
+
+async function verifyPortrait(page) {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('https://portfolio.test/')
+  await page.locator('[data-portrait]').waitFor()
+  await page.waitForTimeout(2100)
+  const portrait = page.locator('.hero-portrait')
+  const { x, y, width } = await portrait.boundingBox()
+  const move = (u, v) => page.mouse.move(x + width * u, y + width * v)
+  const eyes = () => portrait.evaluate(canvas =>
+    canvas.getContext('2d').getImageData(325, 308, 220, 45).data.join(','))
+  await move(-.1, .3)
+  await page.waitForTimeout(100)
+  const left = await eyes()
+  await move(1, .3)
+  await page.waitForTimeout(100)
+  assert.ok(left !== await eyes(), 'O olhar acompanha o mouse')
+  const caught = page.locator('.hero[data-caught]')
+  const capture = async () => {
+    await move(.46, .4)
+    await caught.waitFor({timeout: 2000})
+    assert.equal(await caught.evaluate(el => getComputedStyle(el).cursor), 'none')
+  }
+  await capture()
+  await caught.waitFor({state:'detached', timeout:1500})
+  await move(.9, .8)
+  await page.waitForTimeout(2700)
+  await capture()
+  await page.keyboard.press('Escape')
+  assert.equal(await caught.count(), 0)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await move(.1, .3)
+  await move(.46, .4)
+  await page.waitForTimeout(500)
+  assert.equal(await caught.count(), 0)
 }
