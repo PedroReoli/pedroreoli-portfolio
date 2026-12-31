@@ -28,3 +28,15 @@ it.each(['', '/en'])('liga método, tecnologias e currículo aos cases em %s', p
   const featured = projects.filter(p => p.kind).map(p => path(p.id))
   expect(links('.resume-case')).toEqual(expect.arrayContaining(featured))
 })
+
+it('sincroniza a camada do método com o foco e o ponteiro sem alterar os links', () => {
+  const { container } = render(<LanguageProvider><MethodSection /></LanguageProvider>)
+  const links = container.querySelectorAll('#metodo a')
+  const currentLayer = () => container.querySelector('.method-layer.is-active text')
+  expect(currentLayer()).toHaveTextContent('01')
+  fireEvent.focus(links[3])
+  expect(currentLayer()).toHaveTextContent('04')
+  expect(links[3].closest('li')).toHaveClass('is-current')
+  fireEvent.pointerOver(links[5], { pointerType: 'mouse' })
+  expect(currentLayer()).toHaveTextContent('06')
+})

@@ -18,13 +18,30 @@
 .method h2 em, .method .is-active, .method strong { color: var(--accent); }
 .method-intro svg {
   display: block;
-  width: min(100%, 36svh, 320px);
+  width: min(100%, 44svh, 410px);
   height: auto;
   margin-top: clamp(24px, 5vw, 68px);
-  color: #858587;
-  font: 12px ui-monospace, monospace;
+  color: #828792;
+  font: 600 15px ui-monospace, monospace;
 }
-.method .is-active use { translate: 12px 0; }
+.method-layer { transform: translateY(10px); }
+.method-layer.is-above { transform: translateY(-14px); }
+.method-layer.is-active { transform: translate(-29px,-3px); }
+.method-tint { opacity: 0; }
+.is-active .method-tint { opacity: .23; }
+.method-signal { opacity: 0; }
+.method li { position: relative; }
+.method li::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.method li.is-current::before { transform: scaleX(.18); }
+.method li.is-current :is(span, h3) { color: var(--accent); }
 .method ol { list-style: none; padding: 0; margin: 0; border-bottom: 1px solid var(--line-dark); }
 .method li a {
   padding: clamp(17px, 2vw, 32px) 0;
@@ -50,15 +67,38 @@
 .technology-cases nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
 .technology-cases a, .resume-case { min-height: 44px; color: var(--accent); }
 .technology-cases a:hover, .resume-case:hover { text-decoration: underline; text-underline-offset: 4px; }
-@media(min-width: 861px) and (prefers-reduced-motion: no-preference) {
-  .method-intro g { transition: color .24s; }
-  .method-intro use { transition: translate .32s ease-out; }
+@keyframes method-signal { to { stroke-dashoffset: -768; } }
+@keyframes method-assemble { from { translate: 0 var(--assemble); opacity: .15; } }
+@media (prefers-reduced-motion: no-preference) {
+  .method-layer { transition: color .28s, transform .55s cubic-bezier(.2,.85,.22,1.2); }
+  .method-tint { transition: opacity .35s; }
+  .method-layer.is-active .method-signal { opacity: 1; animation: method-signal 2s ease-in-out 2; }
+  .method li::before { transition: transform .48s ease-out; }
+  .method h3, .method li span { transition: color .25s; }
+  @supports (animation-timeline: view()) {
+    .method-intro svg { view-timeline-name: --layers; }
+    .method-intro svg > g {
+      animation: method-assemble linear both;
+      animation-timeline: --layers;
+      animation-range: entry 0% entry 92%;
+    }
+  }
 }
 @media(max-width: 860px) {
   .home > section.method:not(.hero) > .shell { grid-template-columns: 1fr; }
   .method-intro { display: flex; align-items: center; justify-content: space-between; position: static; }
-  .method-intro svg { width: min(30vw, 136px); margin: 0; }
+  .method-intro svg { width: min(40vw, 176px); margin: 0; }
   .home .method h2 { font-size: clamp(1.95rem, 8.3vw, 4rem); }
+}
+@media(max-width: 860px) and (min-height: 540px) {
+  .method-intro {
+    position: sticky;
+    z-index: 1;
+    top: var(--scene-top);
+    background: var(--night);
+    box-shadow: 0 -30px var(--night), 0 12px 12px -6px var(--night);
+  }
+  .method li a { scroll-margin-top: calc(var(--scene-top) + 188px); }
 }
 @media(max-width: 560px) {
   .method li a { grid-template-columns: auto 1fr; }
