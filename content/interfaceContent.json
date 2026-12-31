@@ -789,8 +789,8 @@
           "summary": "Desenvolvo portais de gestão e autoatendimento usados por mais de 20 organizações.",
           "bullets": [
             "Criei um portal com mais de 120 páginas em Next.js.",
-            "Com 500+ componentes reutilizáveis, reduzimos em até 70% o tempo para criar telas.",
-            "Otimizei o cache e a busca de dados. O tempo de carregamento caiu em até 40%.",
+            "Criei uma biblioteca com mais de 500 componentes reutilizáveis em React e TypeScript.",
+            "Reduzi requisições repetidas ao compartilhar o cache entre as telas.",
             "Implementei APIs com JWT na AWS e orquestrei 20 agentes simultâneos com MCP.",
             "Trabalhei no Autocom3 Flex com React Native e Expo."
           ]
@@ -942,8 +942,8 @@
           "summary": "I build management and self-service portals used by more than 20 organizations.",
           "bullets": [
             "Built a Next.js portal with more than 120 pages.",
-            "Our library of 500+ reusable components cut screen development time by up to 70%.",
-            "Improved caching and data fetching, cutting load times by up to 40%.",
+            "I built a library of over 500 reusable React and TypeScript components.",
+            "I reduced duplicate requests by sharing cached data between screens.",
             "Built APIs with JWT on AWS and orchestrated 20 concurrent MCP agents.",
             "Worked on Autocom3 Flex with React Native and Expo."
           ]

@@ -103,8 +103,8 @@
           "en": "React editor"
         },
         "text": {
-          "pt": "React, TypeScript e TipTap compõem as pranchetas e o texto editável. O cliente web fica na Vercel. Entre dois builds locais, reduzi em cerca de 9,2% o JavaScript inicial comprimido da rota de criação.",
-          "en": "React, TypeScript and TipTap power the canvas and rich text. Vercel hosts the web client. Across two local builds, I reduced the compressed initial JavaScript for the creation route by about 9.2%."
+          "pt": "React, TypeScript e TipTap compõem as pranchetas e o texto editável. O cliente web fica na Vercel.",
+          "en": "React, TypeScript and TipTap power the canvas and rich text. Vercel hosts the web client."
         }
       },
       {

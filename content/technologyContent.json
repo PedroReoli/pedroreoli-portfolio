@@ -13,8 +13,8 @@
           "color": "#FBBF24",
           "source": "simple-icons",
           "where": {
-            "pt": "Autocom3 · Domus",
-            "en": "Autocom3 · Domus"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Interfaces para portais corporativos, dashboards e produtos SaaS.",
@@ -27,8 +27,8 @@
           "color": "#FBBF24",
           "source": "simple-icons",
           "where": {
-            "pt": "Autocom3 · Domus",
-            "en": "Autocom3 · Domus"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Contratos tipados entre interfaces, componentes e APIs.",
@@ -41,8 +41,8 @@
           "color": "#182033",
           "source": "simple-icons",
           "where": {
-            "pt": "Autocom3 · Domus",
-            "en": "Autocom3 · Domus"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Portal Unificado com mais de 120 páginas e aplicações com SSR e SSG.",
@@ -55,8 +55,8 @@
           "color": "#FBBF24",
           "source": "simple-icons",
           "where": {
-            "pt": "SIVIS Tecnologia",
-            "en": "SIVIS Tecnologia"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Módulos de gestão corporativa complexos com RxJS, injeção de dependências e services desacoplados.",
@@ -69,8 +69,8 @@
           "color": "#FBBF24",
           "source": "simple-icons",
           "where": {
-            "pt": "Autocom3 · Domus",
-            "en": "Autocom3 · Domus"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Estilos utilitários e padrões visuais em aplicações React.",
@@ -83,12 +83,12 @@
           "color": "#182033",
           "source": "concept",
           "where": {
-            "pt": "Autocom3",
-            "en": "Autocom3"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
-            "pt": "Biblioteca de mais de 500 componentes em React e TypeScript. Até 70% menos tempo para entregar novas telas.",
-            "en": "Library of more than 500 React and TypeScript components. Up to 70% less time to ship new screens."
+            "pt": "Biblioteca de mais de 500 componentes em React e TypeScript.",
+            "en": "Library of more than 500 React and TypeScript components."
           }
         },
         {
@@ -97,12 +97,12 @@
           "color": "#FBBF24",
           "source": "concept",
           "where": {
-            "pt": "Autocom3",
-            "en": "Autocom3"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
-            "pt": "Cache e carregamento de dados no Portal Unificado. Cerca de 60% menos tráfego repetitivo e TTI abaixo de 1,2 s.",
-            "en": "Caching and data loading in the unified portal. Around 60% less redundant traffic and TTI under 1.2 s."
+            "pt": "Cache e carregamento de dados no Portal Unificado.",
+            "en": "Caching and data loading in the unified portal."
           }
         },
         {
@@ -111,8 +111,8 @@
           "source": "simple-icons",
           "color": "#FBBF24",
           "where": {
-            "pt": "Autocom3",
-            "en": "Autocom3"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Manutenção de aplicações de clientes.",
@@ -134,8 +134,8 @@
           "color": "#FBBF24",
           "source": "simple-icons",
           "where": {
-            "pt": "Domus · Autocom3",
-            "en": "Domus · Autocom3"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "APIs e serviços em NestJS, Fastify e Express para SaaS e portais.",
@@ -148,8 +148,8 @@
           "color": "#FBBF24",
           "source": "simple-icons",
           "where": {
-            "pt": "Autocom3",
-            "en": "Autocom3"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Microsserviços corporativos modulares com DTOs tipados, Swagger integrado, controle de acesso por função.",
@@ -162,12 +162,12 @@
           "color": "#FBBF24",
           "source": "simple-icons",
           "where": {
-            "pt": "Autocom3 ERP & GeoAmbiental VR",
-            "en": "Autocom3 ERP & GeoAmbiental VR"
+            "pt": "Aplicações em produção · GeoAmbiental VR",
+            "en": "Production applications · GeoAmbiental VR"
           },
           "usage": {
-            "pt": "Processamento de regras fiscais/ERP e simulação 3D em Unity com alta performance de CPU.",
-            "en": "ERP and fiscal rule execution engines plus 3D Unity simulation with high CPU throughput."
+            "pt": "Implementei regras fiscais e trabalhei com simulação 3D em Unity.",
+            "en": "I implemented tax rules and worked on 3D simulation in Unity."
           }
         },
         {
@@ -190,8 +190,8 @@
           "color": "#FBBF24",
           "source": "simple-icons",
           "where": {
-            "pt": "Autocom3 & Domus",
-            "en": "Autocom3 & Domus"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Modelagem relacional de catálogo e licenças, índices otimizados, transações ACID e consultas rápidas.",
@@ -204,8 +204,8 @@
           "color": "#FBBF24",
           "source": "concept",
           "where": {
-            "pt": "Autocom3 · Domus",
-            "en": "Autocom3 · Domus"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Modelagem, migrations e automação de relatórios com dados SQL.",
@@ -218,8 +218,8 @@
           "color": "#FBBF24",
           "source": "simple-icons",
           "where": {
-            "pt": "Domus",
-            "en": "Domus"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Proxy com roteamento, cache e retentativas.",
@@ -232,8 +232,8 @@
           "source": "concept",
           "color": "#FBBF24",
           "where": {
-            "pt": "Autocom3 · SIVIS",
-            "en": "Autocom3 · SIVIS"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Integrações de cobrança, mensageria e eventos entre serviços.",
@@ -246,8 +246,8 @@
           "source": "simple-icons",
           "color": "#FBBF24",
           "where": {
-            "pt": "Domus",
-            "en": "Domus"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Banco PostgreSQL e integrações do editor de propostas.",
@@ -260,8 +260,8 @@
           "source": "concept",
           "color": "#FBBF24",
           "where": {
-            "pt": "SIVIS",
-            "en": "SIVIS"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Modelagem de dados e consultas em módulos corporativos.",
@@ -283,8 +283,8 @@
           "color": "#FBBF24",
           "source": "brand-asset",
           "where": {
-            "pt": "Autocom3 Cloud",
-            "en": "Autocom3 Cloud"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Execução serverless acionada por eventos, webhooks assíncronos e processamento em lote sem servidores ociosos.",
@@ -297,8 +297,8 @@
           "color": "#FBBF24",
           "source": "brand-asset",
           "where": {
-            "pt": "Autocom3",
-            "en": "Autocom3"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Roteamento corporativo de endpoints, autenticação centralizada e controle de taxa (rate limiting).",
@@ -311,8 +311,8 @@
           "color": "#FBBF24",
           "source": "concept",
           "where": {
-            "pt": "AC3 Cloud · Achilles",
-            "en": "AC3 Cloud · Achilles"
+            "pt": "Aplicações em produção · Achilles",
+            "en": "Production applications · Achilles"
           },
           "usage": {
             "pt": "Testes E2E de fluxos de mapeamento e administração, além de automação controlada de navegador.",
@@ -325,8 +325,8 @@
           "color": "#FBBF24",
           "source": "simple-icons",
           "where": {
-            "pt": "Autocom3",
-            "en": "Autocom3"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Migração de aplicações desktop de Electron para Tauri.",
@@ -339,8 +339,8 @@
           "source": "simple-icons",
           "color": "#FBBF24",
           "where": {
-            "pt": "SIVIS · Autocom3",
-            "en": "SIVIS · Autocom3"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Controle de versão, revisão de PRs e trabalho em equipe.",
@@ -362,8 +362,8 @@
           "color": "#FBBF24",
           "source": "concept",
           "where": {
-            "pt": "Domus · Autocom3",
-            "en": "Domus · Autocom3"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Engenharia de prompt com Claude, GPT e Gemini, saídas estruturadas, rastreio e controle de custo e latência.",
@@ -377,8 +377,8 @@
           "color": "#FBBF24",
           "source": "concept",
           "where": {
-            "pt": "Domus",
-            "en": "Domus"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Pipelines com embeddings, chunking, reranking, banco vetorial e banco em grafo.",
@@ -391,8 +391,8 @@
           "color": "#FBBF24",
           "source": "simple-icons",
           "where": {
-            "pt": "Autocom3 · Argos-Action",
-            "en": "Autocom3 · Argos-Action"
+            "pt": "Aplicações em produção · Argos-Action",
+            "en": "Production applications · Argos-Action"
           },
           "usage": {
             "pt": "Orquestração de agentes e integração de modelos com ferramentas por MCP e function calling.",
@@ -405,8 +405,8 @@
           "color": "#FBBF24",
           "source": "concept",
           "where": {
-            "pt": "Domus · Autocom3",
-            "en": "Domus · Autocom3"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Avaliações de saídas estruturadas, testes de regressão de prompt e rastreio de ações.",
@@ -433,8 +433,8 @@
           "color": "#FBBF24",
           "source": "concept",
           "where": {
-            "pt": "Domus",
-            "en": "Domus"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Monitoramento com IA e SQL, automação de cobrança, fluxos de CRM e pedidos omnichannel.",
@@ -447,8 +447,8 @@
           "source": "concept",
           "color": "#FBBF24",
           "where": {
-            "pt": "Domus",
-            "en": "Domus"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Indexação de documentos e reordenação de resultados em buscas com RAG.",
@@ -461,8 +461,8 @@
           "source": "concept",
           "color": "#FBBF24",
           "where": {
-            "pt": "Domus · Autocom3",
-            "en": "Domus · Autocom3"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Recuperação semântica e consultas que usam relações entre registros.",
@@ -490,8 +490,8 @@
           "source": "concept",
           "color": "#FBBF24",
           "where": {
-            "pt": "Domus · Autocom3",
-            "en": "Domus · Autocom3"
+            "pt": "Aplicações em produção",
+            "en": "Production applications"
           },
           "usage": {
             "pt": "Validação de entradas e controles para o uso de ferramentas por modelos.",

@@ -122,13 +122,13 @@
       "highlights": {
         "pt": [
           "Criei um portal com mais de 120 páginas em Next.js.",
-          "Com 500+ componentes reutilizáveis, reduzimos em até 70% o tempo para criar telas.",
-          "Otimizei o cache e a busca de dados. O tempo de carregamento caiu em até 40%."
+          "Criei uma biblioteca com mais de 500 componentes reutilizáveis em React e TypeScript.",
+          "Reduzi requisições repetidas ao compartilhar o cache entre as telas."
         ],
         "en": [
           "Built a Next.js portal with more than 120 pages.",
-          "Our library of 500+ reusable components cut screen development time by up to 70%.",
-          "Improved caching and data fetching, cutting load times by up to 40%."
+          "I built a library of over 500 reusable React and TypeScript components.",
+          "I reduced duplicate requests by sharing cached data between screens."
         ]
       },
       "technologies": [
@@ -154,8 +154,8 @@
           "en": "Built portals for tax and XML workflows, self-service and B2B e-commerce, and administration with role-based access."
         },
         {
-          "pt": "Com TanStack Query, reduzi em cerca de 60% as requisições repetidas. O tempo até a interface ficar interativa ficou abaixo de 1,2 s.",
-          "en": "Used TanStack Query to cut repeated requests by about 60% and bring time to interactive below 1.2 seconds."
+          "pt": "Configurei o TanStack Query para reaproveitar respostas ao navegar entre páginas.",
+          "en": "I configured TanStack Query to reuse responses across page changes."
         },
         {
           "pt": "Orquestrei 20 agentes simultâneos com MCP, controle de custo e latência, e avaliações de saídas estruturadas com Jev.",
