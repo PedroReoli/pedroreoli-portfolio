@@ -64,6 +64,7 @@ async function verifyPortrait(page) {
   const move = (u, v) => page.mouse.move(x + width * u, y + width * v)
   const eyes = () => portrait.evaluate(canvas =>
     canvas.getContext('2d').getImageData(325, 308, 220, 45).data.join(','))
+  const neutral = await eyes()
   await move(-.1, .3)
   await page.waitForTimeout(100)
   const left = await eyes()
@@ -83,9 +84,15 @@ async function verifyPortrait(page) {
   await capture()
   await page.keyboard.press('Escape')
   assert.equal(await caught.count(), 0)
+  await page.mouse.click(x + width * .45, y + width * .44)
+  await page.waitForTimeout(215)
+  assert.ok(neutral !== await eyes(), 'O clique no rosto ativa a piscada')
+  await page.waitForTimeout(650)
+  assert.ok(neutral === await eyes(), 'O retrato volta à expressão de repouso')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await move(.1, .3)
   await move(.46, .4)
   await page.waitForTimeout(500)
   assert.equal(await caught.count(), 0)
+  assert.ok(neutral === await eyes(), 'Movimento reduzido mantém os olhos em repouso')
 }
