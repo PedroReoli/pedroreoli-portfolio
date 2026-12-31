@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ComponentType } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { monogram } from '@/components/common/monogram'
 
 function loadPortrait(canvas: HTMLCanvasElement) {
@@ -9,7 +9,9 @@ function loadPortrait(canvas: HTMLCanvasElement) {
   return image.decode().then(() => {
     const side = image.naturalHeight
     canvas.width = canvas.height = side
-    canvas.getContext('2d')?.drawImage(image, (image.naturalWidth - side) / 2, 0, side, side, 0, 0, side, side)
+    const context = canvas.getContext('2d')
+    if (!context) return false
+    context.drawImage(image, (image.naturalWidth - side) / 2, 0, side, side, 0, 0, side, side)
     return true
   }).catch(() => false)
 }
@@ -17,7 +19,6 @@ function loadPortrait(canvas: HTMLCanvasElement) {
 export function HeroMonogram() {
   const art = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const [Avatar, setAvatar] = useState<ComponentType>()
   const [photo, setPhoto] = useState(false)
 
   useEffect(() => {
@@ -26,19 +27,7 @@ export function HeroMonogram() {
     let cancelled = false
     const timer = window.setTimeout(async () => {
       const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-      const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-      try {
-        const [{ PedroAvatar }, loaded] = await Promise.all([
-          import('./PedroAvatar'),
-          connection?.saveData || still ? false : loadPortrait(layer),
-        ])
-        if (!cancelled) {
-          setPhoto(loaded)
-          setAvatar(() => PedroAvatar)
-        }
-      } catch {
-        // Se o módulo não carregar, o monograma continua visível.
-      }
+      if (!connection?.saveData && await loadPortrait(layer) && !cancelled) setPhoto(true)
     }, 180)
     return () => { cancelled = true; clearTimeout(timer) }
   }, [])
@@ -93,7 +82,7 @@ export function HeroMonogram() {
   }, [])
 
   return (
-    <div className="hero__background" ref={art} data-avatar={Avatar ? (photo ? 'intro' : 'still') : undefined}>
+    <div className="hero__background" ref={art} data-portrait={photo || undefined}>
       <canvas className="hero-dust" aria-hidden="true" />
       <svg className="hero-sculpture" aria-hidden="true" viewBox="-70 -70 140 140" focusable="false">
         <defs>
@@ -144,7 +133,6 @@ export function HeroMonogram() {
         </g>
       </svg>
       <canvas ref={canvas} className="hero-portrait" aria-hidden="true" />
-      {Avatar && <Avatar/>}
     </div>
   )
 }
