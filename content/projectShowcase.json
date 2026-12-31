@@ -471,6 +471,34 @@
         }
       },
       {
+        "src": "/portfolio-autocom3/prints-16x9/admin-licencas.webp",
+        "alt": {
+          "pt": "Painel administrativo com alertas de vencimento e licenças por família de produto",
+          "en": "Admin dashboard showing expiration alerts and licenses by product family"
+        }
+      },
+      {
+        "src": "/portfolio-autocom3/prints-16x9/admin-infra.webp",
+        "alt": {
+          "pt": "Painel de backups e progresso da migração de licenças com dados fictícios",
+          "en": "Backup coverage and license migration progress with sample data"
+        }
+      },
+      {
+        "src": "/portfolio-autocom3/prints-16x9/admin-kanban.webp",
+        "alt": {
+          "pt": "Quadro Kanban com propostas fictícias agrupadas por etapa da negociação",
+          "en": "Kanban board with sample proposals grouped by negotiation stage"
+        }
+      },
+      {
+        "src": "/portfolio-autocom3/prints-16x9/admin-detalhes.webp",
+        "alt": {
+          "pt": "Histórico de uma proposta fictícia e opções para mudar a etapa ou vincular um contrato",
+          "en": "Sample proposal history with options to change stage or link a contract"
+        }
+      },
+      {
         "src": "/portfolio-autocom3/prints-16x9/grupos-faturamento-visao-geral.png",
         "alt": {
           "pt": "Grupos de Faturamento Societários",
