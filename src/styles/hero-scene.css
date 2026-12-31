@@ -124,3 +124,17 @@
     to { opacity: 1; transform: perspective(900px) rotateY(0deg); }
   }
 }
+
+/* A foto e a assinatura trocam de lugar sem duplicar o retrato. */
+.hero [data-portrait] + .hero__shell .hero-signature .film-media {
+  background: #090a0c url('/favicon.svg') center / 86% no-repeat;
+  box-shadow: inset 0 0 0 1px #ffcb3059;
+}
+.hero [data-portrait] + .hero__shell .hero-signature img { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero [data-portrait] + .hero__shell .hero-signature img { transition: opacity .35s 1.12s; }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+  .home .hero .hero-signature > div { flex: 0 1 auto; }
+  .home .hero .hero-signature .hero__eyebrow { font-size: .7rem; }
+}
