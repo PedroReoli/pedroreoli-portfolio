@@ -1,42 +1,47 @@
-import { RefreshCw } from 'lucide-react'
-import { useLanguage } from '@/context/LanguageContext'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ComponentType } from 'react'
 import { monogram } from '@/components/common/monogram'
 
+function loadPortrait(canvas: HTMLCanvasElement) {
+  const image = new Image()
+  image.decoding = 'async'
+  image.fetchPriority = 'low'
+  image.src = innerWidth < 761 ? '/images/hero-bg-800.webp' : '/images/hero-bg-1200.webp'
+  return image.decode().then(() => {
+    const side = image.naturalHeight
+    canvas.width = canvas.height = side
+    canvas.getContext('2d')?.drawImage(image, (image.naturalWidth - side) / 2, 0, side, side, 0, 0, side, side)
+    return true
+  }).catch(() => false)
+}
+
 export function HeroMonogram() {
-  const { language } = useLanguage()
   const art = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const [portrait, setPortrait] = useState(false)
-  const [ready, setReady] = useState(false)
-  const manual = useRef(false)
+  const [Avatar, setAvatar] = useState<ComponentType>()
+  const [photo, setPhoto] = useState(false)
 
   useEffect(() => {
     const layer = canvas.current
     if (!layer || !window.CanvasRenderingContext2D) return
-    const image = new Image()
-    image.decoding = 'async'
-    image.fetchPriority = 'low'
-    image.onload = () => {
-      const ctx = layer.getContext('2d')
-      if (!ctx) return
-      const side = image.naturalHeight
-      layer.width = layer.height = side
-      ctx.drawImage(image, (image.naturalWidth - side) / 2, 0, side, side, 0, 0, side, side)
-      setReady(true)
-    }
-    image.src = innerWidth < 761 ? '/images/hero-bg-800.webp' : '/images/hero-bg-1200.webp'
-    return () => { image.onload = null }
+    let cancelled = false
+    const timer = window.setTimeout(async () => {
+      const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+      try {
+        const [{ PedroAvatar }, loaded] = await Promise.all([
+          import('./PedroAvatar'),
+          connection?.saveData || still ? false : loadPortrait(layer),
+        ])
+        if (!cancelled) {
+          setPhoto(loaded)
+          setAvatar(() => PedroAvatar)
+        }
+      } catch {
+        // Se o módulo não carregar, o monograma continua visível.
+      }
+    }, 180)
+    return () => { cancelled = true; clearTimeout(timer) }
   }, [])
-
-  useEffect(() => {
-    if (!ready || manual.current) return
-    const timer = window.setTimeout(() => {
-      if (!manual.current && !art.current?.matches(":focus-within") && !document.hidden && scrollY < innerHeight * .2 &&
-          matchMedia('(prefers-reduced-motion: no-preference)').matches) setPortrait(true)
-    }, 3500)
-    return () => clearTimeout(timer)
-  }, [ready])
 
   useEffect(() => {
     const host = art.current
@@ -88,7 +93,7 @@ export function HeroMonogram() {
   }, [])
 
   return (
-    <div className="hero__background" ref={art} data-portrait={portrait}>
+    <div className="hero__background" ref={art} data-avatar={Avatar ? (photo ? 'intro' : 'still') : undefined}>
       <canvas className="hero-dust" aria-hidden="true" />
       <svg className="hero-sculpture" aria-hidden="true" viewBox="-70 -70 140 140" focusable="false">
         <defs>
@@ -139,14 +144,7 @@ export function HeroMonogram() {
         </g>
       </svg>
       <canvas ref={canvas} className="hero-portrait" aria-hidden="true" />
-      {ready && <button className="hero-flip" type="button" onClick={() => {
-        manual.current = true
-        setPortrait(value => !value)
-      }}>
-        <span><RefreshCw size={15} aria-hidden="true"/>
-          {portrait ? (language === 'pt' ? 'Ver monograma' : 'Show monogram') : (language === 'pt' ? 'Ver foto' : 'Show photo')}
-        </span>
-      </button>}
+      {Avatar && <Avatar/>}
     </div>
   )
 }
