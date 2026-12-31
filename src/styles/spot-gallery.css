@@ -1,0 +1,60 @@
+.spot-photo { position: relative; }
+.spot-photo button {
+  position: absolute; inset: 0; border-radius: 18px; border: 0;
+  padding: 10px; display: flex; justify-content: end; align-items: start;
+  background: transparent; cursor: zoom-in;
+}
+.spot-photo svg, .spot-dialog article > button {
+  padding: 11px; width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid var(--line-dark); background: #090a0ce6;
+}
+.spot-screen { position: absolute; width: 100%; height: 100%; object-fit: contain; }
+.spot-thumbs { display: flex; gap: clamp(4px,.65vw,10px); margin-top: 8px; justify-content: center; }
+.spot-thumbs button {
+  flex: 0 1 94px; min-width: 0; min-height: 44px; padding: 3px;
+  border: 1px solid transparent; background: transparent; border-radius: 10px;
+}
+.spot-thumbs img { width: 100%; height: auto; border-radius: 6px; opacity: .7; }
+.spot-thumbs button:hover img,.spot-thumbs button[aria-pressed=true] img { opacity: 1; }
+.spot-thumbs button[aria-pressed=true] { border-color: var(--light); }
+.spotlight .product-ctas { gap: 4px 12px; }
+.spot-quick {
+  min-height: 44px; display: flex; align-items: center; gap: 6px;
+  font-size: .9rem; font-weight: 600; padding: 0 13px;
+  border: 1px solid var(--line-dark); border-radius: 30px; background: transparent;
+}
+.spot-quick:hover,.spot-dialog article > button:hover,.spot-photo button:hover svg {
+  background: var(--accent); color: var(--ink);
+}
+.spot-dialog {
+  padding: 0; margin: auto; max-height: 92dvh; width: min(92vw,540px);
+  border: 1px solid var(--line-dark); border-radius: 22px; color: var(--paper);
+  background: radial-gradient(ellipse at top right, color-mix(in srgb,var(--tint) 32%, transparent), transparent 65%), var(--night-soft);
+}
+.spot-dialog article { padding: clamp(20px,4vw,36px); }
+.spot-dialog::backdrop { background: #030508cf; }
+.spot-dialog article > button { float: right; display: grid; place-content: center; }
+.spot-dialog h4 { margin: 12px 0 0; font-size: clamp(1.8rem,5vw,2.7rem); line-height: 1.1; letter-spacing: -.045em; }
+.spot-dialog strong { display: block; margin: 22px 0 6px; color: var(--light); }
+.spot-dialog p { font-size: 1rem; max-width: none; }
+.spot-dialog article a { margin-top: 14px; color: var(--accent); }
+html:has(.spot-dialog[open]) { overflow: hidden; }
+.spotlight .project-modal { margin: auto; }
+.spotlight .project-modal__img { max-height: calc(90dvh - 110px); }
+.spotlight .project-modal__controls { gap: clamp(6px,4vw,24px); }
+.spotlight .project-modal__controls a { display: grid; place-items: center; width: 44px; height: 44px; }
+@media (min-width:769px) and (min-height:551px) {
+  .spotlight .spot-media { width: min(100%,89svh); }
+}
+@media (max-width:768px) {
+  .spot-quick { font-size: .85rem; }
+  .spot-photo svg { width: 34px; height: 34px; padding: 8px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .spot-dialog[open],.spot-screen { animation: work-enter .24s ease-out both; }
+}
+@media (max-width: 450px) {
+  .spotlight .product-ctas { gap: 4px 9px; }
+  .spotlight .product-ctas > a,.spotlight .spot-quick { font-size: .81rem; gap: 4px; }
+  .spotlight .product-ctas > a:first-child,.spotlight .spot-quick { padding-inline: 10px; }
+}

@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import projects from '@content/projectShowcase.json'
-import { WorkCover, WorkTags } from '@/components/projects/WorkCover'
+import { QuickLook, SpotGallery } from './SpotGallery'
+import { WorkTags } from '@/components/projects/WorkCover'
 import { SceneControls } from '@/components/common/SceneControls'
 import { interfaceContent } from '@/data/content'
 import { useLanguage } from '@/context/LanguageContext'
@@ -25,7 +26,7 @@ export function SelectedProjectsSection() {
             const path = href('/projetos/' + project.id)
             const link = project.links[0]
             return <li key={project.id} hidden={index !== current} className="spot-slide">
-              <a href={path} className="spot-media" tabIndex={-1} aria-hidden="true"><WorkCover project={project}/></a>
+              {index === current && <SpotGallery project={project}/>}
               <div className="spot-copy">
                 <div className="product-type">{project.kind?.[language]}</div>
                 <h3><a href={path}>{project.title[language]}</a></h3>
@@ -33,6 +34,7 @@ export function SelectedProjectsSection() {
                 <WorkTags project={project}/>
                 <div className="product-ctas">
                   <a href={path}>{pt ? 'Ver case' : 'View case'} <ArrowUpRight size={18}/></a>
+                  {index === current && <QuickLook project={project}/>}
                   {link && <a href={link.href} target="_blank" rel="noreferrer">{link.label[language]} ↗</a>}
                 </div>
               </div>
