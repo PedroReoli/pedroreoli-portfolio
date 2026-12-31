@@ -5,13 +5,13 @@ function loadPortrait(canvas: HTMLCanvasElement) {
   const image = new Image()
   image.decoding = 'async'
   image.fetchPriority = 'low'
-  image.src = innerWidth < 761 ? '/images/hero-bg-800.webp' : '/images/hero-bg-1200.webp'
+  image.src = innerWidth < 761 ? '/images/pedro-render-480.webp' : '/images/pedro-render-960.webp'
   return image.decode().then(() => {
     const side = image.naturalHeight
     canvas.width = canvas.height = side
     const context = canvas.getContext('2d')
     if (!context) return false
-    context.drawImage(image, (image.naturalWidth - side) / 2, 0, side, side, 0, 0, side, side)
+    context.drawImage(image, 0, 0)
     return true
   }).catch(() => false)
 }
@@ -132,6 +132,7 @@ export function HeroMonogram() {
         </g>
         </g>
       </svg>
+      <div className="portrait-sun" aria-hidden="true" />
       <canvas ref={canvas} className="hero-portrait" aria-hidden="true" />
     </div>
   )

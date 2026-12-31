@@ -97,7 +97,7 @@
   .home .hero .hero__headline { margin-block: 1.2svh; font-size: min(8vw,11svh); }
 }
 .hero-mark { transform-origin: 0 0; }
-.hero-portrait {
+.portrait-sun, .hero-portrait {
   position: absolute;
   inset: 12% 13% auto;
   width: 74%;
@@ -106,9 +106,24 @@
   border-radius: 50%;
   opacity: 0;
 }
+.portrait-sun {
+  inset: 17% 16% auto;
+  width: 68%;
+  background: radial-gradient(circle at 33% 25%, #ffdf58, #ffbf00 57%, #ed8e00);
+}
+[data-portrait] .portrait-sun { opacity: 1; }
 [data-portrait] .hero-mark { opacity: 0; }
 [data-portrait] .hero-portrait { opacity: 1; }
 @media(prefers-reduced-motion:no-preference) {
+  [data-portrait] .portrait-sun {
+    animation: sun-rise .55s .96s ease-out backwards;
+    translate: calc(var(--px, 0px) * -.5) calc(var(--py, 0px) * -.5);
+    transition: translate .55s ease-out;
+  }
+  @keyframes sun-rise {
+    from { opacity: 0; transform: scale(.65); }
+    to { opacity: 1; transform: scale(1); }
+  }
   [data-portrait] .hero-mark { animation: logo-exit .45s .82s ease-in backwards; }
   [data-portrait] .hero-portrait {
     animation: portrait-turn .62s 1.05s cubic-bezier(.17,.87,.26,1.08) backwards;
