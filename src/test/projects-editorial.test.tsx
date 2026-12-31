@@ -18,7 +18,7 @@ describe('Página de Projetos', () => {
     const { container } = renderPage()
     expect(container.querySelectorAll('.catalog-list article')).toHaveLength(10)
     expect(container.querySelectorAll('.product-display img[srcset]')).toHaveLength(5)
-    expect(screen.getByRole('link', { name: 'Autocom3 + Autocom3 Flex' })).toHaveAttribute('href', '/projetos/autocom3')
+    expect(screen.getByRole('link', { name: 'Portal unificado e aplicativo B2B' })).toHaveAttribute('href', '/projetos/autocom3')
     expect(screen.getByRole('link', { name: 'Propose' })).toHaveAttribute('href', '/projetos/propose')
   })
 

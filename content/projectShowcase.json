@@ -277,8 +277,8 @@
       "saas"
     ],
     "summary": {
-      "pt": "Aprendizagem de IA com trilhas por profissão, laboratórios interativos e uma operação educacional integrada a agentes via MCP.",
-      "en": "AI training with career-specific paths, interactive labs and academic operations connected to agents through MCP."
+      "pt": "Criei trilhas de IA por profissão e laboratórios para testar automações com dados fictícios. Agentes ajudam a gerir o conteúdo via MCP.",
+      "en": "I built role-specific AI courses and labs for testing automations with fictional data. Agents help manage content through MCP."
     },
     "stack": {
       "pt": "Next.js · Three.js · Node.js · MCP · React · TypeScript · Express · SQLite · Docker",
@@ -289,7 +289,7 @@
       "en": "People learning an AI tool still have to work out where to use it on the job and how to assess the output."
     },
     "contribution": {
-      "pt": "Desenhei a jornada do aluno e construí os laboratórios, o painel de gestão e a infraestrutura. Exercícios com dados fictícios permitem testar processos e corrigir erros antes de aplicar o que se aprendeu.",
+      "pt": "Desenhei o percurso de estudo e construí os laboratórios, o painel de gestão e a infraestrutura. Exercícios com dados fictícios permitem testar processos e corrigir erros antes de aplicar o que se aprendeu.",
       "en": "I designed the learning journey and built the labs, management dashboard and infrastructure. Exercises with fictional data give learners room to test workflows and correct mistakes before using them at work."
     },
     "links": [
@@ -375,8 +375,8 @@
       "automacao"
     ],
     "summary": {
-      "pt": "Intelligent Career Automation Platform. Um aplicativo local que classifica oportunidades e organiza contatos, campanhas e candidaturas em tempo real.",
-      "en": "Intelligent Career Automation Platform. A local app that ranks opportunities and tracks contacts, campaigns and applications in real time."
+      "pt": "Criei um aplicativo que roda no computador, compara vagas com o perfil profissional e organiza contatos e candidaturas.",
+      "en": "I built a desktop app that compares job listings with a professional profile and tracks contacts and applications locally."
     },
     "stack": {
       "pt": "Python · FastAPI · Playwright · React · SQLite · WebSockets · TypeScript · AsyncIO",
@@ -428,10 +428,10 @@
   },
   {
     "id": "autocom3",
-    "name": "Autocom3 + Autocom3 Flex",
+    "name": "Portal unificado e aplicativo B2B",
     "title": {
-      "pt": "Autocom3 + Autocom3 Flex",
-      "en": "Autocom3 + Autocom3 Flex"
+      "pt": "Portal unificado e aplicativo B2B",
+      "en": "Unified portal and B2B app"
     },
     "categories": [
       "fullstack",
@@ -442,34 +442,26 @@
       "en": "Next.js · React · TypeScript · TanStack Query · NestJS · C# · AWS · Tauri · React Native · Expo"
     },
     "problem": {
-      "pt": "Quatro logins e telas duplicadas dificultavam a operação do ERP.",
-      "en": "Four logins and duplicate screens complicated ERP workflows."
+      "pt": "Quem alternava entre os portais precisava de quatro logins. A equipe também mantinha versões diferentes da mesma tela.",
+      "en": "People needed four logins to switch between portals. The team also maintained different versions of the same screen."
     },
     "contribution": {
-      "pt": "Unifiquei o acesso a 120+ páginas para 20+ organizações. Criei um Design System com 500+ componentes, otimizei o cache e desenvolvi APIs Node.js, NestJS e C# na AWS. Mantive apps Vue.js de clientes e trabalhei no Flex, app B2B em React Native e Expo.",
-      "en": "I unified access to 120+ pages for 20+ organizations. I built a 500+ component design system, optimized caching and developed Node.js, NestJS and C# APIs on AWS. I maintained client Vue.js apps and worked on Flex, a React Native and Expo B2B app."
+      "pt": "Criei um Design System com mais de 500 componentes em React e TypeScript. Usei TanStack Query para reaproveitar dados entre telas e desenvolvi APIs em Node.js, NestJS e C# na AWS. Também trabalhei no aplicativo B2B em React Native e Expo.",
+      "en": "I built a design system with over 500 React and TypeScript components. I used TanStack Query to reuse data across screens and developed Node.js, NestJS and C# APIs on AWS. I also worked on the B2B app in React Native and Expo."
     },
     "summary": {
-      "pt": "Até 70% menos tempo para criar telas e carregamento até 40% mais rápido.",
-      "en": "Up to 70% less time to build screens and up to 40% faster loading."
+      "pt": "Reuni mais de 120 páginas em um único acesso para mais de 20 organizações.",
+      "en": "I brought over 120 pages together behind one sign-in for more than 20 organizations."
     },
     "evaluation": {
-      "pt": "Cerca de 60% menos tráfego repetitivo, TTI abaixo de 1,2 s. APIs com 99,9% de disponibilidade e p95 abaixo de 300 ms. A migração de Electron para Tauri reduziu o pacote em cerca de 80%.",
-      "en": "About 60% less redundant traffic, TTI under 1.2 s. APIs reached 99.9% uptime and p95 below 300 ms. Moving from Electron to Tauri reduced package size by about 80%."
+      "pt": "A equipe passou a montar novas telas com os mesmos componentes. Quem usa o portal consegue trocar de área sem repetir o login.",
+      "en": "The team could assemble new screens from shared components. People could switch areas without signing in again."
     },
     "note": {
       "pt": "As capturas usam dados fictícios e mascarados para preservar o sigilo das empresas.",
       "en": "Screenshots use fictional and masked data to protect company information."
     },
-    "links": [
-      {
-        "href": "https://www.autocom3.com.br/",
-        "label": {
-          "pt": "Conhecer a Autocom3",
-          "en": "Visit Autocom3"
-        }
-      }
-    ],
+    "links": [],
     "images": [
       {
         "src": "/portfolio-autocom3/prints-16x9/sistema-faturamento-mensal.png",
@@ -562,7 +554,11 @@
           "en": "Notification & Broadcast Center"
         }
       }
-    ]
+    ],
+    "flow": {
+      "pt": "Acesso → Permissões → Portais",
+      "en": "Sign-in → Permissions → Portals"
+    }
   },
   {
     "id": "agents",
@@ -583,12 +579,12 @@
       "en": "Agents needed to retrieve internal data and call tools with verifiable outputs."
     },
     "contribution": {
-      "pt": "Na Autocom3, Domus e SIVIS, trabalhei com RAG, tool use, tracing e validação por JSON Schema. Usei Jev para detectar regressões de prompt, 9Router para rotear modelos e defesas contra prompt injection. Na SIVIS, integrei Trello e Jira via MCP.",
-      "en": "Across Autocom3, Domus and SIVIS I worked with RAG, tool use, tracing and JSON Schema validation. I used Jev for prompt regression tests, 9Router for model routing and defenses against prompt injection. At SIVIS I connected Trello and Jira through MCP."
+      "pt": "Implementei busca em documentos com RAG, validei as respostas com JSON Schema e usei o Jev para detectar regressões nos prompts. Conectei Trello e Jira via MCP.",
+      "en": "I implemented document retrieval with RAG, validated outputs with JSON Schema and used Jev to detect prompt regressions. I connected Trello and Jira through MCP."
     },
     "summary": {
-      "pt": "Orquestrei 20 agentes simultâneos com MCP na Autocom3.",
-      "en": "I orchestrated 20 concurrent MCP agents at Autocom3."
+      "pt": "Orquestrei 20 agentes simultâneos via MCP e acompanhei o custo e a latência das chamadas.",
+      "en": "I orchestrated 20 concurrent agents through MCP and tracked cost and latency per call."
     },
     "links": [],
     "images": [],
@@ -612,16 +608,16 @@
       "en": "Python · MCP · CDP · UIA · AXTree"
     },
     "problem": {
-      "pt": "Testes atravessavam o navegador e aplicativos nativos.",
-      "en": "Tests spanned browsers and native applications."
+      "pt": "Um teste podia parar na troca de aplicativo. Em etapas de autenticação, eu precisava retomar o controle.",
+      "en": "Tests could stall when switching apps. At authentication steps, I needed to take control."
     },
     "contribution": {
       "pt": "Criei um servidor MCP para Chrome, Edge e apps Windows que devolve o controle à pessoa em login, CAPTCHA e 2FA.",
       "en": "I built an MCP server for Chrome, Edge and Windows apps that hands control back to a person for login, CAPTCHA and 2FA."
     },
     "summary": {
-      "pt": "Projeto pessoal MIT usado na Domus para automação web e QA.",
-      "en": "Personal MIT project used at Domus for web automation and QA."
+      "pt": "Criei o Achilles para automatizar testes que começam no navegador e terminam em aplicativos do Windows.",
+      "en": "I built Achilles for tests that start in a browser and finish in Windows apps."
     },
     "links": [
       {
@@ -632,7 +628,11 @@
         }
       }
     ],
-    "images": []
+    "images": [],
+    "evaluation": {
+      "pt": "Publiquei o projeto com licença MIT. A mesma sessão pode alternar entre automação e intervenção humana.",
+      "en": "I released the project under the MIT license. The same session can switch between automation and human input."
+    }
   },
   {
     "id": "argos",
@@ -649,16 +649,16 @@
       "en": "Qwen2.5-1.5B-Instruct · LoRA · AXTree · MCP"
     },
     "problem": {
-      "pt": "Na v1, em 132 casos inéditos, cerca de 92% das respostas seguiram o formato JSON. O modelo falhou nos 28 casos que exigiam intervenção humana.",
-      "en": "In v1, about 92% of responses matched the JSON format across 132 unseen cases. The model missed all 28 cases requiring human escalation."
+      "pt": "Meu primeiro teste conferia os rótulos do conjunto de dados. Quando avaliei a primeira versão em casos inéditos, o modelo deixou passar os 28 que exigiam intervenção humana.",
+      "en": "My first test checked the dataset labels. When I evaluated the first version on unseen examples, it missed all 28 cases that required human intervention."
     },
     "contribution": {
       "pt": "Ajustei o modelo com LoRA para propor chamadas MCP a partir da árvore de acessibilidade. Na v2, uma regra determinística valida a ação antes de delegar a execução ao Achilles.",
       "en": "I fine-tuned the model with LoRA to propose MCP calls from the accessibility tree. In v2 a deterministic guardrail checks actions before handing execution to Achilles."
     },
     "summary": {
-      "pt": "A proteção da v2 bloqueou 60 de 60 cenários destrutivos simulados.",
-      "en": "The v2 guardrail blocked all 60 simulated destructive scenarios."
+      "pt": "Treinei um modelo de computer use com LoRA sobre o Qwen2.5-1.5B-Instruct. O Achilles executa as ações no navegador e no desktop.",
+      "en": "I fine-tuned Qwen2.5-1.5B-Instruct with LoRA for computer use. Achilles executes the actions in the browser and on the desktop."
     },
     "links": [
       {
@@ -698,7 +698,11 @@
         }
       }
     ],
-    "images": []
+    "images": [],
+    "evaluation": {
+      "pt": "Na segunda versão do protótipo aberto, a validação bloqueou os 60 cenários destrutivos simulados no teste.",
+      "en": "In the second version of the open research prototype, the validation layer blocked all 60 simulated destructive scenarios in the test."
+    }
   },
   {
     "id": "falaatipica",
@@ -723,8 +727,8 @@
       "en": "I designed interactive picture boards and tracking modules for families and practitioners."
     },
     "summary": {
-      "pt": "TCC publicado nos anais Tudo é Ciência em janeiro de 2026 e citado no Correio da Manhã.",
-      "en": "Capstone published in the Tudo é Ciência proceedings in January 2026 and covered by Correio da Manhã."
+      "pt": "Desenvolvi pranchas para crianças se comunicarem por imagens. O UniFOA destacou o projeto e o TCC foi publicado nos anais do congresso.",
+      "en": "I built picture boards for children to communicate through images. UniFOA featured the project and my capstone was published in the conference proceedings."
     },
     "links": [
       {

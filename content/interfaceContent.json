@@ -823,11 +823,11 @@
         },
         {
           "name": "Achilles CDP Agent",
-          "description": "Projeto pessoal MIT usado na Domus para automação web e QA. Criei um servidor MCP para Chrome, Edge e apps Windows que devolve o controle à pessoa em login, CAPTCHA e 2FA."
+          "description": "Criei o Achilles para automatizar testes que começam no navegador e terminam em aplicativos do Windows. Criei um servidor MCP para Chrome, Edge e apps Windows que devolve o controle à pessoa em login, CAPTCHA e 2FA."
         },
         {
           "name": "Argos-Action-1.5B",
-          "description": "A proteção da v2 bloqueou 60 de 60 cenários destrutivos simulados. Ajustei o modelo com LoRA para propor chamadas MCP a partir da árvore de acessibilidade. Na v2, uma regra determinística valida a ação antes de delegar a execução ao Achilles."
+          "description": "Treinei um modelo de computer use com LoRA sobre o Qwen2.5-1.5B-Instruct. O Achilles executa as ações no navegador e no desktop. Na segunda versão do protótipo aberto, a validação bloqueou os 60 cenários destrutivos simulados no teste."
         },
         {
           "name": "FalaAtípica",
@@ -976,11 +976,11 @@
         },
         {
           "name": "Achilles CDP Agent",
-          "description": "Personal MIT project used at Domus for web automation and QA. I built an MCP server for Chrome, Edge and Windows apps that hands control back to a person for login, CAPTCHA and 2FA."
+          "description": "I built Achilles for tests that start in a browser and finish in Windows apps. I built an MCP server for Chrome, Edge and Windows apps that hands control back to a person for login, CAPTCHA and 2FA."
         },
         {
           "name": "Argos-Action-1.5B",
-          "description": "The v2 guardrail blocked all 60 simulated destructive scenarios. I fine-tuned the model with LoRA to propose MCP calls from the accessibility tree. In v2 a deterministic guardrail checks actions before handing execution to Achilles."
+          "description": "I fine-tuned Qwen2.5-1.5B-Instruct with LoRA for computer use. Achilles executes the actions in the browser and on the desktop. In the second version of the open research prototype, the validation layer blocked all 60 simulated destructive scenarios in the test."
         },
         {
           "name": "FalaAtípica",

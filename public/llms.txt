@@ -12,7 +12,7 @@
 - [English portfolio](https://pedroreis.vercel.app/en)
 
 ## Engineering projects
-- [Autocom3 and Autocom3 Flex](https://pedroreis.vercel.app/en/projetos/autocom3) · ERP, design system and mobile development.
+- [Unified portal and B2B app](https://pedroreis.vercel.app/en/projetos/autocom3) · Shared sign-in, design system and mobile development.
 - [Agents, RAG and MCP](https://pedroreis.vercel.app/en/projetos/agents) · Evaluation, tracing and orchestration.
 - [Propose](https://pedroreis.vercel.app/en/projetos/propose) · Visual proposals and negotiation, closed beta.
 - [Agentown](https://pedroreis.vercel.app/en/projetos/agentown) · Self-hosted virtual city for AI agents.

@@ -117,7 +117,7 @@ describe('Application Rendering & Integration Tests', () => {
     expect(aiFilter).toHaveAttribute('aria-pressed', 'false');
 
     // Case editorial da categoria corporativa (nome real em projectEditorial.ts).
-    expect(screen.getByRole('heading', { name: 'Autocom3 + Autocom3 Flex', level: 2 })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Portal unificado e aplicativo B2B', level: 2 })).toBeInTheDocument();
 
     // Troca de categoria pela barra de filtros editorial
     fireEvent.click(aiFilter);
@@ -127,7 +127,7 @@ describe('Application Rendering & Integration Tests', () => {
     expect(window.location.search).toContain('foco=ia');
     expect(screen.getByRole('heading', { name: 'Achilles CDP Agent' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Argos-Action-1.5B' })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Autocom3 + Autocom3 Flex', level: 2 })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Portal unificado e aplicativo B2B', level: 2 })).not.toBeInTheDocument();
   });
 
   it('navigates to notes & media page', () => {
