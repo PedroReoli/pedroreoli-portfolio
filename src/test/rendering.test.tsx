@@ -84,7 +84,7 @@ describe('Application Rendering & Integration Tests', () => {
     render(<App />);
 
     // Initially in Portuguese
-    expect(screen.getByText('Crio plataformas SaaS', { exact: false })).toBeInTheDocument();
+    expect(screen.getByText('Crio aplicações web e desktop', { exact: false })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('pt-BR');
 
     // Click language switch button (desktop or mobile)
@@ -92,7 +92,7 @@ describe('Application Rendering & Integration Tests', () => {
     fireEvent.click(langButtons[0]);
 
     // Now in English
-    expect(screen.getByText('I build SaaS platforms', { exact: false })).toBeInTheDocument();
+    expect(screen.getByText('I build web and desktop apps', { exact: false })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Technical and Academic Work' })).toBeInTheDocument();
     expect(screen.getByText('Who I am')).toBeInTheDocument();
     expect(screen.getByText('years of experience')).toBeInTheDocument();

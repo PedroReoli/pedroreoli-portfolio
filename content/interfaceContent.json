@@ -135,8 +135,8 @@
     "pt": {
       "eyebrow": "Portfólio",
       "role": "Full Stack Developer & AI Engineer",
-      "statement": "Crio plataformas SaaS, aplicativos desktop e agentes de IA. Cuido do produto da interface à infraestrutura.",
-      "availability": "Disponível para trabalho remoto",
+      "statement": "Crio aplicações web e desktop. Hoje conecto agentes de IA a sistemas que já estão em produção.",
+      "availability": "4+ anos · Disponível para trabalho remoto",
       "scroll": "Desça para explorar",
       "action": "Ver projetos",
       "actionShort": "Projetos"
@@ -144,8 +144,8 @@
     "en": {
       "eyebrow": "Portfolio",
       "role": "Full Stack Developer & AI Engineer",
-      "statement": "I build SaaS platforms, desktop apps and AI agents, from interface design to production infrastructure.",
-      "availability": "Available for remote work",
+      "statement": "I build web and desktop apps. My current focus is connecting AI agents to production systems.",
+      "availability": "4+ years · Open to remote work",
       "scroll": "Scroll to explore",
       "action": "See the work",
       "actionShort": "Work"
@@ -172,7 +172,7 @@
       "portraitRole": "Engenheiro de software",
       "areas": "Full Stack / Arquitetura / IA",
       "title": "Quem eu sou",
-      "summary": "Sou engenheiro de software e desenvolvo produtos desde 2022.\nNa Autocom3, criei um sistema de design para acelerar entregas. Hoje também construo agentes de IA com supervisão humana.",
+      "summary": "Comecei no frontend em 2022 e passei a desenvolver também as APIs por trás das telas.\nHoje trabalho com IA aplicada. Conecto agentes a documentos e ferramentas e defino quando uma pessoa precisa assumir o controle.",
       "statsLabel": "Destaques da carreira"
     },
     "en": {
@@ -182,7 +182,7 @@
       "portraitRole": "Software engineer",
       "areas": "Full Stack / Architecture / AI",
       "title": "Who I am",
-      "summary": "I’ve been building software products since 2022.\nAt Autocom3, I built a design system to speed up delivery. I also build AI agents that keep people in control.",
+      "summary": "I started in frontend development in 2022, then began building the APIs behind the screens.\nToday I focus on applied AI. I connect agents to documents and tools and decide when a person needs to take over.",
       "statsLabel": "Career highlights"
     },
     "stats": [
@@ -190,16 +190,6 @@
         "value": "4+",
         "pt": "anos de experiência",
         "en": "years of experience"
-      },
-      {
-        "value": "70%",
-        "pt": "de redução máxima no tempo para criar telas na Autocom3",
-        "en": "maximum reduction in screen development time at Autocom3"
-      },
-      {
-        "value": "40%",
-        "pt": "de redução máxima no tempo de carregamento na Autocom3",
-        "en": "maximum reduction in load times at Autocom3"
       },
       {
         "value": "500+",
@@ -213,8 +203,8 @@
       },
       {
         "value": "20+",
-        "pt": "organizações usando os portais da Autocom3",
-        "en": "organizations using Autocom3 portals"
+        "pt": "organizações atendidas pelos portais",
+        "en": "organizations using the portals"
       },
       {
         "value": "20",
@@ -225,6 +215,16 @@
         "value": "60/60",
         "pt": "ações destrutivas simuladas bloqueadas no Argos v2",
         "en": "simulated destructive actions blocked in Argos v2"
+      },
+      {
+        "value": "35",
+        "pt": "ferramentas MCP de gestão na Academy v0.2.25",
+        "en": "management tools in Academy MCP v0.2.25"
+      },
+      {
+        "value": "392",
+        "pt": "testes aprovados no Agentown v0.36.0",
+        "en": "tests passed in Agentown v0.36.0"
       }
     ]
   },
@@ -731,7 +731,7 @@
         "portfolio": "https://pedroreis.vercel.app"
       },
       "headline": "Full Stack Developer & AI Engineer (LLMs, RAG, MCP)",
-      "summary": "Software em produção desde 2022. Construo produtos web de ponta a ponta com TypeScript, React, Next.js e Node.js, e coloco IA confiável dentro deles com RAG, MCP e agentes. 4+ anos desde ago/2022 · 100% remoto · Brasil / LATAM / Global · UTC-3 · Inglês B2 (conversação técnica) · CLT ou PJ.",
+      "summary": "Desenvolvo software desde 2022. Comecei no frontend e passei a construir APIs e aplicações com TypeScript, React, Next.js e Node.js. Hoje integro agentes de IA a sistemas em produção com RAG e MCP. Trabalho remoto · UTC-3 · Inglês B2 · CLT ou PJ.",
       "skills": {
         "Frontend": [
           "React",
@@ -884,7 +884,7 @@
         "portfolio": "https://pedroreis.vercel.app"
       },
       "headline": "Full Stack Developer & AI Engineer (LLMs, RAG, MCP)",
-      "summary": "Shipping production software since 2022. I build end-to-end web products with TypeScript, React, Next.js, and Node.js, and integrate reliable AI with RAG, MCP, and agents. 4+ years since Aug 2022 · Fully remote · Brazil / LATAM / Global · UTC-3 · B2 English (technical conversations) · Employment or contract.",
+      "summary": "I’ve been building software since 2022. I started in frontend development and moved into APIs and full-stack applications with TypeScript, React, Next.js and Node.js. I now integrate AI agents into production systems using RAG and MCP. Remote · UTC-3 · B2 English · Employee or contractor.",
       "skills": {
         "Frontend": [
           "React",
@@ -1019,8 +1019,8 @@
           "en": "Discovery"
         },
         "text": {
-          "pt": "Comecei com uma pergunta. Como pedir algo usando imagens em vez de palavras?",
-          "en": "I started with an everyday need. How can someone make a request using pictures?"
+          "pt": "No FalaAtípica, comecei pela necessidade de uma criança conseguir fazer um pedido usando imagens.",
+          "en": "For FalaAtípica, I started with a child’s need to make a request using pictures."
         }
       },
       {
