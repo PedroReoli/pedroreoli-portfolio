@@ -1,13 +1,19 @@
 import labels from '@content/labels.json'
-import { useRef } from 'react'
-import { X } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { Images, X } from 'lucide-react'
 import { homeContent, interfaceContent } from '@/data/content'
 import { useLanguage } from '@/context/LanguageContext'
 import { useScrollSteps } from '@/hooks/useScrollSteps'
 import { SceneControls } from '@/components/common/SceneControls'
 
+import projects from '@content/projectShowcase.json'
+import { ProjectViewerModal } from '@/components/projects/ProjectViewerModal'
+
+const adminScreens = projects.find(project => project.id === 'autocom3')?.images.filter(image => image.src.includes('/admin-')) ?? []
+
 export function ExperienceSection() {
   const { language } = useLanguage()
+  const [screen, setScreen] = useState<number | null>(null)
   const detailsRef = useRef<HTMLDialogElement>(null)
   const section = interfaceContent.experience
   const copy = section[language]
@@ -45,15 +51,22 @@ export function ExperienceSection() {
                   <ul className="timeline-card__highlights">
                     {item.highlights[language].map(highlight => <li key={highlight}>{highlight}</li>)}
                   </ul>
-                  <button className="timeline-card__more" type="button" aria-haspopup="dialog" onClick={() => detailsRef.current?.showModal()}>
-                    {labels.details[language]} ↗
-                  </button>
+                  <div className="timeline-actions">
+                    <button className="timeline-card__more" type="button" aria-haspopup="dialog" onClick={() => detailsRef.current?.showModal()}>
+                      {labels.details[language]} ↗
+                    </button>
+                    {item.company === 'Autocom3 Tecnologia' && adminScreens.length > 0 &&
+                      <button className="timeline-card__more" type="button" aria-haspopup="dialog" onClick={() => setScreen(0)}>
+                        <Images size={16} aria-hidden="true" /> {language === 'pt' ? 'Ver painel' : 'View dashboard'}
+                      </button>}
+                  </div>
                 </div>
               </article>
             </li>
           ))}
         </ol>
       </div>
+      {screen !== null && <ProjectViewerModal images={adminScreens} index={screen} onChange={setScreen} />}
       <dialog className="timeline-details" ref={detailsRef} aria-labelledby="timeline-details-title">
         <div className="timeline-details__header">
           <h3 id="timeline-details-title">{selected.company}</h3>

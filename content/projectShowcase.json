@@ -473,8 +473,8 @@
       {
         "src": "/portfolio-autocom3/prints-16x9/admin-licencas.webp",
         "alt": {
-          "pt": "Painel administrativo com alertas de vencimento e licenças por família de produto",
-          "en": "Admin dashboard showing expiration alerts and licenses by product family"
+          "pt": "Painel administrativo com dados fictícios de vencimentos e licenças por família de produto",
+          "en": "Admin dashboard with sample expiration alerts and licenses by product family"
         }
       },
       {

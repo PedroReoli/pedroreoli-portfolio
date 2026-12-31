@@ -171,3 +171,5 @@ html:has(.timeline-details[open]) { overflow: hidden; }
 @keyframes cut-in { from { opacity: 0; transform: translateY(14px); } }
 @keyframes year-in { from { transform: translateX(-4%); clip-path: inset(0 100% 0 0); } to { clip-path: inset(-30%); } }
 @keyframes frame-in { from { clip-path: inset(12% 6%); scale: .96; } to { clip-path: inset(-10%); scale: 1; } }
+.timeline-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+.timeline-actions .timeline-card__more { display: inline-flex; align-items: center; gap: .4rem; }
