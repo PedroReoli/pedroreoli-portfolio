@@ -16,16 +16,16 @@
           "en": "The initial 100% check validated the dataset labels."
         },
         {
-          "pt": "92% das respostas seguiram o schema, ante 0% do modelo base.",
-          "en": "92% of responses matched the schema, versus 0% for the base model."
+          "pt": "Avaliei separadamente o formato da resposta e a escolha da ação.",
+          "en": "I tested the response format and the choice of action separately."
         },
         {
           "pt": "O modelo falhou nos 28 casos que exigiam intervenção humana.",
           "en": "The model failed all 28 cases that required human intervention."
         },
         {
-          "pt": "O próximo passo é bloquear ações destrutivas no executor.",
-          "en": "The next step is to block destructive actions at execution time."
+          "pt": "Na versão 2, uma regra valida cada ação antes de enviá-la ao Achilles.",
+          "en": "In version 2, a rule checks each action before passing it to Achilles."
         }
       ],
       "links": [
@@ -57,8 +57,8 @@
       },
       "highlights": [
         {
-          "pt": "Adaptei o Qwen2.5-1.5B com LoRA para propor uma ação por vez.",
-          "en": "Adapted Qwen2.5-1.5B with LoRA to propose one action at a time."
+          "pt": "Adaptei o Qwen2.5-1.5B-Instruct com LoRA para propor uma ação por vez.",
+          "en": "Adapted Qwen2.5-1.5B-Instruct with LoRA to propose one action at a time."
         },
         {
           "pt": "As árvores do dataset sintético tiveram 87,2 tokens em média.",

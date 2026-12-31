@@ -40,7 +40,7 @@ describe('Notes editorial experience', () => {
     const prototype = within(section).getByRole('article', { name: /árvore de acessibilidade/ })
 
     expect(evaluation).toHaveAttribute('id', 'argos-avaliacao')
-    expect(evaluation).toHaveTextContent('92% das respostas')
+    expect(evaluation).toHaveTextContent('formato da resposta e a escolha da ação')
     expect(evaluation).toHaveTextContent('nos 28 casos')
     expect(within(evaluation).getByRole('link', { name: 'Ler no Medium' })).toHaveAttribute('href', expect.stringContaining('medium.com/'))
     expect(within(evaluation).getByRole('link', { name: 'Notebook e dados no Kaggle' })).toHaveAttribute('href', expect.stringContaining('kaggle.com/'))

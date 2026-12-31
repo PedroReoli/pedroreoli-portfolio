@@ -9,8 +9,8 @@
       "category": { "pt": "Artigo técnico · Argos-Action", "en": "Technical article · Argos-Action" },
       "title": { "pt": "Meu script disse 100%", "en": "My script reported 100%" },
       "description": {
-        "pt": "O primeiro teste validava os rótulos do dataset. Na avaliação posterior, em 132 casos novos, 92% das respostas do Argos seguiram o schema, contra 0% do modelo base. O modelo deixou de escalar os 28 casos que exigiam intervenção humana.",
-        "en": "The first test validated the dataset labels. In a later evaluation of 132 new cases, 92% of Argos responses matched the schema, compared with 0% for the base model. Argos missed all 28 cases that required human escalation."
+        "pt": "Meu primeiro teste só conferia os rótulos dos dados. Testei o Argos de novo com 132 casos inéditos. Nos 28 que exigiam intervenção humana, o modelo não pediu ajuda nenhuma vez.",
+        "en": "My first test only checked the data labels. I tested Argos again on 132 unseen cases. It missed all 28 that required human intervention."
       },
       "action": { "pt": "Ver a avaliação", "en": "Read about the evaluation" },
       "href": "/notas#argos-avaliacao",
