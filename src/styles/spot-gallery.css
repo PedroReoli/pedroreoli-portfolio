@@ -39,10 +39,10 @@
 .spot-dialog p { font-size: 1rem; max-width: none; }
 .spot-dialog article a { margin-top: 14px; color: var(--accent); }
 html:has(.spot-dialog[open]) { overflow: hidden; }
-.spotlight .project-modal { margin: auto; }
-.spotlight .project-modal__img { max-height: calc(90dvh - 110px); }
-.spotlight .project-modal__controls { gap: clamp(6px,4vw,24px); }
-.spotlight .project-modal__controls a { display: grid; place-items: center; width: 44px; height: 44px; }
+.home .project-modal { margin: auto; }
+.home .project-modal__img { max-height: calc(90dvh - 110px); }
+.home .project-modal__controls { gap: clamp(6px,4vw,24px); }
+.home .project-modal__controls a { display: grid; place-items: center; width: 44px; height: 44px; }
 @media (min-width:769px) and (min-height:551px) {
   .spotlight .spot-media { width: min(100%,89svh); }
 }

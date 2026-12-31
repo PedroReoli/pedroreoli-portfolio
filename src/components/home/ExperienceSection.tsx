@@ -66,7 +66,7 @@ export function ExperienceSection() {
           ))}
         </ol>
       </div>
-      {screen !== null && <ProjectViewerModal images={adminScreens} index={screen} onChange={setScreen} />}
+      <ProjectViewerModal images={adminScreens} index={screen} onChange={setScreen} />
       <dialog className="timeline-details" ref={detailsRef} aria-labelledby="timeline-details-title">
         <div className="timeline-details__header">
           <h3 id="timeline-details-title">{selected.company}</h3>
