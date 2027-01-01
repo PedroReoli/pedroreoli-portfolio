@@ -266,12 +266,12 @@
     "pt": {
       "eyebrow": "Trabalhos selecionados",
       "title": "Projetos",
-      "description": "Desenvolvimento full stack e IA aplicada em sistemas corporativos, sites para clientes e projetos próprios."
+      "description": "De um editor de propostas a uma cidade para agentes de IA. Explore os produtos, as interfaces e as decisões de engenharia."
     },
     "en": {
       "eyebrow": "Selected work",
       "title": "Work",
-      "description": "Full-stack development and applied AI across enterprise systems, client websites, and personal projects."
+      "description": "From a proposal editor to a city for AI agents. Explore the products, interfaces and engineering decisions."
     }
   },
   "projectCategories": {
@@ -299,6 +299,34 @@
         "label": {
           "pt": "IA",
           "en": "AI"
+        }
+      },
+      {
+        "id": "saas",
+        "label": {
+          "pt": "SaaS",
+          "en": "SaaS"
+        }
+      },
+      {
+        "id": "desktop",
+        "label": {
+          "pt": "Desktop",
+          "en": "Desktop"
+        }
+      },
+      {
+        "id": "automacao",
+        "label": {
+          "pt": "Automação",
+          "en": "Automation"
+        }
+      },
+      {
+        "id": "corporativo",
+        "label": {
+          "pt": "Experiência profissional",
+          "en": "Professional experience"
         }
       }
     ]

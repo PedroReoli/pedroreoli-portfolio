@@ -16,11 +16,11 @@ import type {
   LocalizedString,
 } from '@/types/content';
 
-export const siteContent = siteContentRaw as SiteContent;
-export const interfaceContent = interfaceContentRaw as InterfaceContent;
-export const homeContent = homeContentRaw as unknown as HomeContent;
-export const projectsContent = projectsContentRaw as ProjectsContent;
-export const mediaContent = mediaContentRaw as MediaContent;
+export const siteContent: SiteContent = siteContentRaw;
+export const interfaceContent: InterfaceContent = interfaceContentRaw;
+export const homeContent: HomeContent = homeContentRaw;
+export const projectsContent: ProjectsContent = projectsContentRaw;
+export const mediaContent: MediaContent = mediaContentRaw;
 export const technologyContent = technologyContentRaw as TechnologyContent;
 
 export function getLocalized(item: LocalizedString, lang: Language): string {

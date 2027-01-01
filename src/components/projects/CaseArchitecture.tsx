@@ -1,3 +1,4 @@
+import copy from '@content/projectCopy.json'
 import { useState } from 'react'
 import { useLanguage } from '@/context/LanguageContext'
 import type { CaseDetail } from '@/data/projectCases'
@@ -21,14 +22,17 @@ const diagrams = {
 export function CaseArchitecture({ id, nodes }: { id: string; nodes: CaseDetail['architecture'] }) {
   const { language, t } = useLanguage()
   const [selected, select] = useState(0)
-  const en = language === 'en'
-  const diagram = id === 'remotedesk' || id === 'reoli-automator' ? diagrams[id] : diagrams.shared
+  const layout = id === 'remotedesk' || id === 'reoli-automator' ? diagrams[id] : diagrams.shared
+  const diagram = nodes.length === layout.positions.length ? layout : {
+    positions: nodes.map((_, index) => [2, index + 1]),
+    lines: 'M2 .5 V' + (nodes.length - .5),
+  }
   const rows = Math.max(...diagram.positions.map(([, row]) => row))
   return <section className="study-system" id="architecture" data-reveal>
     <div>
-      <h2>{en ? 'Architecture' : 'Arquitetura'}</h2>
-      <p>{en ? 'Select a component to explore its role.' : 'Selecione um componente para entender sua função.'}</p>
-      <div className="study-map" role="group" aria-label={en ? 'System components' : 'Componentes do sistema'}>
+      <h2>{copy.architecture[language]}</h2>
+      <p>{copy.architectureHint[language]}</p>
+      <div className="study-map" role="group" aria-label={copy.systemComponents[language]}>
         <svg viewBox={`0 0 4 ${rows}`} preserveAspectRatio="none" aria-hidden="true">
           <path d={diagram.lines} vectorEffect="non-scaling-stroke" />
         </svg>
@@ -42,7 +46,7 @@ export function CaseArchitecture({ id, nodes }: { id: string; nodes: CaseDetail[
       </div>
     </div>
     <div className="study-info" id="component-info" aria-live="polite" aria-atomic="true">
-      <span className="study-label">{en ? 'Component' : 'Componente'} {selected + 1} / {nodes.length}</span>
+      <span className="study-label">{copy.component[language]} {selected + 1} / {nodes.length}</span>
       <h3>{t(nodes[selected].label)}</h3>
       <p>{t(nodes[selected].text)}</p>
     </div>

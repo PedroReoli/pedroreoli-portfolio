@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { siteContent, interfaceContent } from '@/data/content';
 
-import type { Work } from '@/components/projects/WorkCover'
+import type { Work } from '@/data/projects'
 
 interface SEOProps {
   project?: Work

@@ -9,7 +9,8 @@
     "lint": "eslint src vite.config.ts vitest.config.ts",
     "test": "vitest run",
     "preview": "vite preview",
-    "check:static": "node --test scripts/check-content.mjs && node scripts/check-static.mjs",
+    "check:content": "node --test scripts/check-content.mjs",
+    "check:static": "npm run check:content && node scripts/check-static.mjs",
     "editar": "node scripts/editor.mjs",
     "check:visual": "node scripts/visual.mjs",
     "check:performance": "node scripts/performance.mjs"

@@ -1,4 +1,4 @@
-import projects from '@content/projectShowcase.json'
+import { projects } from '@/data/projects'
 import { localPath } from '@/context/paths'
 import { renderToString } from 'react-dom/server'
 import { App } from './App'

@@ -1,3 +1,4 @@
+import { projects, featured } from '@/data/projects'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { LanguageProvider } from '@/context/LanguageContext'
@@ -16,8 +17,8 @@ describe('Página de Projetos', () => {
 
   it('exibe todos os projetos com links permanentes e capa responsiva', () => {
     const { container } = renderPage()
-    expect(container.querySelectorAll('.catalog-list article')).toHaveLength(10)
-    expect(container.querySelectorAll('.product-display img[srcset]')).toHaveLength(5)
+    expect(container.querySelectorAll('.catalog-list article')).toHaveLength(projects.length)
+    expect(container.querySelectorAll('.product-display img[srcset]')).toHaveLength(featured.length)
     expect(screen.getByRole('link', { name: 'Portal unificado e aplicativo B2B' })).toHaveAttribute('href', '/projetos/autocom3')
     expect(screen.getByRole('link', { name: 'Propose' })).toHaveAttribute('href', '/projetos/propose')
   })

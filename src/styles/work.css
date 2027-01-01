@@ -1,3 +1,4 @@
+[data-product] { --tint: #805e15; --light: #ffdc7d; }
 [data-product=propose] { --tint: #316dff; --light: #93bbff; }
 [data-product=agentown] { --tint: #009e90; --light: #75ffe1; }
 [data-product=remotedesk] { --tint: #057899; --light: #c1fa62; }
@@ -96,7 +97,7 @@
 .product-ctas a:hover,.spot-foot a:hover,.catalog h2 a:hover { color: var(--accent); }
 .product-ctas a:first-child:hover { background: var(--accent); color: var(--ink); }
 .spot-foot { gap: 2vw; border-top: 1px solid var(--line-dark); }
-.spot-track { gap: 2.1vw; margin-right: auto; }
+.spot-track { flex-wrap: wrap; min-width: 0; gap: 0 2.1vw; margin-right: auto; }
 .spot-track button { border: 0; padding: 0; min-height: 52px; background: none; color: #b8bac2; font-size: clamp(.82rem,1.1vw,1rem); }
 .spot-track button[aria-pressed=true] { box-shadow: inset 0 2px; color: var(--accent); }
 .spot-track button:hover { color: white; }

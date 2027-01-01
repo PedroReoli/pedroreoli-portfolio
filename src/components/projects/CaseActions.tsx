@@ -1,10 +1,10 @@
 import labels from '@content/labels.json'
 import { useRef } from 'react'
 import { ArrowUpRight, X } from 'lucide-react'
-import type projects from '@content/projectShowcase.json'
+import type { Work } from '@/data/projects'
 import { useLanguage } from '@/context/LanguageContext'
 
-export function CaseActions({ project }: { project: typeof projects[number] }) {
+export function CaseActions({ project }: { project: Work }) {
   const { language } = useLanguage()
   const dialog = useRef<HTMLDialogElement>(null)
   const first = project.links[0]

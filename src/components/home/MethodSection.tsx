@@ -1,10 +1,10 @@
 import { type CSSProperties, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { method } from '@content/interfaceContent.json'
-import projects from '@content/projectShowcase.json'
+import { projects } from '@/data/projects'
 import { useLanguage } from '@/context/LanguageContext'
 import { useScrollSteps } from '@/hooks/useScrollSteps'
-import { proposalFlow } from './proposalFlow'
+import proposalFlow from '@content/proposalFlow.json'
 import '@/styles/method.css'
 
 export function MethodSection() {

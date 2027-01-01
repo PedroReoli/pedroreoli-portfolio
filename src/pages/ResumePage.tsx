@@ -1,6 +1,6 @@
 import labels from '@content/labels.json'
 import { ArrowUpRight, Download } from 'lucide-react'
-import projects from '@content/projectShowcase.json'
+import { projects } from '@/data/projects'
 import { useLanguage } from '@/context/LanguageContext'
 import { SEO } from '@/components/common/SEO'
 import { resume } from '@content/interfaceContent.json'

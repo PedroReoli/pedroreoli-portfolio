@@ -1,7 +1,8 @@
+import copy from '@content/projectCopy.json'
 import labels from '@content/labels.json'
 import { useState } from 'react'
 import { Maximize2 } from 'lucide-react'
-import type { Work as Project } from '@/components/projects/WorkCover'
+import type { Work as Project } from '@/data/projects'
 import { useLanguage } from '@/context/LanguageContext'
 import { ProjectDemo } from '@/components/home/ProjectDemo'
 import { ProjectViewerModal } from '@/components/projects/ProjectViewerModal'
@@ -41,9 +42,8 @@ function Preview({ project }: { project: Project }) {
 
 export function ArchiveCase({project}: {project: Project}) {
   const { language, href } = useLanguage()
-  const pt = language === 'pt'
   return <article className="archive-study shell">
-    <a href={href('/projetos') + '#' + project.id}>← {pt ? 'Projetos' : 'Projects'}</a>
+    <a href={href('/projetos') + '#' + project.id}>← {copy.projects[language]}</a>
     <h1>{project.title[language]}</h1>
     <p>{project.summary[language]}</p>
     <div className="work-preview"><Preview project={project}/></div>

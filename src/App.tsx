@@ -11,7 +11,7 @@ import { NotFoundPage } from '@/pages/NotFoundPage'
 import { ResumePage } from '@/pages/ResumePage'
 import { DesignSystemPreview } from '@/components/layout/DesignSystemPreview'
 
-import projects from '@content/projectShowcase.json'
+import { projects } from '@/data/projects'
 import { SEO } from '@/components/common/SEO'
 
 const ProjectCase = import.meta.env.SSR

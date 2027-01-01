@@ -50,8 +50,10 @@ const server = await createServer({
           const request = JSON.parse(Buffer.concat(chunks))
           if (request.revision !== revision(disk)) throw Error('Conteúdo alterado em outra janela. Recarregue antes de editar.')
           if (request.action === 'upload') {
+            if (!['image', 'PT', 'EN'].includes(request.kind) || typeof request.file !== 'string') throw Error('Envio inválido')
             const raw = Buffer.from(request.file, 'base64')
             const pdf = ['PT','EN'].includes(request.kind)
+            if (!pdf && !['png','jpeg','webp'].includes((await sharp(raw).metadata()).format)) throw Error('Use PNG, JPEG ou WebP')
             if (pdf && !raw.subarray(0,5).equals(Buffer.from('%PDF-'))) throw Error('PDF inválido')
             const bytes = pdf ? raw : await sharp(raw, { limitInputPixels: 32000000 }).rotate().resize({ width: 1920, withoutEnlargement: true }).webp({ quality: 88 }).toBuffer()
             const url = pdf ? '/resume/Pedro-Lucas-Reis-FullStack-AI-Engineer-' + request.kind + '.pdf' : '/uploads/' + revision(bytes.toString('base64')).slice(0,16) + '.webp'

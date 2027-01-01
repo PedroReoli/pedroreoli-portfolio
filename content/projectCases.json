@@ -147,7 +147,11 @@
           "en": "Prisma stores documents, clients and revisions in PostgreSQL. Versioned migrations track changes to the editor."
         }
       }
-    ]
+    ],
+    "license": {
+      "pt": "Software proprietário · Código privado",
+      "en": "Proprietary software · Private source"
+    }
   },
   "agentown": {
     "field": {
@@ -290,7 +294,11 @@
           "en": "Identities, messages and decisions stay on the user’s installation. Docker Compose supports local or server deployment."
         }
       }
-    ]
+    ],
+    "license": {
+      "pt": "Software proprietário · Código privado",
+      "en": "Proprietary software · Private source"
+    }
   },
   "remotedesk": {
     "field": {
@@ -407,7 +415,15 @@
           "en": "Prisma connects the API to management records, permissions and audit events."
         }
       }
-    ]
+    ],
+    "license": {
+      "pt": "Software proprietário · Código privado",
+      "en": "Proprietary software · Private source"
+    },
+    "caption": {
+      "pt": "Interface em ambiente de teste com sessão simulada.",
+      "en": "Interface shown in a simulated test environment."
+    }
   },
   "reoli-academy": {
     "field": {
@@ -536,7 +552,11 @@
           "en": "The database stores individual progress, licenses and operation history. Backups are part of the deployment routine."
         }
       }
-    ]
+    ],
+    "license": {
+      "pt": "Software proprietário · Código privado",
+      "en": "Proprietary software · Private source"
+    }
   },
   "reoli-automator": {
     "field": {
@@ -643,6 +663,14 @@
           "en": "Asynchronous storage through aiosqlite keeps a local history for the CRM and campaign reports."
         }
       }
-    ]
+    ],
+    "license": {
+      "pt": "Software proprietário · Código privado",
+      "en": "Proprietary software · Private source"
+    },
+    "caption": {
+      "pt": "As capturas usam perfis fictícios.",
+      "en": "The screenshots use fictional profiles."
+    }
   }
 }

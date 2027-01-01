@@ -35,8 +35,8 @@ for (const name of ['index', 'projetos', 'curriculo', 'midia-blog', 'en', 'en/pr
   }
   if (base === '/projetos') {
     assert.equal(document.querySelectorAll('.catalog-list article').length, projects.length)
-    for (const p of projects) single('article#' + p.id + ' h2 a[href="' + prefix + '/projetos/' + p.id + '"]')
-    const img = single('.catalog-list article:first-child .product-display img')
+    for (const p of projects) single('article[id="' + p.id + '"] h2 a[href="' + prefix + '/projetos/' + p.id + '"]')
+    const img = single('.catalog-list .product-display img[fetchpriority="high"]')
     assert.equal(img.srcset, single('link[as=image]').getAttribute('imagesrcset'))
     assert.equal(img.getAttribute('fetchpriority'), 'high')
     for (const source of img.srcset.split(', ')) await access('dist' + source.split(' ')[0])

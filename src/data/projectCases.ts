@@ -3,6 +3,8 @@ import type { LocalizedString } from '@/types/content'
 
 type Step = { label: LocalizedString; text: LocalizedString }
 export type CaseDetail = {
+  caption?: LocalizedString
+  license?: LocalizedString
   field: LocalizedString
   status: LocalizedString
   headline: LocalizedString
@@ -13,4 +15,4 @@ export type CaseDetail = {
   architecture: Step[]
 }
 
-export const caseDetails: Record<string, CaseDetail> = details
+export const caseDetails: Partial<Record<string, CaseDetail>> = details

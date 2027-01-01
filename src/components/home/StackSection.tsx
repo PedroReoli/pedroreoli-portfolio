@@ -1,7 +1,7 @@
 import labels from '@content/labels.json'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, LayoutGrid, X } from 'lucide-react'
-import projects from '@content/projectShowcase.json'
+import { projects } from '@/data/projects'
 import { technologyContent, interfaceContent } from '@/data/content'
 import { useLanguage } from '@/context/LanguageContext'
 import { useScrollSteps } from '@/hooks/useScrollSteps'

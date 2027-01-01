@@ -1,3 +1,4 @@
+import { projectById } from '@/data/projects'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { expect, it, vi } from 'vitest'
 import { LanguageProvider } from '@/context/LanguageContext'
@@ -10,16 +11,17 @@ it.each(Object.keys(caseDetails))('renders a navigable, localized case for %s', 
   expect(screen.getByRole('link', { name: 'All projects' })).toHaveAttribute('href', '/en/projetos#' + id)
   const map = within(screen.getByRole('group', { name: 'System components' }))
   const nodes = map.getAllByRole('button')
-  expect(nodes.length).toBeGreaterThanOrEqual(5)
+  expect(nodes).toHaveLength(caseDetails[id]!.architecture.length)
   for (const node of nodes) {
     fireEvent.click(node)
     expect(node).toHaveAttribute('aria-pressed', 'true')
     expect(container.querySelector('#component-info h3')?.textContent).toEqual(node.textContent)
   }
   const images = container.querySelectorAll('.study-thumbs button')
-  expect(images.length).toBeGreaterThan(1)
-  fireEvent.click(images[1])
-  expect(container.querySelector('figcaption')?.textContent).toEqual(images[1].getAttribute('aria-label'))
+  const gallery = projectById(id)!.images
+  expect(images).toHaveLength(gallery.length > 1 ? gallery.length : 0)
+  if (gallery.length > 1) fireEvent.click(images[1])
+  expect(container.querySelector('.study-gallery figcaption')?.textContent).toEqual((gallery[1] ?? gallery[0]).alt.en)
   expect(container.querySelector('video')).toBeNull()
 })
 

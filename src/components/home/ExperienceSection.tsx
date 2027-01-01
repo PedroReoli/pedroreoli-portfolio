@@ -6,7 +6,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import { useScrollSteps } from '@/hooks/useScrollSteps'
 import { SceneControls } from '@/components/common/SceneControls'
 
-import projects from '@content/projectShowcase.json'
+import { projects } from '@/data/projects'
 import { ProjectViewerModal } from '@/components/projects/ProjectViewerModal'
 
 const adminScreens = projects.find(project => project.id === 'autocom3')?.images.filter(image => image.src.includes('/admin-')) ?? []

@@ -57,37 +57,58 @@
         "alt": {
           "pt": "Editor da demonstração pública com paleta índigo e proposta editável",
           "en": "Public demo editor with the indigo palette and an editable proposal"
-        }
+        },
+        "thumbnail": "/images/work/propose/cover-thumb.webp",
+        "variants": [
+          {
+            "src": "/images/work/propose/cover-560.webp",
+            "width": 560
+          },
+          {
+            "src": "/images/work/propose/cover-small.webp",
+            "width": 800
+          },
+          {
+            "src": "/images/work/propose/cover.webp",
+            "width": 1600
+          }
+        ]
       },
       {
         "src": "/images/work/propose/presentation.webp",
         "alt": {
           "pt": "Proposta de exemplo em modo de apresentação",
           "en": "Sample proposal in presentation mode"
-        }
+        },
+        "thumbnail": "/images/work/propose/presentation-thumb.webp"
       },
       {
         "src": "/images/work/propose/design.webp",
         "alt": {
           "pt": "Ferramentas de desenho e composição do Propose em ação",
           "en": "Propose design and layout tools in action"
-        }
+        },
+        "thumbnail": "/images/work/propose/design-thumb.webp"
       },
       {
         "src": "/images/work/propose/estimate.webp",
         "alt": {
           "pt": "Simulação de desconto com recálculo do orçamento",
           "en": "Sample discount applied to a dynamically recalculated quote"
-        }
+        },
+        "thumbnail": "/images/work/propose/estimate-thumb.webp"
       },
       {
         "src": "/images/work/propose/mobile.webp",
         "alt": {
           "pt": "Apresentação de proposta no celular",
           "en": "Proposal presentation on a phone"
-        }
+        },
+        "thumbnail": "/images/work/propose/mobile-thumb.webp"
       }
-    ]
+    ],
+    "logo": "/images/work/propose/logo.svg",
+    "phone": "/images/work/propose/phone.webp"
   },
   {
     "id": "agentown",
@@ -140,44 +161,66 @@
         "alt": {
           "pt": "Agentes em pixel art na recepção de um escritório virtual",
           "en": "Pixel art agents inside a virtual office lobby"
-        }
+        },
+        "thumbnail": "/images/work/agentown/cover-thumb.webp",
+        "variants": [
+          {
+            "src": "/images/work/agentown/cover-560.webp",
+            "width": 560
+          },
+          {
+            "src": "/images/work/agentown/cover-small.webp",
+            "width": 800
+          },
+          {
+            "src": "/images/work/agentown/cover.webp",
+            "width": 1280
+          }
+        ]
       },
       {
         "src": "/images/work/agentown/city.webp",
         "alt": {
           "pt": "Ilha em 2D e painel da equipe de demonstração",
           "en": "2D island with the sample team panel"
-        }
+        },
+        "thumbnail": "/images/work/agentown/city-thumb.webp"
       },
       {
         "src": "/images/work/agentown/skyline.webp",
         "alt": {
           "pt": "Vista aérea da cidade em 3D no vídeo oficial",
           "en": "Aerial view of the 3D city from the official video"
-        }
+        },
+        "thumbnail": "/images/work/agentown/skyline-thumb.webp"
       },
       {
         "src": "/images/work/agentown/walk.webp",
         "alt": {
           "pt": "Passeio pelas ruas da cidade em 3D com um animal de estimação",
           "en": "Walking the streets of the 3D city with a pet"
-        }
+        },
+        "thumbnail": "/images/work/agentown/walk-thumb.webp"
       },
       {
         "src": "/images/work/agentown/characters.webp",
         "alt": {
           "pt": "Personagens da equipe do vídeo de demonstração",
           "en": "Team characters from the demo video"
-        }
+        },
+        "thumbnail": "/images/work/agentown/characters-thumb.webp"
       },
       {
         "src": "/images/work/agentown/mobile.webp",
         "alt": {
           "pt": "Controles móveis de exploração no píer da ilha",
           "en": "Mobile exploration controls at the island pier"
-        }
+        },
+        "thumbnail": "/images/work/agentown/mobile-thumb.webp"
       }
-    ]
+    ],
+    "logo": "/images/work/agentown/logo.svg",
+    "phone": "/images/work/agentown/phone.webp"
   },
   {
     "id": "remotedesk",
@@ -238,23 +281,41 @@
         "alt": {
           "pt": "Aplicativo em ambiente de teste com permissões de convite para assistência remota",
           "en": "Desktop app in a test environment showing invitation permissions for remote support"
-        }
+        },
+        "thumbnail": "/images/work/remotedesk/cover-thumb.webp",
+        "variants": [
+          {
+            "src": "/images/work/remotedesk/cover-560.webp",
+            "width": 560
+          },
+          {
+            "src": "/images/work/remotedesk/cover-small.webp",
+            "width": 800
+          },
+          {
+            "src": "/images/work/remotedesk/cover.webp",
+            "width": 1600
+          }
+        ]
       },
       {
         "src": "/images/work/remotedesk/agents.webp",
         "alt": {
           "pt": "Perfis de permissão e duração da sessão de agente em ambiente de teste",
           "en": "Permission profiles and agent session duration in the test environment"
-        }
+        },
+        "thumbnail": "/images/work/remotedesk/agents-thumb.webp"
       },
       {
         "src": "/images/work/remotedesk/consent.webp",
         "alt": {
           "pt": "Demonstração pública simulando uma solicitação de acesso a um único monitor",
           "en": "Public demo simulating an access request for a single monitor"
-        }
+        },
+        "thumbnail": "/images/work/remotedesk/consent-thumb.webp"
       }
-    ]
+    ],
+    "logo": "/images/work/remotedesk/logo.svg"
   },
   {
     "id": "reoli-academy",
@@ -314,44 +375,66 @@
         "alt": {
           "pt": "Portal educacional com mascote e atalho para iniciar a aula",
           "en": "Learning portal with the mascot and shortcut to start a lesson"
-        }
+        },
+        "thumbnail": "/images/work/reoli-academy/cover-thumb.webp",
+        "variants": [
+          {
+            "src": "/images/work/reoli-academy/cover-560.webp",
+            "width": 560
+          },
+          {
+            "src": "/images/work/reoli-academy/cover-small.webp",
+            "width": 800
+          },
+          {
+            "src": "/images/work/reoli-academy/cover.webp",
+            "width": 1366
+          }
+        ]
       },
       {
         "src": "/images/work/reoli-academy/path.webp",
         "alt": {
           "pt": "Mapa de estudos da primeira semana com uma conta de demonstração",
           "en": "Week one study map using a demo account"
-        }
+        },
+        "thumbnail": "/images/work/reoli-academy/path-thumb.webp"
       },
       {
         "src": "/images/work/reoli-academy/lab.webp",
         "alt": {
           "pt": "Laboratório de remarcação de horário com um exercício de exemplo",
           "en": "Rescheduling lab with a sample exercise"
-        }
+        },
+        "thumbnail": "/images/work/reoli-academy/lab-thumb.webp"
       },
       {
         "src": "/images/work/reoli-academy/achievements.webp",
         "alt": {
           "pt": "Coleção de conquistas da conta de teste",
           "en": "Achievement collection for a test account"
-        }
+        },
+        "thumbnail": "/images/work/reoli-academy/achievements-thumb.webp"
       },
       {
         "src": "/images/work/reoli-academy/library.webp",
         "alt": {
           "pt": "Biblioteca de materiais de exemplo e prompts",
           "en": "Library of sample materials and prompts"
-        }
+        },
+        "thumbnail": "/images/work/reoli-academy/library-thumb.webp"
       },
       {
         "src": "/images/work/reoli-academy/mobile.webp",
         "alt": {
           "pt": "Mapa de aprendizagem da Academy no celular",
           "en": "Academy learning map on a phone"
-        }
+        },
+        "thumbnail": "/images/work/reoli-academy/mobile-thumb.webp"
       }
-    ]
+    ],
+    "logo": "/images/work/reoli-academy/logo.svg",
+    "phone": "/images/work/reoli-academy/phone.webp"
   },
   {
     "id": "reoli-automator",
@@ -397,28 +480,46 @@
         "alt": {
           "pt": "Radar de recrutamento com uma oportunidade e contatos fictícios",
           "en": "Recruiter radar with a fictional opportunity and sample contacts"
-        }
+        },
+        "thumbnail": "/images/work/reoli-automator/cover-thumb.webp",
+        "variants": [
+          {
+            "src": "/images/work/reoli-automator/cover-560.webp",
+            "width": 560
+          },
+          {
+            "src": "/images/work/reoli-automator/cover-small.webp",
+            "width": 800
+          },
+          {
+            "src": "/images/work/reoli-automator/cover.webp",
+            "width": 1600
+          }
+        ]
       },
       {
         "src": "/images/work/reoli-automator/crm.webp",
         "alt": {
           "pt": "CRM com etapas de relacionamento e contatos fictícios",
           "en": "CRM relationship stages using fictional contacts"
-        }
+        },
+        "thumbnail": "/images/work/reoli-automator/crm-thumb.webp"
       },
       {
         "src": "/images/work/reoli-automator/cadence.webp",
         "alt": {
           "pt": "Opções de cadência e revisão de lote em ambiente simulado",
           "en": "Pacing options and batch review in a simulated environment"
-        }
+        },
+        "thumbnail": "/images/work/reoli-automator/cadence-thumb.webp"
       },
       {
         "src": "/images/work/reoli-automator/kanban.webp",
         "alt": {
           "pt": "Quadro de acompanhamento com perfis fictícios",
           "en": "Tracking board with fictional profiles"
-        }
+        },
+        "thumbnail": "/images/work/reoli-automator/kanban-thumb.webp"
       }
     ],
     "flow": {

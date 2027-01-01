@@ -1,0 +1,118 @@
+{
+  "projects": {
+    "pt": "Projetos",
+    "en": "Projects"
+  },
+  "viewCase": {
+    "pt": "Ver case",
+    "en": "View case"
+  },
+  "watch": {
+    "pt": "Assistir",
+    "en": "Watch"
+  },
+  "screenshots": {
+    "pt": "Galeria",
+    "en": "Screenshots"
+  },
+  "watchVideo": {
+    "pt": "Assistir ao vídeo",
+    "en": "Watch video"
+  },
+  "projectNavigation": {
+    "pt": "Navegação do projeto",
+    "en": "Project navigation"
+  },
+  "allProjects": {
+    "pt": "Todos os projetos",
+    "en": "All projects"
+  },
+  "exploreArchitecture": {
+    "pt": "Explorar arquitetura",
+    "en": "Explore architecture"
+  },
+  "enlargeImage": {
+    "pt": "Ampliar imagem",
+    "en": "Enlarge image"
+  },
+  "myRole": {
+    "pt": "Minha atuação",
+    "en": "My role"
+  },
+  "theProblem": {
+    "pt": "O problema",
+    "en": "The problem"
+  },
+  "solution": {
+    "pt": "O que desenvolvi",
+    "en": "What I built"
+  },
+  "engineeringDecisions": {
+    "pt": "Decisões de engenharia",
+    "en": "Engineering decisions"
+  },
+  "technology": {
+    "pt": "Tecnologias",
+    "en": "Technology"
+  },
+  "nextProject": {
+    "pt": "Próximo projeto",
+    "en": "Next project"
+  },
+  "skip": {
+    "pt": "Pular",
+    "en": "Skip"
+  },
+  "projectScreenshots": {
+    "pt": "Telas do projeto",
+    "en": "Project screenshots"
+  },
+  "quickLook": {
+    "pt": "Visão rápida",
+    "en": "Quick look"
+  },
+  "close": {
+    "pt": "Fechar",
+    "en": "Close"
+  },
+  "quickSolution": {
+    "pt": "Como resolvi",
+    "en": "What I built"
+  },
+  "readFullCaseStudy": {
+    "pt": "Ver case completo",
+    "en": "Read full case study"
+  },
+  "enlargeScreenshot": {
+    "pt": "Ampliar captura",
+    "en": "Enlarge screenshot"
+  },
+  "cityView": {
+    "pt": "Vista da cidade",
+    "en": "City view"
+  },
+  "map2D": {
+    "pt": "Mapa 2D",
+    "en": "2D map"
+  },
+  "city3D": {
+    "pt": "Cidade 3D",
+    "en": "3D city"
+  },
+  "architecture": {
+    "pt": "Arquitetura",
+    "en": "Architecture"
+  },
+  "architectureHint": {
+    "pt": "Selecione um componente para entender sua função.",
+    "en": "Select a component to explore its role."
+  },
+  "systemComponents": {
+    "pt": "Componentes do sistema",
+    "en": "System components"
+  },
+  "component": {
+    "pt": "Componente",
+    "en": "Component"
+  }
+}
