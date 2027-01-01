@@ -58,3 +58,14 @@ html:has(.spot-dialog[open]) { overflow: hidden; }
   .spotlight .product-ctas > a,.spotlight .spot-quick { font-size: .81rem; gap: 4px; }
   .spotlight .product-ctas > a:first-child,.spotlight .spot-quick { padding-inline: 10px; }
 }
+
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .spot-photo, .spot-thumbs { touch-action: pan-y pinch-zoom; }
+  .spot-thumbs { flex-wrap: wrap; gap: 4px; }
+  .spot-thumbs button { flex: 1 0 44px; max-width: 94px; }
+  .spot-dialog article > button {
+    position: sticky; top: 4px;
+    width: 44px; height: 44px;
+  }
+  .spot-dialog article a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+}

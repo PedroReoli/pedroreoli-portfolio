@@ -53,6 +53,7 @@ try {
         await page.screenshot({path:'output/visual/'+key+'.png'})
       }
     }
+    if (touch) await verifyTouchGallery(page)
     if (width === 1366 || width === 412) await verifyPortrait(page)
     await page.close()
     console.log(width,height,[...errors])
@@ -90,4 +91,48 @@ async function verifyPortrait(page) {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await scroll(initial.y * .45)
   assert.ok(Math.abs(bounds.y - (await portrait.boundingBox()).y - await page.evaluate(() => scrollY)) < 1)
+}
+
+async function verifyTouchGallery(page) {
+  await page.goto('https://portfolio.test/')
+  const section = page.locator('.spotlight')
+  await section.evaluate(node => node.scrollIntoView({ behavior: 'instant' }))
+  const featured = projects.filter(project => project.kind)
+  const session = await page.context().newCDPSession(page)
+  try {
+    for (const [index, project] of featured.entries()) {
+      await section.locator('.spot-slide:not([hidden]) h3').getByText(project.title.pt, {exact: true}).waitFor()
+      const thumbs = section.locator('.spot-thumbs button')
+      assert.equal(await thumbs.count(), project.images.length)
+      const fits = await thumbs.evaluateAll(buttons => buttons.every(button => {
+        const rect = button.getBoundingClientRect()
+        return rect.width >= 44 && rect.height >= 44 && rect.left >= 0 && rect.right <= innerWidth
+      }))
+      assert(fits, 'Área de toque das miniaturas de ' + project.id)
+      await thumbs.last().tap()
+      await section.locator('.spot-thumbs button:last-child[aria-pressed=true]').waitFor()
+      if (index === 0) {
+        const photo = section.locator('.spot-photo')
+        await photo.evaluate(node => node.scrollIntoView({block: 'center', behavior: 'instant'}))
+        const box = await photo.boundingBox()
+        const point = fraction => ({ x: box.x + box.width * fraction, y: box.y + box.height / 2 })
+        await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point(.8)] })
+        for (const fraction of [.65, .5, .35, .2]) {
+          await page.waitForTimeout(45)
+          await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [point(fraction)] })
+        }
+        await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+        await page.waitForTimeout(350)
+      } else {
+        await section.locator('.scene-controls button').last().tap()
+      }
+    }
+    await section.locator('.spot-quick').tap()
+    const dialog = section.locator('.spot-dialog[open]')
+    await dialog.evaluate(node => { node.scrollTop = node.scrollHeight })
+    await dialog.locator('button').tap()
+    await dialog.waitFor({ state: 'hidden' })
+  } finally {
+    await session.detach()
+  }
 }
