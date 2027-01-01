@@ -43,11 +43,11 @@ for (const {key, project} of routes) {
   }
 }
 
-const date = new Date().toISOString().slice(0, 10)
+// O build não indica quando o conteúdo de cada página mudou.
 await writeFile('dist/sitemap.xml', [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...pages.map(url => '  <url><loc>' + url + '</loc><lastmod>' + date + '</lastmod></url>'),
+  ...pages.map(url => '  <url><loc>' + url + '</loc></url>'),
   '</urlset>', '',
 ].join('\n'))
 await import('./share-projects.mjs')

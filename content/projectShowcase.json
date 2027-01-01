@@ -1,6 +1,10 @@
 [
   {
     "id": "propose",
+    "seoTitle": {
+      "pt": "Propose, editor de propostas comerciais",
+      "en": "Propose, business proposal editor"
+    },
     "name": "Propose",
     "title": {
       "pt": "Propose",
@@ -112,6 +116,10 @@
   },
   {
     "id": "agentown",
+    "seoTitle": {
+      "pt": "Agentown, cidade virtual para agentes de IA",
+      "en": "Agentown, a virtual city for AI agents"
+    },
     "name": "Agentown",
     "title": {
       "pt": "Agentown",
@@ -224,6 +232,10 @@
   },
   {
     "id": "remotedesk",
+    "seoTitle": {
+      "pt": "RemoteDesk, assistência remota para Windows",
+      "en": "RemoteDesk, remote support for Windows"
+    },
     "name": "RemoteDesk",
     "title": {
       "pt": "RemoteDesk",
@@ -319,6 +331,10 @@
   },
   {
     "id": "reoli-academy",
+    "seoTitle": {
+      "pt": "Reoli Academy, ensino de IA aplicada ao trabalho",
+      "en": "Reoli Academy, practical AI training for work"
+    },
     "name": "Reoli Academy",
     "title": {
       "pt": "Reoli Academy",
@@ -438,6 +454,10 @@
   },
   {
     "id": "reoli-automator",
+    "seoTitle": {
+      "pt": "Reoli Automator, automação de carreira",
+      "en": "Reoli Automator, career automation"
+    },
     "name": "Reoli Automator",
     "title": {
       "pt": "Reoli Automator",

@@ -1,27 +1,21 @@
-import { localPath } from '@/context/paths'
+import { metadata, type PageKey } from '@/data/metadata'
 import { useEffect } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
-import { siteContent, interfaceContent } from '@/data/content';
 
 import type { Work } from '@/data/projects'
 
 interface SEOProps {
   project?: Work
-  pageKey: 'home' | 'projects' | 'media' | 'curriculum' | 'notFound';
+  pageKey: PageKey;
 }
 
 export const SEO: React.FC<SEOProps> = ({ pageKey, project }) => {
   const { language } = useLanguage();
 
   useEffect(() => {
-    const pageSeo = project ? { title: project.title[language], description: project.summary[language] } : interfaceContent.seo[pageKey][language];
-    const pageTitle = pageKey === 'home'
-      ? `${siteContent.legalName} | ${pageSeo.title}`
-      : `${pageSeo.title} | ${siteContent.legalName}`;
+    const { name, description, image, url, alternates, locale, json } = metadata(pageKey, language, project)
+    document.title = name
 
-    document.title = pageTitle;
-
-    // Helper to set meta tag content
     const setMeta = (nameOrProperty: string, content: string, isProperty = false) => {
       const selector = isProperty ? `meta[property="${nameOrProperty}"]` : `meta[name="${nameOrProperty}"]`;
       let element = document.querySelector(selector) as HTMLMetaElement | null;
@@ -37,22 +31,32 @@ export const SEO: React.FC<SEOProps> = ({ pageKey, project }) => {
       element.setAttribute('content', content);
     };
 
-    setMeta('description', pageSeo.description);
-    setMeta('og:title', pageTitle, true);
-    setMeta('og:description', pageSeo.description, true);
-    setMeta('twitter:title', pageTitle);
-    setMeta('twitter:description', pageSeo.description);
+    setMeta('description', description);
+    setMeta('og:title', name, true);
+    setMeta('og:description', description, true);
+    setMeta('twitter:title', name);
+    setMeta('twitter:description', description);
 
-    const canonicalPath = siteContent.routes[pageKey] + (project ? '/' + project.id : '');
-    const image = siteContent.siteUrl + (project?.kind ? '/images/share/' + project.id + '.jpg' : siteContent.defaultShareImage);
-    setMeta('og:image', image, true);
-    setMeta('twitter:image', image);
-    const fullUrl = siteContent.siteUrl + localPath(canonicalPath, language);
-    document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]').forEach(link => {
-      link.href = siteContent.siteUrl + localPath(canonicalPath, link.hreflang === 'en' ? 'en' : 'pt')
+    setMeta('og:locale', locale, true)
+    setMeta('og:image', image, true)
+    setMeta('twitter:image', image)
+    setMeta('og:url', url, true)
+    setMeta('twitter:url', url)
+    const links = document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]')
+    links.forEach(link => {
+      if (!alternates.some(item => item.lang === link.hreflang)) link.remove()
     })
-    setMeta('og:url', fullUrl, true);
-    setMeta('twitter:url', fullUrl);
+    for (const { lang, href } of alternates) {
+      const link = document.querySelector<HTMLLinkElement>(`link[hreflang="${lang}"]`) ?? document.createElement('link')
+      link.rel = 'alternate'
+      link.hreflang = lang
+      link.href = href
+      if (!link.isConnected) document.head.appendChild(link)
+    }
+    const schema = document.head.querySelector('script[type="application/ld+json"]') ?? document.createElement('script')
+    schema.setAttribute('type', 'application/ld+json')
+    if (schema.textContent !== json) schema.textContent = json
+    if (!schema.isConnected) document.head.appendChild(schema)
 
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) {
@@ -60,7 +64,7 @@ export const SEO: React.FC<SEOProps> = ({ pageKey, project }) => {
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
     }
-    canonical.setAttribute('href', fullUrl);
+    canonical.setAttribute('href', url);
   }, [pageKey, language, project]);
 
   return null;

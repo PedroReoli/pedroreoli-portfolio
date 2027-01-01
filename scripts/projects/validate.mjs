@@ -95,7 +95,7 @@ export function validateProjects(data, checkAsset) {
     ids.add(id)
     text(project.name, id + '.name')
     translations(project, ['title', 'stack', 'problem', 'contribution', 'summary'], id)
-    for (const key of ['flow', 'note', 'evaluation']) {
+    for (const key of ['flow', 'note', 'evaluation', 'seoTitle']) {
       if (key in project) translations(project, [key], id)
     }
     assert(

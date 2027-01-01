@@ -45,6 +45,8 @@ for (const name of ['index', 'projetos', 'curriculo', 'midia-blog', 'en', 'en/pr
   assert(single('title').textContent)
   assert(single('noscript').textContent)
   assert.equal(single('link[rel=canonical]').href, origin + path)
+  assert.equal(single('meta[property="og:locale"]').content, prefix ? 'en_US' : 'pt_BR')
+  assert.equal(single('meta[name="twitter:title"]').content, single('title').textContent)
   assert.equal(single('meta[property="og:url"]').content, origin + path)
   assert.equal(single('meta[property="og:image"]').content, origin + (project?.kind ? '/images/share/' + project.id + '.jpg' : site.defaultShareImage))
   assert.equal(document.querySelectorAll('link[as=image]').length, ['/', '/midia-blog','/projetos','/projetos/autocom3'].includes(base) || project?.kind ? 1 : 0)
@@ -59,6 +61,7 @@ for (const name of ['index', 'projetos', 'curriculo', 'midia-blog', 'en', 'en/pr
     assert(!document.querySelector('.case-loading'))
     assert.equal(graph.pop()['@type'], 'BreadcrumbList')
     assert.equal(graph.pop().url, origin + path)
+    if (project.seoTitle) assert(single('title').textContent.includes(project.seoTitle[prefix ? 'en' : 'pt']))
     if (project.kind) {
       const meta = await sharp('dist/images/share/' + project.id + '.jpg').metadata()
       assert.deepEqual([meta.width, meta.height], [1200, 630])

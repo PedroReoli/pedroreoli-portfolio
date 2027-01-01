@@ -102,6 +102,7 @@ const cases = data['projectCases.json']
 const newIds = new Set()
 const projectFields = {
   title: 'Título',
+  seoTitle: 'Título para buscas e compartilhamento',
   summary: 'Resumo',
   kind: 'Tipo do produto',
   categories: 'Filtros',

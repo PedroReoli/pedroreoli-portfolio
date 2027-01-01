@@ -12,6 +12,7 @@ export type Work = {
   id: string
   name: string
   title: Text
+  seoTitle?: Text
   categories: string[]
   summary: Text
   problem: Text
