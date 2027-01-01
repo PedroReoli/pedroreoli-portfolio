@@ -2,7 +2,7 @@ import copy from '@content/projectCopy.json'
 import type { Work } from '@/data/projects'
 import { useRef, useState } from 'react'
 import { ArrowUpRight, Maximize2, ScanEye, X } from 'lucide-react'
-import { ProjectViewerModal } from '@/components/projects/ProjectViewerModal'
+import { GalleryViewer } from './GalleryViewer'
 import { WorkCover, WorkTags } from '@/components/projects/WorkCover'
 import { useLanguage } from '@/context/LanguageContext'
 import '@/styles/spot-gallery.css'
@@ -31,7 +31,7 @@ export function SpotGallery({ project }: { project: Work }) {
             <img src={entry.thumbnail ?? entry.src} alt="" loading="lazy" width="176" height="100"/>
           </button>)}
       </div>
-      <ProjectViewerModal images={project.images} index={expanded ? photo : null} onChange={next => {
+      <GalleryViewer images={project.images} index={expanded ? photo : null} onChange={next => {
         if (next === null) setExpanded(false)
         else setPhoto(next)
       }}/>

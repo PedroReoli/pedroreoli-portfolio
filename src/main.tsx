@@ -9,6 +9,11 @@ import './index.css';
 const rootElement = document.getElementById('root');
 
 if (rootElement) {
+  // Propriedades opcionais e aproximadas. Sem sinal de restrição, mantém os efeitos completos.
+  const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
+  if ((memory && memory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)) {
+    document.documentElement.dataset.lite = ''
+  }
   const app = (
     <React.StrictMode>
       <App />

@@ -42,8 +42,8 @@ export function ProjectViewerModal({ images, index, onChange }: Props) {
   }, [open])
 
   useEffect(() => {
+    if (index === null) return
     const onKey = (event: KeyboardEvent) => {
-      if (index === null) return
       if (event.key === 'ArrowLeft') onChange((index - 1 + images.length) % images.length)
       if (event.key === 'ArrowRight') onChange((index + 1) % images.length)
     }

@@ -104,11 +104,11 @@ describe('Application Rendering & Integration Tests', () => {
     expect(document.documentElement.lang).toBe('en');
   });
 
-  it('navigates to projects page and filters between corporate and applied AI', () => {
+  it('navigates to projects page and filters between corporate and applied AI', async () => {
     window.history.pushState(null, '', '/projetos');
     render(<App />);
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Projetos' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Projetos' })).toBeInTheDocument();
 
     // Os filtros são botões de pressão (não abas): estado exposto por aria-pressed.
     const corporateFilter = screen.getByRole('button', { name: 'Todos' });
@@ -130,11 +130,11 @@ describe('Application Rendering & Integration Tests', () => {
     expect(screen.queryByRole('heading', { name: 'Portal unificado e aplicativo B2B', level: 2 })).not.toBeInTheDocument();
   });
 
-  it('navigates to notes & media page', () => {
+  it('navigates to notes & media page', async () => {
     window.history.pushState(null, '', '/midia-blog');
     render(<App />);
 
-    expect(screen.getByText('NOTAS')).toBeInTheDocument();
+    expect(await screen.findByText('NOTAS')).toBeInTheDocument();
     expect(screen.getByText('FalaAtípica em destaque no UniFOA.')).toBeInTheDocument();
     expect(screen.getByText('Por dentro do código')).toBeInTheDocument();
   });
@@ -148,11 +148,11 @@ describe('Application Rendering & Integration Tests', () => {
     expect(screen.getByText('Voltar ao início')).toBeInTheDocument();
   });
 
-  it('resolves route aliases correctly', () => {
+  it('resolves route aliases correctly', async () => {
     window.history.pushState(null, '', '/midia-e-blog');
     render(<App />);
 
-    expect(screen.getByText('NOTAS')).toBeInTheDocument();
+    expect(await screen.findByText('NOTAS')).toBeInTheDocument();
     expect(window.location.pathname).toBe('/midia-blog');
   });
 

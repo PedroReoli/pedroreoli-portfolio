@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import '@/styles/home-flow.css'
 import labels from '@content/labels.json'
 import { useLanguage } from '@/context/LanguageContext'
@@ -17,17 +18,21 @@ export function HomePage() {
     <div className="home">
       <SEO pageKey="home" />
       <HeroSection />
-      <SelectedProjectsSection />
+      <Suspense fallback={null}><SelectedProjectsSection /></Suspense>
       <nav className="focus-links shell" aria-label={labels.focus[language]}>
         <a href={href("/projetos?foco=fullstack")}>{labels.fullStack[language]} ↗</a>
         <a href={href("/projetos?foco=ia")}>{labels.ai[language]} ↗</a>
       </nav>
-      <AboutSection />
-      <StackSection />
-      <ExperienceSection />
-      <MethodSection />
-      <PurposeSection />
-      <TechnicalProductionSection />
+      <Suspense fallback={null}>
+        <AboutSection />
+        <StackSection />
+      </Suspense>
+      <Suspense fallback={null}>
+        <ExperienceSection />
+        <MethodSection />
+        <PurposeSection />
+        <TechnicalProductionSection />
+      </Suspense>
     </div>
   )
 }

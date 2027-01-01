@@ -25,12 +25,15 @@ for (const {key, project} of routes) {
     const preload = key === 'home'
       ? '<link rel="preload" as="image" type="image/webp" imagesrcset="/images/pedro-render-480.webp 480w, /images/pedro-render-960.webp 960w" imagesizes="(max-width: 760px) min(60vw, 289px), min(37vw, 58svh, 548px)" fetchpriority="high">'
       : body.match(/<link rel="preload" as="image"[^>]*imageSrcSet[^>]*>/i)?.[0] ?? ''
-    const chunk = project && manifest['src/pages/' + (project.kind ? 'ProjectCasePage' : 'ArchiveCase') + '.tsx']
+    const routeModule = project ? (project.kind ? 'ProjectCasePage' : 'ArchiveCase')
+      : { media: 'MediaPage', curriculum: 'ResumePage', projects: 'ProjectsPage' }[key]
+    const chunk = routeModule && manifest['src/pages/' + routeModule + '.tsx']
     const styles = chunk?.css?.map(file => '<link rel="stylesheet" href="/' + file + '">').join('') ?? ''
+    const moduleHint = chunk ? '<link rel="modulepreload" href="/' + chunk.file + '">' : ''
     const markup = body.replace(/<link rel="preload" as="image"[^>]*>/g, '')
     let html = shell.replace('lang="pt-BR"', language === 'en' ? 'lang="en"' : 'lang="pt-BR"')
       .replace(/<meta name="viewport"[^>]*>/, meta => meta + font + preload)
-      .replace(/<title>.*?<\/title>/, () => head + styles)
+      .replace(/<title>.*?<\/title>/, () => head + styles + moduleHint)
       .replace('<div id="root"></div>', () => '<div id="root">' + markup + '</div><noscript>' + fallback + '</noscript>')
     // Evita a espera por outra requisição antes de pintar a primeira tela.
     if (key === 'home' || (key === 'projects' && !project)) {

@@ -5,15 +5,21 @@ import { ContextCursor } from '@/components/layout/ContextCursor'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { HomePage } from '@/pages/HomePage'
-import { ProjectsPage } from '@/pages/ProjectsPage'
-import { MediaPage } from '@/pages/MediaPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
-import { ResumePage } from '@/pages/ResumePage'
 import { DesignSystemPreview } from '@/components/layout/DesignSystemPreview'
 
 import { projects } from '@/data/projects'
 import { SEO } from '@/components/common/SEO'
 
+const ProjectsPage = import.meta.env.SSR
+  ? (await import('@/pages/ProjectsPage')).ProjectsPage
+  : lazy(() => import('@/pages/ProjectsPage').then(m => ({default: m.ProjectsPage})))
+const MediaPage = import.meta.env.SSR
+  ? (await import('@/pages/MediaPage')).MediaPage
+  : lazy(() => import('@/pages/MediaPage').then(m => ({default: m.MediaPage})))
+const ResumePage = import.meta.env.SSR
+  ? (await import('@/pages/ResumePage')).ResumePage
+  : lazy(() => import('@/pages/ResumePage').then(m => ({default: m.ResumePage})))
 const ProjectCase = import.meta.env.SSR
   ? (await import('@/pages/ProjectCasePage')).ProjectCasePage
   : lazy(() => import('@/pages/ProjectCasePage').then(m => ({default: m.ProjectCasePage})))
@@ -49,7 +55,9 @@ function AppRoute() {
         <Suspense fallback={<div className="case-loading" aria-busy="true">{project.name}</div>}>
           {project.kind ? <ProjectCase id={project.id}/> : <ArchiveCase project={project}/>}
         </Suspense>
-      </> : pages[pathname] ?? <NotFoundPage />}</main>
+      </> : <Suspense fallback={<div className="case-loading" aria-busy="true" />}>
+        {pages[pathname] ?? <NotFoundPage />}
+      </Suspense>}</main>
       <div className="app-footer"><Footer /></div>
     </div>
   )

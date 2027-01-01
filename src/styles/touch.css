@@ -141,3 +141,10 @@ html:has(.project-modal[open]) { overflow: hidden; }
   .home .work-section .project-selector { position: absolute; top: 8px; left: 30%; border: 0; z-index: 2; }
   .home .work-section .project-stage { height: max(160px, calc(100svh - 162px)); }
 }
+
+/* Mantém o parallax de entrada e a disposição dos elementos em celulares modestos. */
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  html[data-lite] .site-header__inner { --glass-blur: blur(5px); }
+  html[data-lite] .home .method[data-visible] :is(.method-wave, .method-signal) { animation-iteration-count: 1; }
+  html[data-lite] .app-main:has(.home) + .app-footer .contact-relief { animation: none; }
+}

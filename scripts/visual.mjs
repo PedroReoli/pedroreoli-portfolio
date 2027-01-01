@@ -113,6 +113,10 @@ async function verifyTouchGallery(page) {
       await section.locator('.spot-thumbs button:last-child[aria-pressed=true]').waitFor()
       if (index === 0) {
         const photo = section.locator('.spot-photo')
+        await photo.locator('button').tap()
+        const modal = section.locator('.project-modal[open]')
+        await modal.locator('.project-modal__close').tap()
+        await modal.waitFor({state: 'hidden'})
         await photo.evaluate(node => node.scrollIntoView({block: 'center', behavior: 'instant'}))
         const box = await photo.boundingBox()
         const point = fraction => ({ x: box.x + box.width * fraction, y: box.y + box.height / 2 })

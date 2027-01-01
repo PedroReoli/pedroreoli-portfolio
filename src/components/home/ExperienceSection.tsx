@@ -7,7 +7,7 @@ import { useScrollSteps } from '@/hooks/useScrollSteps'
 import { SceneControls } from '@/components/common/SceneControls'
 
 import { projects } from '@/data/projects'
-import { ProjectViewerModal } from '@/components/projects/ProjectViewerModal'
+import { GalleryViewer } from './GalleryViewer'
 
 const adminScreens = projects.find(project => project.id === 'autocom3')?.images.filter(image => image.src.includes('/admin-')) ?? []
 
@@ -66,7 +66,7 @@ export function ExperienceSection() {
           ))}
         </ol>
       </div>
-      <ProjectViewerModal images={adminScreens} index={screen} onChange={setScreen} />
+      <GalleryViewer images={adminScreens} index={screen} onChange={setScreen} />
       <dialog className="timeline-details" ref={detailsRef} aria-labelledby="timeline-details-title">
         <div className="timeline-details__header">
           <h3 id="timeline-details-title">{selected.company}</h3>

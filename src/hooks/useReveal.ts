@@ -1,5 +1,4 @@
 import { useLayoutEffect, type RefObject } from 'react'
-import { animate } from 'motion/mini'
 
 export interface UseRevealOptions {
   /** Initial delay (ms) before observing elements, cancelled immediately on scroll. */
@@ -16,11 +15,12 @@ export function useReveal<T extends HTMLElement>(scope: RefObject<T | null>, opt
     if (!root || typeof IntersectionObserver === 'undefined' || typeof Element.prototype.animate !== 'function') return
 
     const nodes = Array.from(root.querySelectorAll<HTMLElement>('[data-reveal]'))
+    if (!nodes.length) return
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (preference.matches) return
     const image = holdUntilImage?.current
 
-    const animations = new Map<Element, ReturnType<typeof animate>>()
+    const animations = new Map<Element, Animation>()
     let observing = false
     let holdTimer: ReturnType<typeof setTimeout> | undefined
 
@@ -30,17 +30,14 @@ export function useReveal<T extends HTMLElement>(scope: RefObject<T | null>, opt
         const node = entry.target
         show(node)
         const delay = Math.max(0, Number(node.dataset.revealDelay) || 0)
-        const animation = animate(node, { opacity: [0, 1], translate: ['0 22px', '0 0'] }, {
-          duration: .46,
-          delay: delay / 1000,
-          ease: [.2, .65, .25, 1],
+        const animation = node.animate({ opacity: [0, 1], translate: ['0 22px', '0 0'] }, {
+          duration: 460,
+          delay,
+          fill: 'backwards',
+          easing: 'cubic-bezier(.2,.65,.25,1)',
         })
         animations.set(node, animation)
-        void animation.then(() => {
-          node.style.removeProperty('opacity')
-          node.style.removeProperty('translate')
-          animations.delete(node)
-        })
+        animation.onfinish = () => animations.delete(node)
       }
     })
 

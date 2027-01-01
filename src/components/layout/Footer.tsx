@@ -1,4 +1,4 @@
-import { ResumeDownloads } from '@/pages/ResumePage'
+import { ResumeDownloads } from '@/components/common/ResumeDownloads'
 import { useRef } from 'react'
 import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import { interfaceContent, siteContent } from '@/data/content'
